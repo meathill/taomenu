@@ -48,11 +48,11 @@
       }
     ]
   },
-  // Needed so billing errors (e.g. Stripe Checkout rejections) show up in Workers Logs.
   "observability": {
-    "enabled": true,
+    "enabled": false,
     "logs": {
-      "invocation_logs": true
+      "enabled": false,
+      "invocation_logs": false
     }
   },
   "placement": {
