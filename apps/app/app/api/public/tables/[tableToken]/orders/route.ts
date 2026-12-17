@@ -2,7 +2,7 @@ import { createCustomerOrder, findDiningTableByToken } from '@taomenu/db';
 import { createOrderSchema } from '@taomenu/shared';
 import { badRequest, notFound } from '@/lib/api-error';
 import { getDb } from '@/lib/db';
-import { scheduleOutboxProcessing } from '@/lib/push-send';
+import { scheduleOutboxDelivery } from '@/lib/push-send';
 
 type RouteContext = { params: Promise<{ tableToken: string }> };
 
@@ -35,7 +35,7 @@ export async function POST(request: Request, context: RouteContext) {
   }
 
   if (!result.reused && result.outboxId) {
-    scheduleOutboxProcessing(2200);
+    scheduleOutboxDelivery(result.outboxId, 2200);
   }
 
   return Response.json(

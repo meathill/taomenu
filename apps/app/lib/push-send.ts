@@ -1,6 +1,9 @@
+import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { buildPushHTTPRequest } from '@pushforge/builder';
-import type { PushSender, PushSendResult } from '@taomenu/db';
+import { type PushSender, type PushSendResult, processOneOutboxEvent } from '@taomenu/db';
+import { runAfterResponse } from '@/lib/after-response';
 import { getEnv } from '@/lib/cf';
+import { getDb } from '@/lib/db';
 
 function getVapidConfig() {
   const env = getEnv();
@@ -29,13 +32,14 @@ export function getVapidPublicKey(): string | null {
 
 /** Edge 兼容的 Web Push 发送（PushForge / Web Crypto）。 */
 export function createPushSender(): PushSender {
+  // 在请求上下文里读取配置；发送可能发生在 waitUntil 的延迟之后
+  const vapid = getVapidConfig();
   return async function sendPush({
     endpoint,
     p256dhKey,
     authKey,
     payload,
   }): Promise<PushSendResult> {
-    const vapid = getVapidConfig();
     if (!vapid) {
       return { ok: false, statusCode: 0, permanentFailure: false };
     }
@@ -82,21 +86,16 @@ export function createPushSender(): PushSender {
   };
 }
 
-/** 异步处理到期 outbox（不阻塞下单响应）。 */
-export function scheduleOutboxProcessing(delayMs = 2200): void {
-  const run = async () => {
-    try {
-      const { processDueOutbox } = await import('@taomenu/db');
-      const { getDb } = await import('@/lib/db');
-      await processDueOutbox(getDb(), createPushSender());
-    } catch (error) {
-      console.error('[push-outbox]', error);
-    }
-  };
-
-  if (delayMs <= 0) {
-    void run();
-    return;
-  }
-  setTimeout(() => void run(), delayMs);
+/**
+ * 响应返回后投递一条 outbox 事件（不阻塞下单响应）。
+ * 只处理本请求写入的事件，避免顺带把别店积压的旧事件推出去。
+ */
+export function scheduleOutboxDelivery(eventId: string, delayMs = 0): void {
+  const db = getDb();
+  const send = createPushSender();
+  runAfterResponse(
+    (promise) => getCloudflareContext().ctx.waitUntil(promise),
+    () => processOneOutboxEvent(db, eventId, send),
+    { label: 'push-outbox', delayMs },
+  );
 }

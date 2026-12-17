@@ -38,9 +38,10 @@
 
 - Service Worker：`apps/app/public/sw.js`（push + notificationclick + 壳缓存）；**顾客 `/m/*` 不注册、不申请权限**
 - VAPID：`@pushforge/builder`（Web Crypto，Workers 可用）；密钥在 `.dev.vars`
-- 新订单：同路径写 `notification_outbox`（`not_before` +2s），下单 API `scheduleOutboxProcessing`；仍为 `submitted` 才投递
+- 新订单：同路径写 `notification_outbox`（`not_before` +2s），下单 API `scheduleOutboxDelivery(outboxId, 2200)`；仍为 `submitted` 才投递。服务请求同样按自己的 outboxId 立即投递
+- **响应后的任务必须进 `ctx.waitUntil`**（`lib/after-response.ts`）：Workers 返回响应后会取消裸 `setTimeout` / 悬空 Promise。2026-12 之前订单推送一直这样被丢掉，而测试推送因为在请求内 await 一直正常，掩盖了问题。`waitUntil` 最多延长约 30 秒
 - 永久失效：Push 404/410 → `disabled_at`；测试推送点击后 `verified_at`
-- 补扫：`POST /api/internal/process-outbox`（可选 `Authorization: Bearer CRON_SECRET`）
+- 补扫：`POST /api/internal/process-outbox`（可选 `Authorization: Bearer CRON_SECRET`）。它会处理所有到期的 pending/failed 事件且不看事件新旧，调用前先确认没有过期积压，否则会把几小时前的通知推给店主
 - Terminal UI：安装引导 + 开通知 + 测试 + 点击验证
 
 ## Email Sending + 部署约定（2026-07-28）

@@ -115,8 +115,9 @@ export async function createServiceRequest(db: Db, input: CreateServiceRequestIn
     resolvedAt: null,
   });
 
+  let outboxId: string | null = null;
   try {
-    await enqueueNotification(db, {
+    outboxId = await enqueueNotification(db, {
       storeId: input.storeId,
       eventType: 'service_request.created',
       entityId: id,
@@ -137,6 +138,7 @@ export async function createServiceRequest(db: Db, input: CreateServiceRequestIn
     publicToken,
     status: 'open' as const,
     type: input.type,
+    outboxId,
   };
 }
 
