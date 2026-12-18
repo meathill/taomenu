@@ -15,5 +15,5 @@ Stripe 对接与 VND/USD/JPY/CNY 多币种计费已实现并配置完成（issue
 - [ ] Playwright e2e（含双店主隔离场景）
 - [ ] 限流与桌码 token 滥用细化自动化
 - [ ] 审计日志（订单、菜单、设置变更）
-- [ ] Push 投递失败的自动重试（现在 waitUntil 只投一次；需要时接 Cloudflare Queue）
+- [ ] Push 链路收尾：#34 #35 #36 #37 #38 #40
 - [ ] 需要时再加 `apps/realtime`（多终端实时协作）
