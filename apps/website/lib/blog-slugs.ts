@@ -54,6 +54,12 @@ export const BLOG_POST_SLUGS = {
     zh: 'phan-biet-menu-qr-va-qr-order',
     ja: 'qr-menyuu-to-qr-order',
   },
+  'cach-bat-thong-bao-don-moi': {
+    vi: 'cach-bat-thong-bao-don-moi',
+    en: 'cach-bat-thong-bao-don-moi',
+    zh: 'cach-bat-thong-bao-don-moi',
+    ja: 'shin-chumon-tsuchi-settei',
+  },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type BlogContentKey = keyof typeof BLOG_POST_SLUGS;

@@ -18,19 +18,19 @@ describe('sync-cms-articles', () => {
   });
 
   describe('loadAllBlogArticles', () => {
-    it('能够成功加载所有 32 篇博客 Markdown 文件', () => {
+    it('能够成功加载所有 36 篇博客 Markdown 文件', () => {
       const articles = loadAllBlogArticles();
-      expect(articles.length).toBe(32);
+      expect(articles.length).toBe(36);
 
       const viArticles = articles.filter((a) => a.folderLocale === 'vi');
       const enArticles = articles.filter((a) => a.folderLocale === 'en');
       const zhArticles = articles.filter((a) => a.folderLocale === 'zh');
       const jaArticles = articles.filter((a) => a.folderLocale === 'ja');
 
-      expect(viArticles.length).toBe(8);
-      expect(enArticles.length).toBe(8);
-      expect(zhArticles.length).toBe(8);
-      expect(jaArticles.length).toBe(8);
+      expect(viArticles.length).toBe(9);
+      expect(enArticles.length).toBe(9);
+      expect(zhArticles.length).toBe(9);
+      expect(jaArticles.length).toBe(9);
 
       for (const article of articles) {
         expect(article.title).toBeTruthy();
@@ -54,6 +54,7 @@ describe('sync-cms-articles', () => {
         'menu-da-ngon-ngu-cho-khach-du-lich',
         'quan-an-nho-co-can-may-pos-khong',
         'phan-biet-menu-qr-va-qr-order',
+        'cach-bat-thong-bao-don-moi',
       ].sort();
       const jaSlugs = [
         'qr-chumon-reji-kaikei',
@@ -64,6 +65,7 @@ describe('sync-cms-articles', () => {
         'tagengo-qr-menyuu',
         'kogata-inshokuten-pos',
         'qr-menyuu-to-qr-order',
+        'shin-chumon-tsuchi-settei',
       ].sort();
 
       for (const loc of ['vi', 'en', 'zh']) {

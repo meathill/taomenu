@@ -19,19 +19,19 @@ describe('sync-cms-articles', () => {
   });
 
   describe('loadAllBlogArticles', () => {
-    it('能够成功加载所有 32 篇博客 Markdown 文件', () => {
+    it('能够成功加载所有 36 篇博客 Markdown 文件', () => {
       const articles = loadAllBlogArticles();
-      expect(articles.length).toBe(32);
+      expect(articles.length).toBe(36);
 
       const viArticles = articles.filter((a) => a.folderLocale === 'vi');
       const enArticles = articles.filter((a) => a.folderLocale === 'en');
       const zhArticles = articles.filter((a) => a.folderLocale === 'zh');
       const jaArticles = articles.filter((a) => a.folderLocale === 'ja');
 
-      expect(viArticles.length).toBe(8);
-      expect(enArticles.length).toBe(8);
-      expect(zhArticles.length).toBe(8);
-      expect(jaArticles.length).toBe(8);
+      expect(viArticles.length).toBe(9);
+      expect(enArticles.length).toBe(9);
+      expect(zhArticles.length).toBe(9);
+      expect(jaArticles.length).toBe(9);
 
       for (const article of articles) {
         expect(article.title).toBeTruthy();
@@ -55,6 +55,7 @@ describe('sync-cms-articles', () => {
         'menu-da-ngon-ngu-cho-khach-du-lich',
         'quan-an-nho-co-can-may-pos-khong',
         'phan-biet-menu-qr-va-qr-order',
+        'cach-bat-thong-bao-don-moi',
       ].sort();
 
       // ja 使用罗马字 slug（#12），按 blog-slugs.ts 映射回稳定的历史 slug 后比较
@@ -73,7 +74,7 @@ describe('sync-cms-articles', () => {
     it('把 ja 罗马字 slug 映射回 CMS 中的历史越南语 slug', () => {
       const legacy = loadLegacySlugMap();
       expect(legacy.get('ja:qr-menyuu-to-qr-order')).toBe('phan-biet-menu-qr-va-qr-order');
-      expect(legacy.size).toBe(8);
+      expect(legacy.size).toBe(9);
     });
   });
 
