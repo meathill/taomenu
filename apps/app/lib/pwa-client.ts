@@ -61,7 +61,7 @@ export async function registerStaffServiceWorker(): Promise<ServiceWorkerRegistr
   }
 }
 
-function urlBase64ToUint8Array(base64String: string): Uint8Array {
+export function urlBase64ToUint8Array(base64String: string): Uint8Array {
   const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
   const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
   const raw = atob(base64);
@@ -72,14 +72,41 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array {
   return output;
 }
 
+export function applicationServerKeysMatch(
+  existingKey: ArrayBuffer | null,
+  vapidPublicKey: string,
+): boolean {
+  if (!existingKey) return false;
+  let expected: Uint8Array;
+  try {
+    expected = urlBase64ToUint8Array(vapidPublicKey);
+  } catch {
+    return false;
+  }
+  const actual = new Uint8Array(existingKey);
+  if (actual.length !== expected.length) return false;
+  for (let i = 0; i < actual.length; i++) {
+    if (actual[i] !== expected[i]) return false;
+  }
+  return true;
+}
+
 export async function subscribePush(
   registration: ServiceWorkerRegistration,
   vapidPublicKey: string,
+  options: { forceResubscribe?: boolean } = {},
 ): Promise<PushSubscription | null> {
   try {
     const existing = await registration.pushManager.getSubscription();
     if (existing) {
-      return existing;
+      const existingKey = existing.options?.applicationServerKey ?? null;
+      const shouldReplace =
+        options.forceResubscribe === true ||
+        (existingKey !== null && !applicationServerKeysMatch(existingKey, vapidPublicKey));
+      if (!shouldReplace) {
+        return existing;
+      }
+      await existing.unsubscribe();
     }
     return await registration.pushManager.subscribe({
       userVisibleOnly: true,

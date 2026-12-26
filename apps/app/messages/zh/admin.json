@@ -61,6 +61,7 @@
   "navUsers": "用户",
   "navStores": "门店",
   "navBehavior": "行为",
+  "navPush": "推送",
   "navAgents": "代理商",
   "range7d": "近 7 天",
   "range30d": "近 30 天",
@@ -122,5 +123,18 @@
   "cash": "现金",
   "bankTransfer": "转账",
   "other": "其他",
-  "emptyBehavior": "该时间段内暂无行为数据。"
+  "emptyBehavior": "该时间段内暂无行为数据。",
+  "pushTitle": "推送投递诊断",
+  "pushRecentTitle": "最近通知事件",
+  "pushEmpty": "该时间段内暂无通知事件。",
+  "pushStatTotal": "事件总数",
+  "pushStatCompleted": "已完成",
+  "pushStatFailed": "失败",
+  "pushStatNoSubs": "无订阅",
+  "pushStatExpired": "已过期",
+  "pushStatActiveSubs": "活跃订阅",
+  "pushStatStores": "已开通门店",
+  "pushColAttempts": "尝试次数",
+  "pushColCodes": "投递状态码",
+  "pushColError": "最后错误"
 }

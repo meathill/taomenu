@@ -115,12 +115,42 @@ self.addEventListener('notificationclick', (event) => {
 });
 
 self.addEventListener('pushsubscriptionchange', (event) => {
-  // 浏览器轮换 subscription 时通知页面重新订阅
+  // 浏览器轮换 subscription 时优先直接上报服务端，同时通知已打开窗口做一次校验
   event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+    (async () => {
+      try {
+        let nextSub = event.newSubscription || null;
+        if (!nextSub && event.oldSubscription?.options) {
+          nextSub = await self.registration.pushManager.subscribe(event.oldSubscription.options);
+        }
+        if (nextSub) {
+          const json = nextSub.toJSON();
+          if (json?.endpoint && json?.keys?.p256dh && json?.keys?.auth) {
+            await fetch('/api/push/subscription-change', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                oldEndpoint: event.oldSubscription?.endpoint ?? null,
+                subscription: {
+                  endpoint: json.endpoint,
+                  keys: {
+                    p256dh: json.keys.p256dh,
+                    auth: json.keys.auth,
+                  },
+                },
+              }),
+            }).catch(() => undefined);
+          }
+        }
+      } catch {
+        // 失败时留待页面下次打开时校验并补救
+      }
+
+      const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
       for (const client of clients) {
         client.postMessage({ type: 'pushsubscriptionchange' });
       }
-    }),
+    })(),
   );
 });

@@ -12,6 +12,12 @@ export {
   resolveAdminPage,
 } from './admin-directory';
 export {
+  type AdminPushDeliveryRow,
+  type AdminPushDiagnostics,
+  type AdminPushEventRow,
+  getAdminPushDiagnostics,
+} from './admin-push';
+export {
   ADMIN_RANGE_DAYS,
   type AdminBehavior,
   type AdminDailyPoint,
@@ -191,19 +197,29 @@ export {
   type PublicMenuPayload,
 } from './public-menu';
 export {
-  disableSubscription,
   enqueueNotification,
   enqueueOrderSubmittedNotification,
-  getSubscriptionForStore,
-  listActiveSubscriptions,
-  markSubscriptionVerified,
+  MAX_OUTBOX_ATTEMPTS,
+  nextRetryDelayMs,
+  OUTBOX_MAX_AGE_MS,
+  OUTBOX_STALE_PROCESSING_MS,
+  type OutboxDeliveryDetail,
   type PushSender,
   type PushSendResult,
   processDueOutbox,
   processOneOutboxEvent,
+} from './push';
+export {
+  type ActorPushSubscriptionList,
+  disableSubscription,
+  getSubscriptionForStore,
+  listActiveSubscriptions,
+  listActorPushSubscriptions,
+  markSubscriptionVerified,
+  rotatePushSubscriptionEndpoint,
   type SaveSubscriptionInput,
   upsertPushSubscription,
-} from './push';
+} from './push-subscriptions';
 export {
   type CreateServiceRequestInput,
   createServiceRequest,

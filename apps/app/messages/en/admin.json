@@ -61,6 +61,7 @@
   "navUsers": "Users",
   "navStores": "Stores",
   "navBehavior": "Behavior",
+  "navPush": "Push",
   "navAgents": "Agents",
   "range7d": "Last 7 days",
   "range30d": "Last 30 days",
@@ -122,5 +123,18 @@
   "cash": "Cash",
   "bankTransfer": "Bank transfer",
   "other": "Other",
-  "emptyBehavior": "No activity in this period."
+  "emptyBehavior": "No activity in this period.",
+  "pushTitle": "Push delivery diagnostics",
+  "pushRecentTitle": "Recent notification events",
+  "pushEmpty": "No notification events in this period.",
+  "pushStatTotal": "Total events",
+  "pushStatCompleted": "Completed",
+  "pushStatFailed": "Failed",
+  "pushStatNoSubs": "No subscriptions",
+  "pushStatExpired": "Expired",
+  "pushStatActiveSubs": "Active subscriptions",
+  "pushStatStores": "Stores with push",
+  "pushColAttempts": "Attempts",
+  "pushColCodes": "Delivery codes",
+  "pushColError": "Last error"
 }

@@ -1,8 +1,11 @@
-import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, it } from 'vitest';
 
-const migration = readFileSync(new URL('../migrations/0019_optional_item_price.sql', import.meta.url), 'utf8');
+const migration = readFileSync(
+  new URL('../migrations/0019_optional_item_price.sql', import.meta.url),
+  'utf8',
+);
 
 const setupSql = `
 PRAGMA foreign_keys = ON;
@@ -172,8 +175,11 @@ describe('0019_optional_item_price', () => {
     expect(price?.notnull).toBe(0);
     expect(unit?.notnull).toBe(0);
     expect(
-      (sqlite.prepare("SELECT price_amount FROM menu_items WHERE id='i1'").get() as { price_amount: number })
-        .price_amount,
+      (
+        sqlite.prepare("SELECT price_amount FROM menu_items WHERE id='i1'").get() as {
+          price_amount: number;
+        }
+      ).price_amount,
     ).toBe(0);
     expect(sqlite.prepare('PRAGMA foreign_key_check').all()).toEqual([]);
     sqlite.exec(

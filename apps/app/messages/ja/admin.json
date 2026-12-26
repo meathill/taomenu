@@ -61,6 +61,7 @@
   "navUsers": "ユーザー",
   "navStores": "店舗",
   "navBehavior": "行動",
+  "navPush": "プッシュ通知",
   "navAgents": "代理店",
   "range7d": "直近 7 日間",
   "range30d": "直近 30 日間",
@@ -122,5 +123,18 @@
   "cash": "現金",
   "bankTransfer": "振込",
   "other": "その他",
-  "emptyBehavior": "この期間のデータはありません。"
+  "emptyBehavior": "この期間のデータはありません。",
+  "pushTitle": "プッシュ通知診断",
+  "pushRecentTitle": "最近の通知イベント",
+  "pushEmpty": "この期間の通知イベントはありません。",
+  "pushStatTotal": "イベント総数",
+  "pushStatCompleted": "完了",
+  "pushStatFailed": "失敗",
+  "pushStatNoSubs": "購読なし",
+  "pushStatExpired": "期限切れ",
+  "pushStatActiveSubs": "有効な購読",
+  "pushStatStores": "通知有効店舗",
+  "pushColAttempts": "試行回数",
+  "pushColCodes": "配信コード",
+  "pushColError": "最新エラー"
 }

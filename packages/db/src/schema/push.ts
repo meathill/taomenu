@@ -26,7 +26,9 @@ export const pushSubscriptions = sqliteTable(
     verifiedAt: integer('verified_at', { mode: 'timestamp_ms' }),
     disabledAt: integer('disabled_at', { mode: 'timestamp_ms' }),
   },
-  (table) => [uniqueIndex('push_subscriptions_endpoint_unique').on(table.endpoint)],
+  (table) => [
+    uniqueIndex('push_subscriptions_store_endpoint_unique').on(table.storeId, table.endpoint),
+  ],
 );
 
 export const OUTBOX_STATUSES = ['pending', 'processing', 'completed', 'failed'] as const;

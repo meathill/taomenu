@@ -61,6 +61,7 @@
   "navUsers": "Người dùng",
   "navStores": "Quán",
   "navBehavior": "Hành vi",
+  "navPush": "Thông báo đẩy",
   "navAgents": "Đại lý",
   "range7d": "7 ngày qua",
   "range30d": "30 ngày qua",
@@ -122,5 +123,18 @@
   "cash": "Tiền mặt",
   "bankTransfer": "Chuyển khoản",
   "other": "Khác",
-  "emptyBehavior": "Chưa có dữ liệu trong khoảng này."
+  "emptyBehavior": "Chưa có dữ liệu trong khoảng này.",
+  "pushTitle": "Chẩn đoán thông báo đẩy",
+  "pushRecentTitle": "Sự kiện thông báo gần đây",
+  "pushEmpty": "Chưa có sự kiện thông báo nào trong khoảng này.",
+  "pushStatTotal": "Tổng sự kiện",
+  "pushStatCompleted": "Hoàn tất",
+  "pushStatFailed": "Thất bại",
+  "pushStatNoSubs": "Không có đăng ký",
+  "pushStatExpired": "Hết hạn",
+  "pushStatActiveSubs": "Đăng ký đang hoạt động",
+  "pushStatStores": "Quán đã bật đẩy",
+  "pushColAttempts": "Số lần thử",
+  "pushColCodes": "Mã phản hồi",
+  "pushColError": "Lỗi gần nhất"
 }

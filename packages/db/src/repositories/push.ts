@@ -1,125 +1,27 @@
-import { getPushCopy, type PushCopy } from '@taomenu/shared';
-import { and, eq, isNull, lt, lte, or } from 'drizzle-orm';
+import { getPushCopy } from '@taomenu/shared';
+import { and, asc, eq, inArray, isNull, lt, lte, ne, or } from 'drizzle-orm';
 import {
   type NotificationEventType,
   notificationDeliveries,
   notificationOutbox,
-  type PushSubjectType,
   pushSubscriptions,
 } from '../schema/push';
 import { stores } from '../schema/stores';
 import { orders } from '../schema/tables-orders';
 import { nowMs } from '../time';
-import type { Db, StoreContext } from '../types';
+import type { Db } from '../types';
+import { buildPushPayload } from './push-payload';
+import { disableSubscription, listActiveSubscriptions } from './push-subscriptions';
 
-export type SaveSubscriptionInput = {
-  subjectType: PushSubjectType;
-  userId?: string | null;
-  terminalId?: string | null;
-  endpoint: string;
-  p256dhKey: string;
-  authKey: string;
-  platform?: string | null;
-  userAgent?: string | null;
-};
+export const OUTBOX_MAX_AGE_MS = 10 * 60 * 1000;
+export const OUTBOX_STALE_PROCESSING_MS = 2 * 60 * 1000;
+export const MAX_OUTBOX_ATTEMPTS = 5;
 
-/** 按 endpoint upsert，归属当前门店。 */
-export async function upsertPushSubscription(
-  ctx: StoreContext,
-  db: Db,
-  input: SaveSubscriptionInput,
-) {
-  const existing = await db
-    .select()
-    .from(pushSubscriptions)
-    .where(eq(pushSubscriptions.endpoint, input.endpoint))
-    .limit(1);
+const RETRY_DELAYS_MS = [15_000, 30_000, 60_000, 120_000] as const;
 
-  const now = nowMs();
-
-  if (existing[0]) {
-    if (existing[0].storeId !== ctx.storeId) {
-      // 旧 endpoint 被别的店占用：改绑到当前店（设备换店）
-    }
-    await db
-      .update(pushSubscriptions)
-      .set({
-        storeId: ctx.storeId,
-        subjectType: input.subjectType,
-        userId: input.userId ?? existing[0].userId,
-        terminalId: input.terminalId ?? existing[0].terminalId,
-        p256dhKey: input.p256dhKey,
-        authKey: input.authKey,
-        platform: input.platform ?? existing[0].platform,
-        userAgent: input.userAgent ?? existing[0].userAgent,
-        disabledAt: null,
-      })
-      .where(eq(pushSubscriptions.id, existing[0].id));
-    return { id: existing[0].id, reused: true as const };
-  }
-
-  const id = crypto.randomUUID();
-  await db.insert(pushSubscriptions).values({
-    id,
-    storeId: ctx.storeId,
-    subjectType: input.subjectType,
-    terminalId: input.terminalId ?? null,
-    userId: input.userId ?? null,
-    endpoint: input.endpoint,
-    p256dhKey: input.p256dhKey,
-    authKey: input.authKey,
-    platform: input.platform ?? null,
-    userAgent: input.userAgent ?? null,
-    createdAt: now,
-    lastSuccessAt: null,
-    verifiedAt: null,
-    disabledAt: null,
-  });
-  return { id, reused: false as const };
-}
-
-export async function listActiveSubscriptions(db: Db, storeId: string) {
-  return db
-    .select()
-    .from(pushSubscriptions)
-    .where(and(eq(pushSubscriptions.storeId, storeId), isNull(pushSubscriptions.disabledAt)));
-}
-
-export async function disableSubscription(db: Db, subscriptionId: string) {
-  await db
-    .update(pushSubscriptions)
-    .set({ disabledAt: nowMs() })
-    .where(eq(pushSubscriptions.id, subscriptionId));
-}
-
-export async function markSubscriptionVerified(ctx: StoreContext, db: Db, subscriptionId: string) {
-  const rows = await db
-    .select()
-    .from(pushSubscriptions)
-    .where(
-      and(eq(pushSubscriptions.id, subscriptionId), eq(pushSubscriptions.storeId, ctx.storeId)),
-    )
-    .limit(1);
-  if (!rows[0] || rows[0].disabledAt) {
-    return false;
-  }
-  const now = nowMs();
-  await db
-    .update(pushSubscriptions)
-    .set({ verifiedAt: now, lastSuccessAt: now })
-    .where(eq(pushSubscriptions.id, subscriptionId));
-  return true;
-}
-
-export async function getSubscriptionForStore(ctx: StoreContext, db: Db, subscriptionId: string) {
-  const rows = await db
-    .select()
-    .from(pushSubscriptions)
-    .where(
-      and(eq(pushSubscriptions.id, subscriptionId), eq(pushSubscriptions.storeId, ctx.storeId)),
-    )
-    .limit(1);
-  return rows[0] ?? null;
+export function nextRetryDelayMs(attempts: number): number {
+  const index = Math.min(Math.max(attempts - 1, 0), RETRY_DELAYS_MS.length - 1);
+  return RETRY_DELAYS_MS[index] ?? RETRY_DELAYS_MS[RETRY_DELAYS_MS.length - 1]!;
 }
 
 export async function enqueueNotification(
@@ -129,7 +31,6 @@ export async function enqueueNotification(
     eventType: NotificationEventType;
     entityId: string;
     payload?: Record<string, unknown>;
-    /** 延迟发送（ms），用于「仍为 submitted 再推」 */
     delayMs?: number;
   },
 ) {
@@ -156,6 +57,15 @@ export type PushSendResult = {
   ok: boolean;
   statusCode: number;
   permanentFailure: boolean;
+  needsResubscribe?: boolean;
+};
+
+export type OutboxDeliveryDetail = {
+  subscriptionId: string;
+  ok: boolean;
+  statusCode: number;
+  permanentFailure: boolean;
+  needsResubscribe: boolean;
 };
 
 export type PushSender = (input: {
@@ -165,22 +75,67 @@ export type PushSender = (input: {
   payload: Record<string, unknown>;
 }) => Promise<PushSendResult>;
 
-/**
- * 处理到期 outbox：检查订单仍 submitted（新单）后，向门店有效 subscription 发 Push。
- * Queue 未接入前由请求路径/定时扫触发。
- */
+function isStaleProcessingCondition(staleBefore: Date) {
+  return and(
+    eq(notificationOutbox.status, 'processing'),
+    or(isNull(notificationOutbox.processedAt), lte(notificationOutbox.processedAt, staleBefore)),
+  );
+}
+
+// 处理到期 outbox：先清理过期事件，再按创建时间升序补扫可重试事件（排除 push.test）
 export async function processDueOutbox(db: Db, send: PushSender, limit = 20) {
   const now = nowMs();
-  const events = await db
-    .select()
+  const expireBefore = new Date(now.getTime() - OUTBOX_MAX_AGE_MS);
+  const staleBefore = new Date(now.getTime() - OUTBOX_STALE_PROCESSING_MS);
+
+  const expiredRows = await db
+    .select({ id: notificationOutbox.id })
     .from(notificationOutbox)
     .where(
       and(
-        or(eq(notificationOutbox.status, 'pending'), eq(notificationOutbox.status, 'failed')),
-        lte(notificationOutbox.notBefore, now),
-        lt(notificationOutbox.attempts, 5),
+        ne(notificationOutbox.eventType, 'push.test'),
+        lt(notificationOutbox.createdAt, expireBefore),
+        or(
+          eq(notificationOutbox.status, 'pending'),
+          eq(notificationOutbox.status, 'failed'),
+          isStaleProcessingCondition(staleBefore),
+        ),
+      ),
+    );
+
+  if (expiredRows.length > 0) {
+    await db
+      .update(notificationOutbox)
+      .set({
+        status: 'completed',
+        processedAt: now,
+        lastError: 'expired',
+      })
+      .where(
+        inArray(
+          notificationOutbox.id,
+          expiredRows.map((row) => row.id),
+        ),
+      );
+  }
+
+  const events = await db
+    .select({ id: notificationOutbox.id })
+    .from(notificationOutbox)
+    .where(
+      and(
+        ne(notificationOutbox.eventType, 'push.test'),
+        lt(notificationOutbox.attempts, MAX_OUTBOX_ATTEMPTS),
+        or(
+          and(
+            or(eq(notificationOutbox.status, 'pending'), eq(notificationOutbox.status, 'failed')),
+            lte(notificationOutbox.notBefore, now),
+          ),
+          isStaleProcessingCondition(staleBefore),
+        ),
       ),
     )
+    .orderBy(asc(notificationOutbox.createdAt))
     .limit(limit);
 
   let processed = 0;
@@ -188,7 +143,7 @@ export async function processDueOutbox(db: Db, send: PushSender, limit = 20) {
     await processOneOutboxEvent(db, event.id, send);
     processed += 1;
   }
-  return { processed };
+  return { processed, expired: expiredRows.length };
 }
 
 export async function processOneOutboxEvent(db: Db, eventId: string, send: PushSender) {
@@ -198,16 +153,45 @@ export async function processOneOutboxEvent(db: Db, eventId: string, send: PushS
     .where(eq(notificationOutbox.id, eventId))
     .limit(1);
   const event = rows[0];
-  if (!event) return { skipped: true as const };
+  if (!event) return { skipped: true as const, reason: 'not_found' as const };
 
   const now = nowMs();
-  await db
+  const staleBefore = new Date(now.getTime() - OUTBOX_STALE_PROCESSING_MS);
+
+  // 原子抢占：防止并发重复投递，同时允许回收卡死超过 2 分钟的 processing 事件
+  const claim = await db
     .update(notificationOutbox)
     .set({
       status: 'processing',
       attempts: event.attempts + 1,
+      processedAt: now,
     })
-    .where(eq(notificationOutbox.id, eventId));
+    .where(
+      and(
+        eq(notificationOutbox.id, eventId),
+        or(
+          eq(notificationOutbox.status, 'pending'),
+          eq(notificationOutbox.status, 'failed'),
+          isStaleProcessingCondition(staleBefore),
+        ),
+      ),
+    );
+  if (claim.meta.changes === 0) {
+    return { skipped: true as const, reason: 'already_claimed' as const };
+  }
+
+  const nextAttempts = event.attempts + 1;
+
+  if (
+    event.eventType !== 'push.test' &&
+    now.getTime() - event.createdAt.getTime() > OUTBOX_MAX_AGE_MS
+  ) {
+    await db
+      .update(notificationOutbox)
+      .set({ status: 'completed', processedAt: now, lastError: 'expired' })
+      .where(eq(notificationOutbox.id, eventId));
+    return { skipped: true as const, reason: 'expired' as const };
+  }
 
   if (event.eventType === 'order.submitted') {
     const orderRows = await db
@@ -225,8 +209,20 @@ export async function processOneOutboxEvent(db: Db, eventId: string, send: PushS
     }
   }
 
-  const subscriptions = await listActiveSubscriptions(db, event.storeId);
+  const activeSubscriptions = await listActiveSubscriptions(db, event.storeId);
+  const subscriptions =
+    event.eventType === 'push.test'
+      ? activeSubscriptions.filter((sub) => sub.id === event.entityId)
+      : activeSubscriptions;
+
   if (subscriptions.length === 0) {
+    if (event.eventType === 'push.test') {
+      await db
+        .update(notificationOutbox)
+        .set({ status: 'failed', processedAt: now, lastError: 'subscription_not_active' })
+        .where(eq(notificationOutbox.id, eventId));
+      return { skipped: false as const, anySent: false, deliveries: [] as OutboxDeliveryDetail[] };
+    }
     await db
       .update(notificationOutbox)
       .set({ status: 'completed', processedAt: now, lastError: 'no_subscriptions' })
@@ -234,20 +230,35 @@ export async function processOneOutboxEvent(db: Db, eventId: string, send: PushS
     return { skipped: true as const, reason: 'no_subscriptions' as const };
   }
 
-  // push 正文按店铺 baseLocale 本地化
+  // push 正文按店铺 baseLocale 本地化，标题带上店名便于多店区分
   const storeRows = await db
-    .select({ baseLocale: stores.baseLocale })
+    .select({ name: stores.name, baseLocale: stores.baseLocale })
     .from(stores)
     .where(eq(stores.id, event.storeId))
     .limit(1);
+  const storeName = storeRows[0]?.name ?? null;
   const copy = getPushCopy(storeRows[0]?.baseLocale);
 
-  const payload = buildPayload(event, copy);
+  // 先查已有投递记录，避免重试时对已经 sent 或 gone 的订阅重复发送
+  const existingDeliveries = await db
+    .select()
+    .from(notificationDeliveries)
+    .where(eq(notificationDeliveries.eventId, eventId));
+  const deliveryBySub = new Map(existingDeliveries.map((row) => [row.subscriptionId, row]));
+
+  const payload = buildPushPayload(event, copy, storeName);
+  const deliveries: OutboxDeliveryDetail[] = [];
   let anySent = false;
+  let hasRetryableFailure = false;
   let lastError: string | null = null;
 
   for (const sub of subscriptions) {
-    if (event.eventType === 'push.test' && event.entityId !== sub.id) {
+    const existing = deliveryBySub.get(sub.id);
+    if (existing?.status === 'sent') {
+      anySent = true;
+      continue;
+    }
+    if (existing?.status === 'gone') {
       continue;
     }
 
@@ -258,48 +269,28 @@ export async function processOneOutboxEvent(db: Db, eventId: string, send: PushS
       payload,
     });
 
-    const deliveryId = crypto.randomUUID();
-    const existingDelivery = await db
-      .select({ id: notificationDeliveries.id })
-      .from(notificationDeliveries)
-      .where(
-        and(
-          eq(notificationDeliveries.eventId, eventId),
-          eq(notificationDeliveries.subscriptionId, sub.id),
-        ),
-      )
-      .limit(1);
-
-    if (existingDelivery[0] && result.ok) {
-      anySent = true;
-      continue;
-    }
-
-    const deliveryStatus = result.permanentFailure
+    const needsResubscribe = Boolean(result.needsResubscribe);
+    const isInvalidSub = result.permanentFailure || needsResubscribe;
+    const deliveryStatus = isInvalidSub
       ? ('gone' as const)
       : result.ok
         ? ('sent' as const)
         : ('failed' as const);
 
-    if (existingDelivery[0]) {
-      const prev = await db
-        .select({ attempts: notificationDeliveries.attempts })
-        .from(notificationDeliveries)
-        .where(eq(notificationDeliveries.id, existingDelivery[0].id))
-        .limit(1);
+    if (existing) {
       await db
         .update(notificationDeliveries)
         .set({
           status: deliveryStatus,
           responseCode: result.statusCode,
-          attempts: (prev[0]?.attempts ?? 0) + 1,
+          attempts: existing.attempts + 1,
           lastAttemptAt: now,
           deliveredAt: result.ok ? now : null,
         })
-        .where(eq(notificationDeliveries.id, existingDelivery[0].id));
+        .where(eq(notificationDeliveries.id, existing.id));
     } else {
       await db.insert(notificationDeliveries).values({
-        id: deliveryId,
+        id: crypto.randomUUID(),
         eventId,
         subscriptionId: sub.id,
         status: deliveryStatus,
@@ -310,88 +301,73 @@ export async function processOneOutboxEvent(db: Db, eventId: string, send: PushS
       });
     }
 
+    deliveries.push({
+      subscriptionId: sub.id,
+      ok: result.ok,
+      statusCode: result.statusCode,
+      permanentFailure: result.permanentFailure,
+      needsResubscribe,
+    });
+
     if (result.ok) {
       anySent = true;
       await db
         .update(pushSubscriptions)
         .set({ lastSuccessAt: now })
         .where(eq(pushSubscriptions.id, sub.id));
-    } else if (result.permanentFailure) {
+    } else if (isInvalidSub) {
       await disableSubscription(db, sub.id);
-      lastError = `gone:${sub.id}:${result.statusCode}`;
+      lastError = `${needsResubscribe ? 'resubscribe' : 'gone'}:${sub.id}:${result.statusCode}`;
     } else {
+      hasRetryableFailure = true;
       lastError = `fail:${sub.id}:${result.statusCode}`;
     }
   }
 
-  await db
-    .update(notificationOutbox)
-    .set({
-      status: anySent || event.eventType === 'push.test' ? 'completed' : 'failed',
-      processedAt: now,
-      lastError,
-    })
-    .where(eq(notificationOutbox.id, eventId));
-
-  return { skipped: false as const, anySent };
-}
-
-function buildPayload(
-  event: typeof notificationOutbox.$inferSelect,
-  copy: PushCopy,
-): Record<string, unknown> {
-  const base =
-    event.payloadJson != null ? (JSON.parse(event.payloadJson) as Record<string, unknown>) : {};
-
-  if (event.eventType === 'order.submitted') {
-    return {
-      type: 'order.submitted',
-      title: 'TaoMenu',
-      body: copy.newOrder,
-      url: '/terminal',
-      orderId: event.entityId,
-      tag: `order-${event.entityId}`,
-      ...base,
-    };
-  }
   if (event.eventType === 'push.test') {
-    return {
-      type: 'push.test',
-      title: 'TaoMenu',
-      body: copy.testNotification,
-      url: `/terminal?push_verify=${event.entityId}`,
-      subscriptionId: event.entityId,
-      tag: `push-test-${event.entityId}`,
-      ...base,
-    };
+    await db
+      .update(notificationOutbox)
+      .set({
+        status: anySent ? 'completed' : 'failed',
+        processedAt: now,
+        lastError,
+      })
+      .where(eq(notificationOutbox.id, eventId));
+    return { skipped: false as const, anySent, deliveries };
   }
-  if (event.eventType === 'service_request.created') {
-    // requestType 由入队方写入 payload，文案在投递时按店铺语言决定
-    const body =
-      base.requestType === 'request_bill'
-        ? copy.requestBill
-        : base.requestType === 'call_staff'
-          ? copy.callStaff
-          : copy.needAssistance;
-    return {
-      type: 'service_request.created',
-      title: 'TaoMenu',
-      body,
-      url: '/terminal',
-      tag: `svc-${event.entityId}`,
-      ...base,
-    };
+
+  if (!hasRetryableFailure && anySent) {
+    await db
+      .update(notificationOutbox)
+      .set({ status: 'completed', processedAt: now, lastError })
+      .where(eq(notificationOutbox.id, eventId));
+  } else if (hasRetryableFailure) {
+    await db
+      .update(notificationOutbox)
+      .set({
+        status: 'failed',
+        notBefore: new Date(now.getTime() + nextRetryDelayMs(nextAttempts)),
+        processedAt: now,
+        lastError,
+      })
+      .where(eq(notificationOutbox.id, eventId));
+  } else {
+    // 所有订阅均为永久失效/需重订，标记耗尽避免无效重扫
+    await db
+      .update(notificationOutbox)
+      .set({
+        status: 'failed',
+        attempts: MAX_OUTBOX_ATTEMPTS,
+        processedAt: now,
+        lastError,
+      })
+      .where(eq(notificationOutbox.id, eventId));
   }
-  return {
-    type: event.eventType,
-    title: 'TaoMenu',
-    body: copy.genericUpdate,
-    url: '/terminal',
-    ...base,
-  };
+
+  return { skipped: false as const, anySent, deliveries };
 }
 
-/** 新订单：写入 outbox（默认 2s 后投递，避免已接单仍推）。 */
+// 新订单：写入 outbox（默认 2s 后投递，避免已接单仍推）
 export async function enqueueOrderSubmittedNotification(db: Db, storeId: string, orderId: string) {
   return enqueueNotification(db, {
     storeId,

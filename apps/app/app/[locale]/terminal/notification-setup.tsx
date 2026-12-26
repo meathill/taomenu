@@ -4,6 +4,12 @@ import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 import { Button } from '@/components/button';
 import {
+  type ActivePushSubscriptionSummary,
+  decidePushSyncAction,
+  resolvePushTestErrorKey,
+} from '@/lib/push-sync';
+import {
+  applicationServerKeysMatch,
   detectPushCapability,
   platformHint,
   registerStaffServiceWorker,
@@ -24,36 +30,138 @@ type Status =
   | 'unsupported'
   | 'error';
 
+type MessageTone = 'success' | 'error';
+
+type TestPushResponse = {
+  error?: string;
+  statusCode?: number;
+  permanentFailure?: boolean;
+  needsResubscribe?: boolean;
+  result?: { anySent?: boolean };
+};
+
 export function NotificationSetup({ storeId }: NotificationSetupProps) {
   const t = useTranslations('terminal');
   const [status, setStatus] = useState<Status>('loading');
   const [message, setMessage] = useState<string | null>(null);
+  const [messageTone, setMessageTone] = useState<MessageTone>('success');
   const [subscriptionId, setSubscriptionId] = useState<string | null>(null);
+  const [needsForceResubscribe, setNeedsForceResubscribe] = useState(false);
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [deferredPrompt, setDeferredPrompt] = useState<{
     prompt: () => Promise<void>;
   } | null>(null);
 
+  const showMessage = useCallback((text: string, tone: MessageTone) => {
+    setMessage(text);
+    setMessageTone(tone);
+  }, []);
+
   const refreshCapability = useCallback(() => {
     const cap = detectPushCapability();
     if (!cap.serviceWorker || !cap.pushManager || !cap.notification) {
       setStatus('unsupported');
-      setMessage(cap.ios ? t('pushIosInstall') : t('pushNoSupport'));
+      showMessage(cap.ios ? t('pushIosInstall') : t('pushNoSupport'), 'error');
       return cap;
     }
     if (cap.ios && !cap.standalone) {
       setStatus('need_install');
-      setMessage(t('pushIosOnlyPwa'));
-      return cap;
-    }
-    if (!cap.standalone && cap.ios === false) {
-      // Android/desktop 可未安装就订阅，但建议安装
-      setStatus('ready');
+      showMessage(t('pushIosOnlyPwa'), 'error');
       return cap;
     }
     setStatus('ready');
     return cap;
-  }, [t]);
+  }, [showMessage, t]);
+
+  const saveSubscription = useCallback(
+    async (sub: PushSubscription) => {
+      const json = sub.toJSON();
+      const saveRes = await fetch(`/api/owner/stores/${storeId}/push/subscriptions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          endpoint: json.endpoint,
+          keys: json.keys,
+          platform: platformHint(),
+        }),
+      });
+      const saved = (await saveRes.json().catch(() => ({}))) as {
+        subscriptionId?: string;
+        error?: string;
+      };
+      if (!saveRes.ok || !saved.subscriptionId) {
+        return { ok: false as const, error: saved.error || t('pushSaveFailed') };
+      }
+      return { ok: true as const, subscriptionId: saved.subscriptionId };
+    },
+    [storeId, t],
+  );
+
+  const syncSubscription = useCallback(async () => {
+    const cap = detectPushCapability();
+    if (!cap.serviceWorker || !cap.pushManager || !cap.notification) return;
+    if (cap.ios && !cap.standalone) return;
+
+    const reg = await registerStaffServiceWorker();
+    if (!reg) return;
+    const localSub = await reg.pushManager.getSubscription();
+    if (!localSub) return;
+
+    const [vapidRes, listRes] = await Promise.all([
+      fetch(`/api/owner/stores/${storeId}/push/vapid-public-key`),
+      fetch(`/api/owner/stores/${storeId}/push/subscriptions`, { cache: 'no-store' }),
+    ]);
+    if (!vapidRes.ok || !listRes.ok) return;
+
+    const vapid = (await vapidRes.json()) as { configured: boolean; publicKey: string | null };
+    const listed = (await listRes.json()) as {
+      active: ActivePushSubscriptionSummary[];
+      disabledEndpoints: string[];
+    };
+    const existingKey = localSub.options?.applicationServerKey ?? null;
+    const keyMatches =
+      vapid.publicKey !== null && existingKey !== null
+        ? applicationServerKeysMatch(existingKey, vapid.publicKey)
+        : true;
+
+    const decision = decidePushSyncAction({
+      localEndpoint: localSub.endpoint,
+      keyMatches,
+      activeSubscriptions: listed.active,
+      disabledEndpoints: listed.disabledEndpoints,
+    });
+
+    if (decision.action === 'synced') {
+      setSubscriptionId(decision.subscription.id);
+      setNeedsForceResubscribe(false);
+      setStatus(decision.subscription.verifiedAt ? 'verified' : 'subscribed');
+      return;
+    }
+
+    if (decision.action === 'save_current') {
+      const saved = await saveSubscription(localSub);
+      if (saved.ok) {
+        setSubscriptionId(saved.subscriptionId);
+        setNeedsForceResubscribe(false);
+        setStatus('subscribed');
+      }
+      return;
+    }
+
+    if (decision.action === 'resubscribe') {
+      setNeedsForceResubscribe(true);
+      if (cap.permission === 'granted' && vapid.configured && vapid.publicKey) {
+        const nextSub = await subscribePush(reg, vapid.publicKey, { forceResubscribe: true });
+        if (!nextSub) return;
+        const saved = await saveSubscription(nextSub);
+        if (saved.ok) {
+          setSubscriptionId(saved.subscriptionId);
+          setNeedsForceResubscribe(false);
+          setStatus('subscribed');
+        }
+      }
+    }
+  }, [saveSubscription, storeId]);
 
   useEffect(() => {
     refreshCapability();
@@ -65,8 +173,14 @@ export function NotificationSetup({ storeId }: NotificationSetupProps) {
     }
     window.addEventListener('beforeinstallprompt', onBip);
 
-    // 注册 SW（仅 terminal / app，不在顾客页挂此组件）
-    void registerStaffServiceWorker();
+    function onSwMessage(event: MessageEvent) {
+      if (event.data?.type === 'pushsubscriptionchange') {
+        void syncSubscription();
+      }
+    }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', onSwMessage);
+    }
 
     const params = new URLSearchParams(window.location.search);
     const verifyId = params.get('push_verify');
@@ -78,28 +192,35 @@ export function NotificationSetup({ storeId }: NotificationSetupProps) {
         );
         if (res.ok) {
           setSubscriptionId(verifyId);
+          setNeedsForceResubscribe(false);
           setStatus('verified');
-          setMessage(t('pushConfirmed'));
+          showMessage(t('pushConfirmed'), 'success');
           window.history.replaceState({}, '', '/terminal');
         }
       })();
+    } else {
+      void syncSubscription();
     }
 
-    return () => window.removeEventListener('beforeinstallprompt', onBip);
-  }, [refreshCapability, storeId, t]);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBip);
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.removeEventListener('message', onSwMessage);
+      }
+    };
+  }, [refreshCapability, showMessage, storeId, syncSubscription, t]);
 
   async function enableNotifications() {
     setBusyAction('enable');
     setMessage(null);
     try {
       const cap = refreshCapability();
-      if (status === 'unsupported' || status === 'need_install') {
-        return;
-      }
+      if (!cap.serviceWorker || !cap.pushManager || !cap.notification) return;
+      if (cap.ios && !cap.standalone) return;
 
       const perm = await Notification.requestPermission();
       if (perm !== 'granted') {
-        setMessage(t('pushDenied'));
+        showMessage(t('pushDenied'), 'error');
         setStatus('error');
         return;
       }
@@ -107,40 +228,32 @@ export function NotificationSetup({ storeId }: NotificationSetupProps) {
       const vapidRes = await fetch(`/api/owner/stores/${storeId}/push/vapid-public-key`);
       const vapid = (await vapidRes.json()) as { configured: boolean; publicKey: string | null };
       if (!vapid.configured || !vapid.publicKey) {
-        setMessage(t('pushNoVapid'));
+        showMessage(t('pushNoVapid'), 'error');
         setStatus('error');
         return;
       }
 
       const reg = (await registerStaffServiceWorker()) || (await navigator.serviceWorker.ready);
-      const sub = await subscribePush(reg, vapid.publicKey);
+      const sub = await subscribePush(reg, vapid.publicKey, {
+        forceResubscribe: needsForceResubscribe,
+      });
       if (!sub) {
-        setMessage(t('pushSubFailed'));
+        showMessage(t('pushSubFailed'), 'error');
         setStatus('error');
         return;
       }
 
-      const json = sub.toJSON();
-      const saveRes = await fetch(`/api/owner/stores/${storeId}/push/subscriptions`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          endpoint: json.endpoint,
-          keys: json.keys,
-          platform: platformHint(),
-        }),
-      });
-      const saved = (await saveRes.json()) as { subscriptionId?: string; error?: string };
-      if (!saveRes.ok || !saved.subscriptionId) {
-        setMessage(saved.error || t('pushSaveFailed'));
+      const saved = await saveSubscription(sub);
+      if (!saved.ok) {
+        showMessage(saved.error, 'error');
         setStatus('error');
         return;
       }
 
       setSubscriptionId(saved.subscriptionId);
+      setNeedsForceResubscribe(false);
       setStatus('subscribed');
-      setMessage(t('pushEnabled'));
-      void cap;
+      showMessage(t('pushEnabled'), 'success');
     } finally {
       setBusyAction(null);
     }
@@ -155,12 +268,21 @@ export function NotificationSetup({ storeId }: NotificationSetupProps) {
         `/api/owner/stores/${storeId}/push/subscriptions/${subscriptionId}/test`,
         { method: 'POST' },
       );
-      const data = (await res.json()) as { error?: string };
-      if (!res.ok) {
-        setMessage(data.error || t('pushTestFailed'));
+      const data = (await res.json().catch(() => ({}))) as TestPushResponse;
+      if (!res.ok || data.result?.anySent === false) {
+        const errorKey = resolvePushTestErrorKey({
+          statusCode: data.statusCode,
+          permanentFailure: data.permanentFailure,
+          needsResubscribe: data.needsResubscribe,
+        });
+        showMessage(t(errorKey), 'error');
+        if (errorKey === 'pushTestGone' || errorKey === 'pushTestResubscribe') {
+          setNeedsForceResubscribe(true);
+          setStatus('error');
+        }
         return;
       }
-      setMessage(t('pushTestSent'));
+      showMessage(t('pushTestSent'), 'success');
     } finally {
       setBusyAction(null);
     }
@@ -172,7 +294,7 @@ export function NotificationSetup({ storeId }: NotificationSetupProps) {
       setDeferredPrompt(null);
       return;
     }
-    setMessage(detectPushCapability().ios ? t('pushIosHint') : t('pushDesktopHint'));
+    showMessage(detectPushCapability().ios ? t('pushIosHint') : t('pushDesktopHint'), 'success');
   }
 
   return (
@@ -183,7 +305,7 @@ export function NotificationSetup({ storeId }: NotificationSetupProps) {
       {message ? (
         <p
           className={
-            status === 'verified' || status === 'subscribed'
+            messageTone === 'success'
               ? 'mt-3 text-xs font-medium text-jade-600'
               : 'mt-3 text-xs font-medium text-brand-600'
           }

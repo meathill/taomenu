@@ -32,6 +32,7 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
     { href: '/admin/users', label: t('navUsers') },
     { href: '/admin/stores', label: t('navStores') },
     { href: '/admin/behavior', label: t('navBehavior') },
+    { href: '/admin/push', label: t('navPush') },
     { href: '/admin/agents', label: t('navAgents') },
   ];
 

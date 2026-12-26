@@ -33,5 +33,31 @@ export async function POST(_request: Request, context: RouteContext) {
   });
 
   const result = await processOneOutboxEvent(owner.db, eventId, createPushSender());
-  return Response.json({ eventId, result });
+  const delivery = !result.skipped
+    ? result.deliveries.find((item) => item.subscriptionId === subscriptionId)
+    : undefined;
+
+  if (result.skipped || !result.anySent) {
+    const statusCode = delivery?.statusCode ?? 0;
+    const permanentFailure = delivery?.permanentFailure ?? false;
+    const needsResubscribe = delivery?.needsResubscribe ?? false;
+    const httpStatus = permanentFailure ? 410 : needsResubscribe ? 409 : 502;
+    return Response.json(
+      {
+        error: 'PUSH_DELIVERY_FAILED',
+        eventId,
+        statusCode,
+        permanentFailure,
+        needsResubscribe,
+        result,
+      },
+      { status: httpStatus },
+    );
+  }
+
+  return Response.json({
+    eventId,
+    statusCode: delivery?.statusCode ?? 201,
+    result,
+  });
 }

@@ -329,3 +329,15 @@
 - 额度：放弃本身不产生额度；还没识别过就放弃（`cancelled` 且 `completedAt` 为空）不计入。已经识别出结果再放弃的仍计入，避免反复识别再放弃白用额度。
 - `getLatestMenuImport` 先调用 `retireUnappliableMenuImport`：已有分类、建议语言与主语言不同、且没有原文（修复前的草稿）时，标记为 `failed` + `LOCALE_MISMATCH`（失败不占额度，相当于退还），该状态不可重试（源文件已删），面板直接显示上传入口。GET 接口改为先读草稿再统计额度。
 - 前端：审核区始终有「放弃并重新识别」；草稿无法写入时按钮放在提示框里并突出显示；排队中和上传后未开始（draft）也能放弃；cancelled 状态显示上传入口。
+
+## Push 链路与终端配对决策（2026-12-26，#35–#40）
+
+- **多店独立订阅（#37）**：migration `0020_push_subscriptions_store_endpoint.sql` 移除 `endpoint` 全局唯一索引，改为 `(store_id, endpoint)` 复合唯一索引；推送标题统一为 `TaoMenu · ${storeName}`。
+- **可靠性与 Cron 补扫（#35, #38）**：
+  - `processOneOutboxEvent` 采用原子抢占（可回收超过 2 分钟卡死的 `processing`）、10 分钟防过期、先查 `notification_deliveries` 再发送去重、失败退避重试（15s/30s/60s/120s）；`push.test` 失败标 `failed` 且接口返回 410/409/502。
+  - TTL 由 60s 提至 600s；400/403 视为需重订并停用旧订阅。
+  - `apps/app/custom-worker.ts` 包装 OpenNext Worker 并挂每分钟 Cron 触发 `processDueOutbox`；纯 Web Push 发送逻辑抽到零 Next.js 依赖的 `apps/app/lib/push-sender.ts`，`scheduled` 直接传 `env` 与 `createDb(env.DB)`，不走 ALS 请求上下文。
+  - `/admin/push` 提供最近投递事件、状态码与错误诊断汇总。
+- **订阅自动恢复（#36）**：SW 的 `pushsubscriptionchange` 直接 POST `/api/push/subscription-change` 并通知窗口；`NotificationSetup` 启动时比对本机订阅、VAPID key 与服务端记录，不一致或被停用时静默补存或强制重订。
+- **手动配对码（#40）**：`/terminal/pair` 支持直接输入 8 位配对码，iOS Safari 非 standalone 访问 `?code=` 时提示先添加到主屏幕再输入配对码。
+- **博客链接校验（#39）**：`sync-cms-articles.test.ts` 禁止正文、摘要和 SEO 描述出现 `taomenu.app`。

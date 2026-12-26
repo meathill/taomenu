@@ -14,4 +14,10 @@ describe('service worker cache policy', () => {
     expect(serviceWorker).toContain("url.pathname.startsWith('/icons/')");
     expect(serviceWorker).not.toContain("url.pathname.startsWith('/m/')");
   });
+
+  it('pushsubscriptionchange 会尝试直接向服务端上报新订阅（issue #36）', () => {
+    expect(serviceWorker).toContain("addEventListener('pushsubscriptionchange'");
+    expect(serviceWorker).toContain("fetch('/api/push/subscription-change'");
+    expect(serviceWorker).toContain("postMessage({ type: 'pushsubscriptionchange' })");
+  });
 });
