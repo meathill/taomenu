@@ -30,7 +30,7 @@ export default async function OwnerLayout({ children }: OwnerLayoutProps) {
     <PageMessages namespaces={['owner']}>
       <ClarityIdentify
         userId={selection.user.id}
-        role="owner"
+        actorRole="owner"
         isSelf={isCurrentAdminEmail(selection.user.email)}
       />
       <OwnerShell stores={selection.stores} user={selection.user} helpUrl={helpUrl}>

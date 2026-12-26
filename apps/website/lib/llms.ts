@@ -73,10 +73,15 @@ function getLandingTitle(slug: (typeof LANDING_SLUGS)[number]): string {
 }
 
 function getFaqItems(): Array<{ q: string; a: string }> {
-  return [1, 2, 3, 4, 5, 6, 7].map((index) => ({
-    q: enMessages.home[`faq${index}Q` as const],
-    a: enMessages.home[`faq${index}A` as const],
-  }));
+  return [
+    { q: enMessages.home.faq1Q, a: enMessages.home.faq1A },
+    { q: enMessages.home.faq2Q, a: enMessages.home.faq2A },
+    { q: enMessages.home.faq3Q, a: enMessages.home.faq3A },
+    { q: enMessages.home.faq4Q, a: enMessages.home.faq4A },
+    { q: enMessages.home.faq5Q, a: enMessages.home.faq5A },
+    { q: enMessages.home.faq6Q, a: enMessages.home.faq6A },
+    { q: enMessages.home.faq7Q, a: enMessages.home.faq7A },
+  ];
 }
 
 export function buildLlmsTxt(): string {
@@ -94,9 +99,7 @@ export function buildLlmsTxt(): string {
   const landingLinks = LANDING_SLUGS.map(
     (slug) => `- [${getLandingTitle(slug)}](${websiteUrl}/${slug})`,
   );
-  const docLinks = DOC_SLUGS.map(
-    (slug) => `- [${slug}](${websiteUrl}/${slug})`,
-  );
+  const docLinks = DOC_SLUGS.map((slug) => `- [${slug}](${websiteUrl}/${slug})`);
 
   return [
     `# ${APP_NAME}`,
@@ -145,10 +148,11 @@ export function buildLlmsTxt(): string {
 
 export function buildLlmsFullTxt(): string {
   const faqLines = getFaqItems().flatMap((item) => [`### ${item.q}`, '', item.a, '']);
-  const howItWorksLines = [1, 2, 3].map(
-    (step) =>
-      `${step}. **${enMessages.home[`howStep${step}Title` as const]}**: ${enMessages.home[`howStep${step}Body` as const]}`,
-  );
+  const howItWorksLines = [
+    `1. **${enMessages.home.howStep1Title}**: ${enMessages.home.howStep1Body}`,
+    `2. **${enMessages.home.howStep2Title}**: ${enMessages.home.howStep2Body}`,
+    `3. **${enMessages.home.howStep3Title}**: ${enMessages.home.howStep3Body}`,
+  ];
 
   return [
     buildLlmsTxt().trimEnd(),

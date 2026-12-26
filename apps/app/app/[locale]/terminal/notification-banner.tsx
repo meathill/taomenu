@@ -71,10 +71,9 @@ export function NotificationBanner({
           )}
           <div className="min-w-0">
             <p
-              className={[
-                'text-sm font-bold',
-                isEnabled ? 'text-jade-800' : 'text-ink-900',
-              ].join(' ')}
+              className={['text-sm font-bold', isEnabled ? 'text-jade-800' : 'text-ink-900'].join(
+                ' ',
+              )}
             >
               {status === 'verified'
                 ? t('pushVerified')

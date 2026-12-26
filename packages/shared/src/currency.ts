@@ -91,10 +91,7 @@ export function getCurrencyDecimals(currency: string): number {
 const NUMBER_FORMATTER_CACHE_LIMIT = 64;
 const numberFormatterCache = new Map<string, Intl.NumberFormat>();
 
-function getCachedNumberFormat(
-  key: string,
-  create: () => Intl.NumberFormat,
-): Intl.NumberFormat {
+function getCachedNumberFormat(key: string, create: () => Intl.NumberFormat): Intl.NumberFormat {
   const cached = numberFormatterCache.get(key);
   if (cached) {
     return cached;

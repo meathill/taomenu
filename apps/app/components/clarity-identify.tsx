@@ -11,13 +11,18 @@ type ClarityWindow = Window & {
 
 type ClarityIdentifyProps = {
   userId: string;
-  role: 'owner' | 'staff' | 'admin';
+  actorRole: 'owner' | 'staff' | 'admin';
   isSelf?: boolean;
   storeId?: string;
 };
 
 // 已登录账号打标：仅传不透明 userId，不传 email 等 PII
-export function ClarityIdentify({ userId, role, isSelf = false, storeId }: ClarityIdentifyProps) {
+export function ClarityIdentify({
+  userId,
+  actorRole,
+  isSelf = false,
+  storeId,
+}: ClarityIdentifyProps) {
   useEffect(() => {
     const win = window as ClarityWindow;
     if (typeof win.clarity !== 'function') {
@@ -29,12 +34,12 @@ export function ClarityIdentify({ userId, role, isSelf = false, storeId }: Clari
     }
 
     win.clarity('identify', userId);
-    win.clarity('set', 'actor_role', role);
+    win.clarity('set', 'actor_role', actorRole);
     if (storeId) {
       win.clarity('set', 'store_id', storeId);
     }
 
-    if (isSelf || role === 'admin') {
+    if (isSelf || actorRole === 'admin') {
       win.__tmClarityTraffic = 'self';
       win.clarity('set', 'traffic', 'self');
       win.clarity('set', 'traffic_reason', 'admin_account');
@@ -43,11 +48,11 @@ export function ClarityIdentify({ userId, role, isSelf = false, storeId }: Clari
 
     const currentTraffic = win.__tmClarityTraffic;
     if (!currentTraffic || currentTraffic === 'real') {
-      win.__tmClarityTraffic = role;
-      win.clarity('set', 'traffic', role);
+      win.__tmClarityTraffic = actorRole;
+      win.clarity('set', 'traffic', actorRole);
       win.clarity('set', 'traffic_reason', 'authenticated');
     }
-  }, [isSelf, role, storeId, userId]);
+  }, [actorRole, isSelf, storeId, userId]);
 
   return null;
 }

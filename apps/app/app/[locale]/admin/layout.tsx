@@ -39,7 +39,7 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
 
   return (
     <PageMessages namespaces={['admin']}>
-      <ClarityIdentify userId={admin.userId} role="admin" isSelf />
+      <ClarityIdentify userId={admin.userId} actorRole="admin" isSelf />
       <div className="mx-auto w-full max-w-5xl space-y-6 px-4 py-8">
         <header className="flex flex-col gap-2 border-b border-border/80 pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div>

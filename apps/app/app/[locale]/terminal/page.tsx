@@ -61,7 +61,7 @@ export default async function TerminalPage({ searchParams }: TerminalPageProps) 
     <PageMessages namespaces={['terminal']}>
       <ClarityIdentify
         userId={session.user.id}
-        role={isPairedDevice ? 'staff' : 'owner'}
+        actorRole={isPairedDevice ? 'staff' : 'owner'}
         isSelf={isCurrentAdminEmail(session.user.email)}
         storeId={store.id}
       />

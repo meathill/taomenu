@@ -43,7 +43,8 @@ export const CustomerMenuCategories = memo(function CustomerMenuCategories({
           <ul className="space-y-3">
             {category.items.map((item, itemIndex) => {
               const isAboveFold = categoryIndex === 0 && itemIndex < 4;
-              const isPriorityImage = !priorityImageAssigned && isAboveFold && Boolean(item.imageKey);
+              const isPriorityImage =
+                !priorityImageAssigned && isAboveFold && Boolean(item.imageKey);
               if (isPriorityImage) {
                 priorityImageAssigned = true;
               }
