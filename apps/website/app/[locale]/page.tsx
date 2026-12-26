@@ -1,4 +1,5 @@
 import {
+  ArrowSquareOutIcon,
   BrowserIcon,
   CoffeeIcon,
   DesktopTowerIcon,
@@ -207,37 +208,40 @@ function HeroSection({ t, locale }: { t: HomeT; locale: string }) {
   return (
     <section className="grid items-start gap-10 lg:grid-cols-2 lg:gap-12">
       <div className="min-w-0">
-        <p className="inline-flex rounded-full bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700">
-          {t('badge')}
-        </p>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-5xl">
-          {t('title')}
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {t('subtitle')}
-        </p>
+        <div className="[@media(pointer:coarse)]:select-none">
+          <p className="inline-flex rounded-full bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700">
+            {t('badge')}
+          </p>
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-5xl">
+            {t('title')}
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {t('subtitle')}
+          </p>
+        </div>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
             href={getAppSignupUrl()}
-            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-600 px-5 py-3 text-base font-bold text-white hover:bg-brand-700"
+            className="inline-flex min-h-12 touch-manipulation items-center justify-center rounded-xl bg-brand-600 px-5 py-3 text-base font-bold text-white hover:bg-brand-700"
           >
             {t('primaryCta')}
           </a>
-          <Link
-            href="/pricing"
-            prefetch={false}
-            className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border bg-white px-5 py-3 text-base font-bold text-ink-900 hover:bg-brand-50"
-          >
-            {t('secondaryCta')}
-          </Link>
           <a
             href={getDemoMenuUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center justify-center px-1 py-3 text-base font-bold text-brand-700 hover:underline"
+            className="inline-flex min-h-12 touch-manipulation items-center justify-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-5 py-3 text-base font-bold text-brand-700 hover:bg-brand-100"
           >
-            {t('demoCta')}
+            <span>{t('demoCta')}</span>
+            <ArrowSquareOutIcon className="size-4 shrink-0" weight="bold" aria-hidden />
           </a>
+          <Link
+            href="/pricing"
+            prefetch={false}
+            className="inline-flex min-h-12 touch-manipulation items-center justify-center rounded-xl border border-border bg-white px-5 py-3 text-base font-bold text-ink-900 hover:bg-brand-50"
+          >
+            {t('secondaryCta')}
+          </Link>
         </div>
 
         <CompactHighlights t={t} />
