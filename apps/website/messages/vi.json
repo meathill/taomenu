@@ -9,7 +9,9 @@
     "login": "Đăng nhập",
     "cta": "Bắt đầu miễn phí",
     "language": "Ngôn ngữ",
-    "blog": "Blog"
+    "blog": "Blog",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu"
   },
   "media": {
     "expand": "Xem ảnh lớn: {alt}",

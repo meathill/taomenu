@@ -9,7 +9,9 @@
     "login": "Log in",
     "cta": "Start free",
     "language": "Language",
-    "blog": "Blog"
+    "blog": "Blog",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "media": {
     "expand": "View larger: {alt}",

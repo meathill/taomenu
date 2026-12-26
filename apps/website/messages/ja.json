@@ -9,7 +9,9 @@
     "login": "ログイン",
     "cta": "無料で始める",
     "language": "言語",
-    "blog": "ブログ"
+    "blog": "ブログ",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる"
   },
   "media": {
     "expand": "拡大表示：{alt}",

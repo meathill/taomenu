@@ -9,7 +9,9 @@
     "login": "登录",
     "cta": "免费开始",
     "language": "语言",
-    "blog": "博客"
+    "blog": "博客",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单"
   },
   "media": {
     "expand": "查看大图：{alt}",
