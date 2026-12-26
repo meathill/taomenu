@@ -1,3 +1,4 @@
+import { ArrowSquareOutIcon } from '@phosphor-icons/react/dist/ssr';
 import {
   BILLING_PROMOS,
   formatCurrency,
@@ -13,7 +14,12 @@ import {
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PricingPlans, type PromoBadge } from '@/components/pricing-plans';
 import { buildPageMetadata } from '@/lib/seo';
-import { getAppProPlusSignupUrl, getAppProSignupUrl, getAppSignupUrl } from '@/lib/site';
+import {
+  getAppProPlusSignupUrl,
+  getAppProSignupUrl,
+  getAppSignupUrl,
+  getDemoMenuUrl,
+} from '@/lib/site';
 
 type PricingPageProps = {
   params: Promise<{ locale: string }>;
@@ -30,6 +36,7 @@ export default async function PricingPage({ params }: PricingPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('pricing');
+  const tHome = await getTranslations('home');
 
   // 定价按界面语言映射币种展示，唯一事实来源在 @taomenu/shared
   const currency = getBillingCurrencyForLocale(locale);
@@ -105,6 +112,17 @@ export default async function PricingPage({ params }: PricingPageProps) {
           {t('title')}
         </h1>
         <p className="mt-3 text-base text-muted-foreground sm:text-lg">{t('subtitle')}</p>
+        <div className="mt-5">
+          <a
+            href={getDemoMenuUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 touch-manipulation items-center justify-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 py-2 text-sm font-bold text-brand-700 hover:bg-brand-100"
+          >
+            <span>{tHome('demoCta')}</span>
+            <ArrowSquareOutIcon className="size-4 shrink-0" weight="bold" aria-hidden />
+          </a>
+        </div>
       </div>
 
       <PricingPlans

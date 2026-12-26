@@ -38,7 +38,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       icon: '/brand/taomenu-mark.svg',
       apple: '/brand/taomenu-mark.svg',
     },
-    alternates: buildAlternates(locale, ''),
+    alternates: {
+      ...buildAlternates(locale, ''),
+      types: {
+        'text/plain': absoluteWebsiteUrl('/llms.txt'),
+      },
+    },
     openGraph: {
       title: t('title'),
       description: t('description'),
