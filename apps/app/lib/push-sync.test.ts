@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { decidePushSyncAction, resolvePushTestErrorKey } from './push-sync';
+import {
+  decidePushSyncAction,
+  resolvePushTestErrorKey,
+  shouldShowEnablePushButton,
+  stripPushVerifyParam,
+} from './push-sync';
 
 describe('push-sync helpers', () => {
   const activeSub = {
@@ -69,5 +74,27 @@ describe('push-sync helpers', () => {
     );
     expect(resolvePushTestErrorKey({ statusCode: 0 })).toBe('pushTestNetwork');
     expect(resolvePushTestErrorKey({ statusCode: 502 })).toBe('pushTestFailed');
+  });
+
+  it('shouldShowEnablePushButton 在加载中或已订阅时不重复显示开启按钮', () => {
+    expect(shouldShowEnablePushButton('loading', false)).toBe(false);
+    expect(shouldShowEnablePushButton('loading', true)).toBe(false);
+    expect(shouldShowEnablePushButton('unsupported', false)).toBe(false);
+    expect(shouldShowEnablePushButton('need_install', true)).toBe(false);
+    expect(shouldShowEnablePushButton('ready', false)).toBe(true);
+    expect(shouldShowEnablePushButton('error', false)).toBe(true);
+    expect(shouldShowEnablePushButton('subscribed', false)).toBe(false);
+    expect(shouldShowEnablePushButton('verified', false)).toBe(false);
+    expect(shouldShowEnablePushButton('subscribed', true)).toBe(true);
+    expect(shouldShowEnablePushButton('verified', true)).toBe(true);
+  });
+
+  it('stripPushVerifyParam 保留当前路径与其余查询参数', () => {
+    expect(stripPushVerifyParam('https://app.menu.dyqr.me/terminal?push_verify=sub-1')).toBe(
+      '/terminal',
+    );
+    expect(
+      stripPushVerifyParam('https://app.menu.dyqr.me/app/orders?store=pho&push_verify=sub-1#top'),
+    ).toBe('/app/orders?store=pho#top');
   });
 });

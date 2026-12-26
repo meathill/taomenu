@@ -51,6 +51,7 @@
   "setupPublish": "Publish the menu",
   "setupQr": "Create a table or pickup QR",
   "setupTerminal": "Pair a staff device",
+  "setupNotifications": "Enable new-order notifications on your order phone",
   "setupTest": "Place a test order",
   "start": "Start",
   "recentOrders": "Recent orders",

@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { PageMessages } from '@/components/page-messages';
 import { getOwnerStoreSelection, readStoreSlug, type StoreSearchParams } from '@/lib/active-store';
+import { NotificationSetup } from '../../terminal/notification-setup';
 import { TerminalBoard } from '../../terminal/terminal-board';
 
 export const dynamic = 'force-dynamic';
@@ -29,6 +30,7 @@ export default async function OrdersPage({ searchParams }: OrdersPageProps) {
           <h1 className="mt-1 text-2xl font-black tracking-tight text-ink-900">{t('orders')}</h1>
           <p className="mt-2 text-sm text-muted-foreground">{t('ordersSubtitle')}</p>
         </header>
+        <NotificationSetup storeId={selection.store.id} variant="banner" />
         <TerminalBoard storeId={selection.store.id} currency={selection.store.currency} />
       </div>
     </PageMessages>

@@ -1,5 +1,6 @@
 import { and, desc, eq, gte, isNull, lt, ne, sql } from 'drizzle-orm';
 import { getUtcDayRange } from '../business-date';
+import { pushSubscriptions } from '../schema/push';
 import { diningTables, orders, payments, pickupPoints } from '../schema/tables-orders';
 import { terminalDevices } from '../schema/terminal';
 import type { Db, StoreContext } from '../types';
@@ -13,6 +14,7 @@ export type OwnerOverview = {
     menu: 'empty' | 'draft' | 'published';
     qrCount: number;
     activeTerminalCount: number;
+    activePushSubscriptionCount: number;
     openOrderCount: number;
     openRequestCount: number;
   };
@@ -45,6 +47,7 @@ export async function getOwnerOverview(
     tableRows,
     pickupRows,
     terminals,
+    activeSubscriptions,
     recentOrders,
   ] = await Promise.all([
     getMenuTree(ctx, db),
@@ -63,6 +66,10 @@ export async function getOwnerOverview(
       .select({ id: terminalDevices.id })
       .from(terminalDevices)
       .where(and(eq(terminalDevices.storeId, ctx.storeId), isNull(terminalDevices.revokedAt))),
+    db
+      .select({ id: pushSubscriptions.id })
+      .from(pushSubscriptions)
+      .where(and(eq(pushSubscriptions.storeId, ctx.storeId), isNull(pushSubscriptions.disabledAt))),
     db
       .select({
         id: orders.id,
@@ -118,6 +125,7 @@ export async function getOwnerOverview(
         : 'empty',
       qrCount: tableRows.length + pickupRows.length,
       activeTerminalCount: terminals.length,
+      activePushSubscriptionCount: activeSubscriptions.length,
       openOrderCount: activeOrders.length,
       openRequestCount: openRequests.length,
     },

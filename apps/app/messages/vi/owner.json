@@ -51,6 +51,7 @@
   "setupPublish": "Xuất bản thực đơn",
   "setupQr": "Tạo QR bàn hoặc lấy hàng",
   "setupTerminal": "Ghép thiết bị nhân viên",
+  "setupNotifications": "Bật thông báo đơn mới trên điện thoại nhận đơn",
   "setupTest": "Đặt thử một đơn",
   "start": "Bắt đầu",
   "recentOrders": "Đơn gần đây",

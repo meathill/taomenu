@@ -51,6 +51,7 @@
   "setupPublish": "发布菜单",
   "setupQr": "创建桌台或取餐二维码",
   "setupTerminal": "配对店员设备",
+  "setupNotifications": "在接单手机上开启新订单通知",
   "setupTest": "完成一次测试下单",
   "start": "开始",
   "recentOrders": "最近订单",

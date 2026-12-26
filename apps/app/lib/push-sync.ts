@@ -33,6 +33,35 @@ export function decidePushSyncAction(input: {
   return { action: 'save_current' };
 }
 
+export type PushUiStatus =
+  | 'idle'
+  | 'loading'
+  | 'need_install'
+  | 'ready'
+  | 'subscribed'
+  | 'verified'
+  | 'unsupported'
+  | 'error';
+
+export function shouldShowEnablePushButton(
+  status: PushUiStatus,
+  needsForceResubscribe: boolean,
+): boolean {
+  if (status === 'loading' || status === 'unsupported' || status === 'need_install') {
+    return false;
+  }
+  if (needsForceResubscribe) {
+    return true;
+  }
+  return status === 'ready' || status === 'error';
+}
+
+export function stripPushVerifyParam(currentUrl: string): string {
+  const url = new URL(currentUrl, 'https://taomenu.local');
+  url.searchParams.delete('push_verify');
+  return `${url.pathname}${url.search}${url.hash}`;
+}
+
 export type PushTestErrorKey =
   | 'pushTestGone'
   | 'pushTestResubscribe'

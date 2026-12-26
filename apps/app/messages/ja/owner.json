@@ -51,6 +51,7 @@
   "setupPublish": "メニューを公開",
   "setupQr": "卓または受取 QR を作成",
   "setupTerminal": "スタッフ端末をペアリング",
+  "setupNotifications": "受注用のスマホで新規注文通知をオンにする",
   "setupTest": "テスト注文を完了",
   "start": "開始",
   "recentOrders": "最近の注文",

@@ -1,4 +1,5 @@
 import {
+  BellRingingIcon,
   ChartLineUpIcon,
   CheckCircleIcon,
   ClipboardTextIcon,
@@ -109,6 +110,13 @@ export default async function OwnerHomePage({ searchParams }: OwnerHomePageProps
       icon: ClockIcon,
     },
     {
+      key: 'notifications',
+      done: overview.readiness.activePushSubscriptionCount > 0,
+      label: t('setupNotifications'),
+      href: withStore('/app/orders', store.slug),
+      icon: BellRingingIcon,
+    },
+    {
       key: 'test',
       done: overview.recentOrders.length > 0,
       label: t('setupTest'),
@@ -212,7 +220,7 @@ export default async function OwnerHomePage({ searchParams }: OwnerHomePageProps
                 <p className="mt-1 text-sm text-muted-foreground">{t('setupSubtitle')}</p>
               </div>
               <span className="rounded-full bg-jade-50 px-3 py-1 text-xs font-bold text-jade-700">
-                {checklist.filter((item) => item.done).length}/5
+                {checklist.filter((item) => item.done).length}/{checklist.length}
               </span>
             </div>
             <ol className="mt-5 space-y-2">
