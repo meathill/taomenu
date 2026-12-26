@@ -36,7 +36,7 @@ A comprehensive solution to these hurdles is a **Multilingual QR Code Menu**.
 
 When foreign guests sit at your table:
 
-1. **Guest scans the table QR code**: [TaoMenu](https://taomenu.app) automatically detects the guest's mobile device language (or lets them tap language flags: 🇬🇧 English, 🇨🇳 中文, 🇯🇵 日本語, 🇻🇳 Tiếng Việt).
+1. **Guest scans the table QR code**: [TaoMenu](https://menu.dyqr.me) automatically detects the guest's mobile device language (or lets them tap language flags: 🇬🇧 English, 🇨🇳 中文, 🇯🇵 日本語, 🇻🇳 Tiếng Việt).
 2. **Crystal-clear dish descriptions**: Names, vivid photos, and detailed ingredient breakdowns display naturally in the guest's native tongue.
 3. **Confident order placement**: Guests specify special requests (e.g., *No cilantro, Less spicy*) and submit orders without miscommunication.
 

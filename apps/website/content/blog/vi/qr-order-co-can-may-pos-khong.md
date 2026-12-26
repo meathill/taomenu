@@ -45,7 +45,7 @@ Mô hình này rất tốn kém và cồng kềnh, chỉ phù hợp với các n
 
 ## 2. Giải pháp hiện đại: "Điện thoại là thiết bị đầu cuối"
 
-Với các nền tảng đám mây thế hệ mới như [TaoMenu](https://taomenu.app), **toàn bộ hệ thống quản lý và nhận đơn đều chạy trực tiếp trên trình duyệt điện thoại**.
+Với các nền tảng đám mây thế hệ mới như [TaoMenu](https://menu.dyqr.me/vi), **toàn bộ hệ thống quản lý và nhận đơn đều chạy trực tiếp trên trình duyệt điện thoại**.
 
 ```mermaid
 flowchart LR

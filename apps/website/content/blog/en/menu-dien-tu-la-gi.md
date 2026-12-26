@@ -30,7 +30,7 @@ What exactly is a digital menu, and how can small dining spots benefit from adop
 
 A **digital menu** is an interactive, digital version of a restaurant's food and beverage offerings. It displays items, prices, high-resolution photos, dietary descriptions, and customizable options through digital devices like smartphones or tablets.
 
-Rather than just uploading a flat picture or PDF to the web, a modern digital menu platform (such as [TaoMenu](https://taomenu.app)) operates as a **lightweight, responsive web application**:
+Rather than just uploading a flat picture or PDF to the web, a modern digital menu platform (such as [TaoMenu](https://menu.dyqr.me)) operates as a **lightweight, responsive web application**:
 
 - Guests scan a table QR code with their mobile camera to open the menu instantly.
 - No app download or registration is needed for customers.
@@ -76,7 +76,7 @@ If your restaurant is in a tourist destination, digital menus can automatically 
 
 Getting started requires no expensive software contracts:
 
-1. Create a free account on [TaoMenu](https://taomenu.app).
+1. Create a free account on [TaoMenu](https://app.menu.dyqr.me/login?intent=signup).
 2. Enter your dishes, prices, and upload appetizing photos.
 3. Download and print pre-formatted A4 table QR sheets.
 4. Place QR codes on tables and start serving guests faster.

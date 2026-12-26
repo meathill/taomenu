@@ -36,7 +36,7 @@ Giải pháp toàn diện và tinh tế cho bài toán này chính là **Menu đ
 
 Khi khách nước ngoài bước vào quán:
 
-1. **Khách quét mã QR tại bàn**: Hệ thống [TaoMenu](https://taomenu.app) tự động nhận diện ngôn ngữ trên thiết bị của khách (hoặc khách tự chọn cờ ngôn ngữ mong muốn: 🇬🇧 English, 🇨🇳 中文, 🇯🇵 日本語, 🇻🇳 Tiếng Việt).
+1. **Khách quét mã QR tại bàn**: Hệ thống [TaoMenu](https://menu.dyqr.me/vi) tự động nhận diện ngôn ngữ trên thiết bị của khách (hoặc khách tự chọn cờ ngôn ngữ mong muốn: 🇬🇧 English, 🇨🇳 中文, 🇯🇵 日本語, 🇻🇳 Tiếng Việt).
 2. **Menu hiển thị chuẩn xác**: Toàn bộ tên món, hình ảnh và phần mô tả chi tiết về nguyên liệu (thịt bò nạm, nước dùng hầm xương, rau thơm đi kèm) hiển thị bằng chính ngôn ngữ mẹ đẻ của khách.
 3. **Khách tự tin chọn món**: Khách có thể tùy chỉnh yêu cầu (ví dụ: *No cilantro / Không rau mùi, Less spicy / Ít cay*) và gửi order trực tiếp.
 

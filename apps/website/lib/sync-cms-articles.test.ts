@@ -85,6 +85,17 @@ describe('sync-cms-articles', () => {
         expect(sharedSlugs).not.toContain(slug);
       }
     });
+
+    it('博客正文、摘要和 SEO 描述不包含失效的 taomenu.app 域名（issue #39）', () => {
+      const articles = loadAllBlogArticles();
+      for (const article of articles) {
+        expect(article.bodyMarkdown, `${article.relPath} body`).not.toMatch(/taomenu\.app/i);
+        expect(article.summary, `${article.relPath} summary`).not.toMatch(/taomenu\.app/i);
+        expect(article.seoDescription, `${article.relPath} seoDescription`).not.toMatch(
+          /taomenu\.app/i,
+        );
+      }
+    });
   });
 
   describe('buildArticlePayload', () => {

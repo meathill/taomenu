@@ -39,7 +39,7 @@ seoDescription: "手把手教你用一部手机在 5 分钟内为餐厅、咖啡
 ## 四步极速制作流程
 
 ### 第一步：注册创建门店
-1. 访问 [TaoMenu](https://taomenu.app)。
+1. 访问 [TaoMenu](https://app.menu.dyqr.me/login?intent=signup)。
 2. 输入您的常用邮箱获取一次性验证码（OTP）或通过 Google 账号一键登录。
 3. 输入门店名称（如：*老城风味牛肉面*、*街角手冲咖啡*）并选择行业分类。
 

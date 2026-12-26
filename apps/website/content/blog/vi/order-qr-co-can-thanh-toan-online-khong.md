@@ -53,7 +53,7 @@ Khi tách rời hai khâu này:
 
 ## 2. Các phương thức thanh toán linh hoạt tại quầy
 
-Khi sử dụng hệ thống như [TaoMenu](https://taomenu.app), sau khi khách đã thưởng thức xong bữa ăn, quán có thể thu tiền theo bất kỳ cách nào thuận tiện nhất:
+Khi sử dụng hệ thống như [TaoMenu](https://menu.dyqr.me/vi), sau khi khách đã thưởng thức xong bữa ăn, quán có thể thu tiền theo bất kỳ cách nào thuận tiện nhất:
 
 - **Tiền mặt truyền thống**: Khách đưa tiền mặt, nhân viên thối tiền và bấm "Đã thanh toán" trên điện thoại.
 - **Mã VietQR động/tĩnh tại quầy**: Khách quét mã VietQR dán tại quầy thu ngân để chuyển khoản ngân hàng 24/7 không mất phí.

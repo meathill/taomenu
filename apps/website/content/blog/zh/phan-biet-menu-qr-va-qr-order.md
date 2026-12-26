@@ -72,7 +72,7 @@ seoDescription: "扫码只能看图的静态 PDF 二维码菜单，和支持顾�
 
 ## 免费开启动态交互扫码点单
 
-通过 [TaoMenu](https://taomenu.app)，您无需支付任何初期开发成本，今天即可将门店的静态菜单全面升级为智能交互式点单系统。
+通过 [TaoMenu](https://menu.dyqr.me/zh)，您无需支付任何初期开发成本，今天即可将门店的静态菜单全面升级为智能交互式点单系统。
 
 👉 了解更多：
 - [智能二维码点餐平台](/zh/phan-mem-order-nha-hang)

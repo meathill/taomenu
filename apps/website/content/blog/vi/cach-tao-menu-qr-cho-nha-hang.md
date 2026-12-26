@@ -39,7 +39,7 @@ Trước khi thực hiện, bạn chỉ cần:
 ## Hướng dẫn 4 bước tạo Menu QR miễn phí
 
 ### Bước 1: Đăng ký tài khoản quán ăn
-1. Truy cập vào trang web [TaoMenu](https://taomenu.app).
+1. Truy cập vào trang web [TaoMenu](https://app.menu.dyqr.me/login?intent=signup).
 2. Nhập email của bạn để nhận mã xác thực một lần (OTP) hoặc đăng nhập nhanh bằng tài khoản Google.
 3. Điền tên quán ăn (ví dụ: *Phở Xưa Hà Nội*, *Tiệm Cà Phê Góc Phố*) và chọn loại hình kinh doanh.
 

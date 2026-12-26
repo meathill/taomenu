@@ -79,7 +79,7 @@ You and your staff only need standard smartphones. Everything from receiving inc
 
 ## 4. How to Launch in 10 Minutes
 
-1. **Create an account & menu**: Sign up on [TaoMenu](https://taomenu.app), enter your items or snap a photo of your existing paper menu for AI import.
+1. **Create an account & menu**: Sign up on [TaoMenu](https://app.menu.dyqr.me/login?intent=signup), enter your items or snap a photo of your existing paper menu for AI import.
 2. **Print table QR codes**: Download pre-numbered table QR sheets (Table 1, Table 2, etc.) and place them on tables or acrylic standees.
 3. **Invite staff**: Team members open the management link on their phones to receive live order notifications.
 4. **Start serving**: Guide guests to scan the QR code to order and pay at the counter after their meal.

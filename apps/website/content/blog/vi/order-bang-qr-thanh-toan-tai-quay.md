@@ -81,7 +81,7 @@ Chủ quán và nhân viên chỉ cần sử dụng chính chiếc điện tho�
 
 Để áp dụng quy trình này vào quán ăn thực tế:
 
-1. **Tạo tài khoản và menu**: Đăng ký tài khoản trên [TaoMenu](https://taomenu.app), nhập danh sách món hoặc chụp ảnh menu giấy sẵn có để tạo menu online.
+1. **Tạo tài khoản và menu**: Đăng ký tài khoản trên [TaoMenu](https://app.menu.dyqr.me/login?intent=signup), nhập danh sách món hoặc chụp ảnh menu giấy sẵn có để tạo menu online.
 2. **In mã QR cho từng bàn**: Tải file mã QR đã tạo sẵn số bàn (Bàn 1, Bàn 2,...) và in ra đặt tại bàn ăn hoặc dán lên standee.
 3. **Mời nhân viên vào quán**: Nhân viên mở link trên điện thoại của mình để nhận thông báo khi có bàn đặt món mới.
 4. **Bắt đầu phục vụ**: Hướng dẫn khách quét mã QR để gọi món, và thanh toán tại quầy khi kết thúc bữa ăn.

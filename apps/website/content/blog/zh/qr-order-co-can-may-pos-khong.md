@@ -45,7 +45,7 @@ seoDescription: "做扫码点餐必须买几千元的触摸屏 POS 收银机吗�
 
 ## 2. 现代轻量方案：“智能手机即收银终端”
 
-在 [TaoMenu](https://taomenu.app) 架构中，**整个点单与接单管理全部基于移动端浏览器运行**：
+在 [TaoMenu](https://menu.dyqr.me/zh) 架构中，**整个点单与接单管理全部基于移动端浏览器运行**：
 
 ```mermaid
 flowchart LR

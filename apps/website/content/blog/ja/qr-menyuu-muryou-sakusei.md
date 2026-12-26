@@ -39,7 +39,7 @@ seoDescription: "プログラミングの知識がなくても、スマホ1台�
 ## 4つのステップでQRメニューを作成
 
 ### ステップ1：店舗アカウントの無料登録
-1. [TaoMenu](https://taomenu.app) にアクセスします。
+1. [TaoMenu](https://app.menu.dyqr.me/login?intent=signup) にアクセスします。
 2. メールアドレスを入力してワンタイムパスコード（OTP）を受け取るか、Googleアカウントでログインします。
 3. お店の名前（例：*ラーメン一番*、*喫茶サクラ*）と業態を入力します。
 

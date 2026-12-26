@@ -30,7 +30,7 @@ Vậy menu điện tử thực chất là gì? Tại sao quán ăn của bạn n
 
 **Menu điện tử** là phiên bản số hóa của thực đơn nhà hàng, cho phép hiển thị danh sách món ăn, đồ uống, giá cả, hình ảnh minh họa và mô tả chi tiết thông qua các thiết bị kỹ thuật số như điện thoại thông minh, máy tính bảng hoặc mã QR.
 
-Khác với việc chụp một tấm ảnh menu rồi tải lên mạng, một hệ thống menu điện tử hiện đại (như [TaoMenu](https://taomenu.app)) hoạt động dưới dạng **trang web tương tác trực tiếp**:
+Khác với việc chụp một tấm ảnh menu rồi tải lên mạng, một hệ thống menu điện tử hiện đại (như [TaoMenu](https://menu.dyqr.me/vi)) hoạt động dưới dạng **trang web tương tác trực tiếp**:
 
 - Khách hàng chỉ cần dùng camera điện thoại quét mã QR tại bàn để mở menu ngay lập tức.
 - Không cần tải hay cài đặt bất kỳ ứng dụng nào.
@@ -78,7 +78,7 @@ Nếu quán của bạn nằm tại các khu phố du lịch (Hà Nội, Hội A
 
 Bạn không cần phải chi hàng triệu đồng cho phần mềm cồng kềnh. Hãy bắt đầu theo các bước đơn giản sau:
 
-1. Đăng ký tài khoản miễn phí trên [TaoMenu](https://taomenu.app).
+1. Đăng ký tài khoản miễn phí trên [TaoMenu](https://app.menu.dyqr.me/login?intent=signup).
 2. Nhập tên món, giá và tải ảnh chụp món ăn hấp dẫn lên.
 3. Tải file mã QR mẫu A4 hoặc thẻ để bàn có sẵn số bàn về in ấn.
 4. Đặt mã QR tại bàn và quan sát khách hàng tự nhiên trải nghiệm.

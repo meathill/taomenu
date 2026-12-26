@@ -39,7 +39,7 @@ All you need is:
 ## 4 Simple Steps to Create Your QR Menu
 
 ### Step 1: Sign Up for Your Store Account
-1. Visit [TaoMenu](https://taomenu.app).
+1. Visit [TaoMenu](https://app.menu.dyqr.me/login?intent=signup).
 2. Enter your email to receive an instant One-Time Password (OTP) or log in with Google.
 3. Fill in your restaurant name and business type (e.g., *Corner Bakery*, *Old Town Pho*).
 

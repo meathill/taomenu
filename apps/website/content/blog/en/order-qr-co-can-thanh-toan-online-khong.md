@@ -53,7 +53,7 @@ By keeping these two processes distinct:
 
 ## 2. Flexible Counter Settlement Options
 
-With platforms like [TaoMenu](https://taomenu.app), once guests finish dining, staff can settle tabs using whichever payment channel your store prefers:
+With platforms like [TaoMenu](https://menu.dyqr.me), once guests finish dining, staff can settle tabs using whichever payment channel your store prefers:
 
 - **Cash**: Hand cash and change, then tap "Paid" on the staff phone.
 - **Stand-alone Bank QR**: Display your local instant transfer QR code at the register.

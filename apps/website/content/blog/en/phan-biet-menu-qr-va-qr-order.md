@@ -72,7 +72,7 @@ Many restaurants adopted basic PDF QR menus during the pandemic, only to discove
 
 ## Experience Interactive QR Ordering Free
 
-With [TaoMenu](https://taomenu.app), you can upgrade your dining room to modern, frictionless interactive QR ordering today at zero initial cost.
+With [TaoMenu](https://menu.dyqr.me), you can upgrade your dining room to modern, frictionless interactive QR ordering today at zero initial cost.
 
 👉 Learn more:
 - [Restaurant QR Ordering Platform](/phan-mem-order-nha-hang)

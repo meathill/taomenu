@@ -45,7 +45,7 @@ This setup is bulky, expensive, and out of reach for small neighborhood bistros,
 
 ## 2. The Modern Cloud Architecture: "Smartphones as Terminals"
 
-With cloud-native platforms like [TaoMenu](https://taomenu.app), **the entire ordering and ticket management system runs directly in the mobile browser**.
+With cloud-native platforms like [TaoMenu](https://menu.dyqr.me), **the entire ordering and ticket management system runs directly in the mobile browser**.
 
 ```mermaid
 flowchart LR
