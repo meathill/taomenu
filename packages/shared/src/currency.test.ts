@@ -40,6 +40,15 @@ describe('formatCurrency', () => {
     expect(result).toContain('1.234');
     expect(result).toContain('XXXX');
   });
+
+  it('重复调用命中缓存后输出保持完全一致', () => {
+    for (let index = 0; index < 3; index++) {
+      expect(formatCurrency(45000, 'VND', 'vi-VN')).toBe('45.000 ₫');
+      expect(formatCurrency(1299, 'USD', 'en-US')).toBe('$12.99');
+      expect(formatCurrency(900, 'JPY', 'ja-JP')).toContain('900');
+      expect(formatCurrency(1234, 'XXXX', 'vi-VN')).toContain('1.234');
+    }
+  });
 });
 
 describe('parseCurrencyInput', () => {

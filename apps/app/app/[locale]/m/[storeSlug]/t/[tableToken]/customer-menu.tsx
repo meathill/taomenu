@@ -2,7 +2,7 @@
 
 import { toStoreCurrency } from '@taomenu/shared';
 import { useLocale, useTranslations } from 'next-intl';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSyncPoweredByVisibility } from '@/lib/powered-by-visibility';
 import {
   addToCart,
@@ -25,7 +25,7 @@ import { usePublicMenuLocale, useRequestGeneration } from '../../../use-public-m
 import { CustomerMenuList } from './customer-menu-list';
 import { CustomerOrderView, type OrderStatusView } from './customer-order-view';
 
-type MenuPayload = {
+export type MenuPayload = {
   availableLocales: string[];
   resolvedLocale: string;
   store: {
@@ -46,14 +46,16 @@ type MenuPayload = {
 
 type CustomerMenuProps = {
   tableToken: string;
+  initialMenu?: MenuPayload | null;
 };
 
-export function CustomerMenu({ tableToken }: CustomerMenuProps) {
+export function CustomerMenu({ tableToken, initialMenu = null }: CustomerMenuProps) {
   const t = useTranslations('customer');
   const locale = useLocale();
   const { menuLocale, changeMenuLocale } = usePublicMenuLocale(locale);
   const beginRequest = useRequestGeneration();
-  const [menu, setMenu] = useState<MenuPayload | null>(null);
+  const [menu, setMenu] = useState<MenuPayload | null>(initialMenu);
+  const initialLoadedLocaleRef = useRef<string | null>(initialMenu ? menuLocale : null);
   useCustomerDocumentTitle(t('menu'), menu?.store.name);
   const [error, setError] = useState<string | null>(null);
   // 菜单加载失败时也显示 Powered by（只有 Pro 主动隐藏才不显示）
@@ -100,7 +102,11 @@ export function CustomerMenu({ tableToken }: CustomerMenuProps) {
   }, []);
 
   useEffect(() => {
-    void loadMenu();
+    if (initialLoadedLocaleRef.current === menuLocale) {
+      initialLoadedLocaleRef.current = null;
+    } else {
+      void loadMenu();
+    }
     try {
       const raw = localStorage.getItem('taomenu.lastOrder');
       if (raw) {
@@ -112,7 +118,7 @@ export function CustomerMenu({ tableToken }: CustomerMenuProps) {
     } catch {
       // ignore
     }
-  }, [loadMenu, refreshOrder]);
+  }, [loadMenu, menuLocale, refreshOrder]);
 
   useEffect(() => {
     function onVisible() {
@@ -161,33 +167,47 @@ export function CustomerMenu({ tableToken }: CustomerMenuProps) {
   // 订单状态页可能先于菜单渲染（从 localStorage 恢复订单），此时按 VND 回落
   const currency = toStoreCurrency(menu?.store.currency);
 
-  function openItem(item: PublicMenuItem) {
+  const openItem = useCallback((item: PublicMenuItem) => {
     if (item.isSoldOut) return;
     setPicking(item);
-  }
+  }, []);
 
-  function quickAddItem(item: PublicMenuItem) {
-    if (item.isSoldOut) return;
-    if (itemHasRequiredOptions(item)) {
-      setPicking(item);
-      return;
-    }
-    commitSelection(
-      {
-        menuItemId: item.id,
-        name: item.name,
-        priceAmount: item.priceAmount,
-        modifierIds: [],
-        lineKey: cartLineKey(item.id, []),
-      },
-      1,
-    );
-  }
+  const commitSelection = useCallback(
+    (selection: Omit<CartLineSelection, 'quantity'>, quantity = 1) => {
+      setCart((prev) => addToCart(prev, selection, quantity));
+      setPicking(null);
+    },
+    [],
+  );
 
-  function commitSelection(selection: Omit<CartLineSelection, 'quantity'>, quantity = 1) {
-    setCart((prev) => addToCart(prev, selection, quantity));
+  const quickAddItem = useCallback(
+    (item: PublicMenuItem) => {
+      if (item.isSoldOut) return;
+      if (itemHasRequiredOptions(item)) {
+        setPicking(item);
+        return;
+      }
+      commitSelection(
+        {
+          menuItemId: item.id,
+          name: item.name,
+          priceAmount: item.priceAmount,
+          modifierIds: [],
+          lineKey: cartLineKey(item.id, []),
+        },
+        1,
+      );
+    },
+    [commitSelection],
+  );
+
+  const handleCancelPicking = useCallback(() => {
     setPicking(null);
-  }
+  }, []);
+
+  const handleChangeQuantity = useCallback((lineKey: string, delta: number) => {
+    setCart((prev) => changeCartQuantity(prev, lineKey, delta));
+  }, []);
 
   async function submitOrder() {
     if (cart.length === 0) return;
@@ -245,38 +265,41 @@ export function CustomerMenu({ tableToken }: CustomerMenuProps) {
     }
   }
 
-  async function sendService(type: 'call_staff' | 'request_bill') {
-    setSvcBusy(true);
-    setSvcMsg(null);
-    try {
-      const idempotencyKey =
-        globalThis.crypto?.randomUUID?.() ?? `svc-${Date.now()}-${Math.random()}`;
-      const res = await fetch(
-        `/api/public/tables/${encodeURIComponent(tableToken)}/service-requests`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ type, idempotencyKey }),
-        },
-      );
-      const data = (await res.json()) as { error?: string; status?: string; reused?: boolean };
-      if (!res.ok) {
-        setSvcMsg(data.error || t('requestFailed'));
-        return;
+  const handleSendService = useCallback(
+    async (type: 'call_staff' | 'request_bill') => {
+      setSvcBusy(true);
+      setSvcMsg(null);
+      try {
+        const idempotencyKey =
+          globalThis.crypto?.randomUUID?.() ?? `svc-${Date.now()}-${Math.random()}`;
+        const res = await fetch(
+          `/api/public/tables/${encodeURIComponent(tableToken)}/service-requests`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type, idempotencyKey }),
+          },
+        );
+        const data = (await res.json()) as { error?: string; status?: string; reused?: boolean };
+        if (!res.ok) {
+          setSvcMsg(data.error || t('requestFailed'));
+          return;
+        }
+        setSvcMsg(
+          type === 'request_bill'
+            ? data.reused
+              ? t('billPending')
+              : t('billSent')
+            : data.reused
+              ? t('staffPending')
+              : t('staffSent'),
+        );
+      } finally {
+        setSvcBusy(false);
       }
-      setSvcMsg(
-        type === 'request_bill'
-          ? data.reused
-            ? t('billPending')
-            : t('billSent')
-          : data.reused
-            ? t('staffPending')
-            : t('staffSent'),
-      );
-    } finally {
-      setSvcBusy(false);
-    }
-  }
+    },
+    [t, tableToken],
+  );
 
   if (!menu && !order) {
     if (error) {
@@ -295,7 +318,7 @@ export function CustomerMenu({ tableToken }: CustomerMenuProps) {
         svcMsg={svcMsg}
         onRefresh={() => void refreshOrder(order.publicToken)}
         onOrderMore={() => setOrder(null)}
-        onSendService={(type) => void sendService(type)}
+        onSendService={handleSendService}
       />
     );
   }
@@ -305,9 +328,7 @@ export function CustomerMenu({ tableToken }: CustomerMenuProps) {
   }
 
   return (
-    <div
-      className={`mx-auto min-h-dvh w-full min-w-0 max-w-lg ${cart.length > 0 ? 'pb-80' : 'pb-28'}`}
-    >
+    <div className="mx-auto min-h-dvh w-full min-w-0 max-w-lg pb-80">
       <CustomerMenuList
         storeName={menu.store.name}
         coverImageKey={menu.store.coverImageKey}
@@ -320,7 +341,7 @@ export function CustomerMenu({ tableToken }: CustomerMenuProps) {
         onLocaleChange={changeMenuLocale}
         svcBusy={svcBusy}
         svcMsg={svcMsg}
-        onSendService={(type) => void sendService(type)}
+        onSendService={handleSendService}
         onOpenItem={openItem}
         onQuickAddItem={quickAddItem}
       />
@@ -336,9 +357,7 @@ export function CustomerMenu({ tableToken }: CustomerMenuProps) {
           isAcceptingOrders={menu.store.acceptingPublicRequests}
           isSubmitting={submitting}
           onNoteChange={setNote}
-          onChangeQuantity={(lineKey, delta) =>
-            setCart((prev) => changeCartQuantity(prev, lineKey, delta))
-          }
+          onChangeQuantity={handleChangeQuantity}
           onSubmit={() => void submitOrder()}
         />
       ) : null}
@@ -347,7 +366,7 @@ export function CustomerMenu({ tableToken }: CustomerMenuProps) {
         <CustomerItemSheet
           item={picking}
           currency={currency}
-          onCancel={() => setPicking(null)}
+          onCancel={handleCancelPicking}
           onConfirm={commitSelection}
         />
       ) : null}

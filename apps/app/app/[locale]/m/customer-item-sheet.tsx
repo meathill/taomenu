@@ -37,19 +37,20 @@ export function CustomerItemSheet({ item, currency, onCancel, onConfirm }: Custo
   const [error, setError] = useState<string | null>(null);
 
   const selectedIds = useMemo(() => Object.values(selectedByGroup).flat(), [selectedByGroup]);
+  const selectedIdSet = useMemo(() => new Set(selectedIds), [selectedIds]);
 
   const unitPrice = useMemo(() => {
     if (item.priceAmount === null) return null;
     let total = item.priceAmount;
     for (const group of item.modifierGroups) {
       for (const option of group.options) {
-        if (selectedIds.includes(option.id)) {
+        if (selectedIdSet.has(option.id)) {
           total += option.priceDeltaAmount;
         }
       }
     }
     return total;
-  }, [item, selectedIds]);
+  }, [item, selectedIdSet]);
 
   const linePrice = unitPrice === null ? null : unitPrice * quantity;
 
@@ -57,11 +58,11 @@ export function CustomerItemSheet({ item, currency, onCancel, onConfirm }: Custo
     const parts: string[] = [];
     for (const group of item.modifierGroups) {
       for (const option of group.options) {
-        if (selectedIds.includes(option.id)) parts.push(option.name);
+        if (selectedIdSet.has(option.id)) parts.push(option.name);
       }
     }
     return parts.length > 0 ? `${item.name} (${parts.join(', ')})` : item.name;
-  }, [item, selectedIds]);
+  }, [item, selectedIdSet]);
 
   function toggleOption(group: PublicModifierGroup, optionId: string) {
     setSelectedByGroup((prev) => {
@@ -126,7 +127,12 @@ export function CustomerItemSheet({ item, currency, onCancel, onConfirm }: Custo
         <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
           {item.imageKey ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={publicMediaPath(item.imageKey)} alt="" className="h-52 w-full object-cover" />
+            <img
+              src={publicMediaPath(item.imageKey)}
+              alt=""
+              decoding="async"
+              className="h-52 w-full object-cover"
+            />
           ) : null}
           <div className="flex items-start justify-between gap-3 px-4 pt-4">
             <div className="min-w-0 flex-1">
@@ -137,7 +143,7 @@ export function CustomerItemSheet({ item, currency, onCancel, onConfirm }: Custo
             </div>
             <button
               type="button"
-              className="flex size-11 shrink-0 items-center justify-center rounded-lg text-ink-900"
+              className="flex size-11 shrink-0 touch-manipulation items-center justify-center rounded-lg text-ink-900"
               onClick={onCancel}
               aria-label={tCommon('close')}
             >
@@ -171,7 +177,7 @@ export function CustomerItemSheet({ item, currency, onCancel, onConfirm }: Custo
                           <button
                             type="button"
                             onClick={() => toggleOption(group, option.id)}
-                            className={`flex min-h-12 w-full min-w-0 items-center justify-between gap-3 rounded-xl border px-3 text-left text-sm font-semibold ${
+                            className={`flex min-h-12 w-full min-w-0 touch-manipulation items-center justify-between gap-3 rounded-xl border px-3 text-left text-sm font-semibold ${
                               checked
                                 ? 'border-jade-600 bg-jade-50 text-jade-800'
                                 : 'border-border text-ink-900'
@@ -209,7 +215,7 @@ export function CustomerItemSheet({ item, currency, onCancel, onConfirm }: Custo
                 aria-label={t('decreaseQuantity')}
                 disabled={quantity <= 1}
                 onClick={() => setQuantity((current) => Math.max(1, current - 1))}
-                className="grid size-11 shrink-0 place-items-center rounded-lg border border-border bg-white text-ink-900 disabled:opacity-40"
+                className="grid size-11 shrink-0 touch-manipulation place-items-center rounded-lg border border-border bg-white text-ink-900 disabled:opacity-40"
               >
                 <MinusIcon className="size-4" aria-hidden />
               </button>
@@ -219,7 +225,7 @@ export function CustomerItemSheet({ item, currency, onCancel, onConfirm }: Custo
                 aria-label={t('increaseQuantity')}
                 disabled={quantity >= MAX_QTY}
                 onClick={() => setQuantity((current) => Math.min(MAX_QTY, current + 1))}
-                className="grid size-11 shrink-0 place-items-center rounded-lg border border-border bg-white text-ink-900 disabled:opacity-40"
+                className="grid size-11 shrink-0 touch-manipulation place-items-center rounded-lg border border-border bg-white text-ink-900 disabled:opacity-40"
               >
                 <PlusIcon className="size-4" aria-hidden />
               </button>
@@ -227,7 +233,7 @@ export function CustomerItemSheet({ item, currency, onCancel, onConfirm }: Custo
           </div>
           <button
             type="button"
-            className="flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-600 px-3 text-sm font-bold text-white"
+            className="flex min-h-12 w-full touch-manipulation items-center justify-center rounded-xl bg-brand-600 px-3 text-sm font-bold text-white"
             onClick={handleConfirm}
           >
             {t('addToOrderWithPrice', {

@@ -2,6 +2,7 @@
 
 import { formatListedPrice } from '@taomenu/shared';
 import { useLocale, useTranslations } from 'next-intl';
+import { memo } from 'react';
 import { publicMediaPath } from '@/lib/menu-image';
 import type { PublicMenuItem } from './modifier-picker';
 
@@ -9,15 +10,19 @@ type CustomerMenuItemCardProps = {
   item: PublicMenuItem;
   currency: string;
   disabled: boolean;
-  onOpenDetail: () => void;
-  onQuickAdd: () => void;
+  isAboveFold?: boolean;
+  isPriorityImage?: boolean;
+  onOpenDetail: (item: PublicMenuItem) => void;
+  onQuickAdd: (item: PublicMenuItem) => void;
 };
 
 /** 顾客菜单菜品卡片：点照片/名称/简介打开详情；“+” 是独立的加入按钮 */
-export function CustomerMenuItemCard({
+export const CustomerMenuItemCard = memo(function CustomerMenuItemCard({
   item,
   currency,
   disabled,
+  isAboveFold = false,
+  isPriorityImage = false,
   onOpenDetail,
   onQuickAdd,
 }: CustomerMenuItemCardProps) {
@@ -30,16 +35,20 @@ export function CustomerMenuItemCard({
       <button
         type="button"
         disabled={disabled}
-        onClick={onOpenDetail}
-        className="flex min-w-0 flex-1 items-stretch gap-3 p-3.5 text-left disabled:opacity-50"
+        onClick={() => onOpenDetail(item)}
+        className="flex min-w-0 flex-1 touch-manipulation items-stretch gap-3 p-3.5 text-left disabled:opacity-50"
       >
         {item.imageKey ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={publicMediaPath(item.imageKey)}
             alt=""
+            width={80}
+            height={80}
+            decoding="async"
+            loading={isAboveFold ? 'eager' : 'lazy'}
+            fetchPriority={isPriorityImage ? 'high' : undefined}
             className="size-20 shrink-0 rounded-2xl object-cover"
-            loading="lazy"
           />
         ) : null}
         <span className="flex min-w-0 flex-1 flex-col justify-center gap-1">
@@ -61,12 +70,12 @@ export function CustomerMenuItemCard({
       <button
         type="button"
         disabled={disabled}
-        onClick={onQuickAdd}
+        onClick={() => onQuickAdd(item)}
         aria-label={t('quickAdd', { name: item.name })}
-        className="flex size-11 shrink-0 items-center justify-center self-center mr-2 text-xl font-bold leading-none text-brand-600 disabled:opacity-50"
+        className="mr-2 flex size-11 shrink-0 touch-manipulation items-center justify-center self-center text-xl font-bold leading-none text-brand-600 disabled:opacity-50"
       >
         +
       </button>
     </div>
   );
-}
+});

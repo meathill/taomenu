@@ -88,6 +88,28 @@ export function getCurrencyDecimals(currency: string): number {
   return isStoreCurrency(currency) ? STORE_CURRENCY_DECIMALS[currency] : 0;
 }
 
+const NUMBER_FORMATTER_CACHE_LIMIT = 64;
+const numberFormatterCache = new Map<string, Intl.NumberFormat>();
+
+function getCachedNumberFormat(
+  key: string,
+  create: () => Intl.NumberFormat,
+): Intl.NumberFormat {
+  const cached = numberFormatterCache.get(key);
+  if (cached) {
+    return cached;
+  }
+  const formatter = create();
+  if (numberFormatterCache.size >= NUMBER_FORMATTER_CACHE_LIMIT) {
+    const oldestKey = numberFormatterCache.keys().next().value;
+    if (oldestKey !== undefined) {
+      numberFormatterCache.delete(oldestKey);
+    }
+  }
+  numberFormatterCache.set(key, formatter);
+  return formatter;
+}
+
 /**
  * 展示用金额：amount 为最小单位整数。
  * VND 走手工拼接，因为 Intl 的 currency 样式输出的是不换行空格（U+00A0），
@@ -98,19 +120,26 @@ export function formatCurrency(amount: number, currency: string, locale = 'vi-VN
   const major = amount / 10 ** decimals;
 
   if (currency === 'VND') {
-    return `${new Intl.NumberFormat(locale).format(major)} ₫`;
+    const formatter = getCachedNumberFormat(`plain|${locale}`, () => new Intl.NumberFormat(locale));
+    return `${formatter.format(major)} ₫`;
   }
 
   try {
-    return new Intl.NumberFormat(locale, {
-      style: 'currency',
-      currency,
-      minimumFractionDigits: decimals,
-      maximumFractionDigits: decimals,
-    }).format(major);
+    const formatter = getCachedNumberFormat(
+      `currency|${locale}|${currency}|${decimals}`,
+      () =>
+        new Intl.NumberFormat(locale, {
+          style: 'currency',
+          currency,
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        }),
+    );
+    return formatter.format(major);
   } catch {
     // 币种码非法时 Intl 会抛 RangeError
-    return `${new Intl.NumberFormat(locale).format(amount)} ${currency}`;
+    const formatter = getCachedNumberFormat(`plain|${locale}`, () => new Intl.NumberFormat(locale));
+    return `${formatter.format(amount)} ${currency}`;
   }
 }
 

@@ -2,7 +2,7 @@
 
 import { displayPickupPointName, formatCurrency, toStoreCurrency } from '@taomenu/shared';
 import { useLocale, useTranslations } from 'next-intl';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSyncPoweredByVisibility } from '@/lib/powered-by-visibility';
 import {
   addToCart,
@@ -27,7 +27,7 @@ import { useCustomerDocumentTitle } from '../../../use-customer-document-title';
 import { usePublicMenuLocale, useRequestGeneration } from '../../../use-public-menu-locale';
 import { CustomerLanguageSelect } from '../../customer-language-select';
 
-type MenuPayload = {
+export type PickupMenuPayload = {
   availableLocales: string[];
   resolvedLocale: string;
   store: {
@@ -45,12 +45,19 @@ type MenuPayload = {
   }>;
 };
 
-export function CustomerPickupMenu({ pickupToken }: { pickupToken: string }) {
+export function CustomerPickupMenu({
+  pickupToken,
+  initialMenu = null,
+}: {
+  pickupToken: string;
+  initialMenu?: PickupMenuPayload | null;
+}) {
   const t = useTranslations('customer');
   const locale = useLocale();
   const { menuLocale, changeMenuLocale } = usePublicMenuLocale(locale);
   const beginRequest = useRequestGeneration();
-  const [menu, setMenu] = useState<MenuPayload | null>(null);
+  const [menu, setMenu] = useState<PickupMenuPayload | null>(initialMenu);
+  const initialLoadedLocaleRef = useRef<string | null>(initialMenu ? menuLocale : null);
   useCustomerDocumentTitle(t('pickupMode'), menu?.store.name);
   const [error, setError] = useState<string | null>(null);
   // 菜单加载失败时也显示 Powered by（只有 Pro 主动隐藏才不显示）
@@ -79,45 +86,63 @@ export function CustomerPickupMenu({ pickupToken }: { pickupToken: string }) {
       setError(t('notFoundPickup'));
       return;
     }
-    setMenu((await res.json()) as MenuPayload);
+    setMenu((await res.json()) as PickupMenuPayload);
   }, [beginRequest, menuLocale, pickupToken, t]);
 
   useEffect(() => {
+    if (initialLoadedLocaleRef.current === menuLocale) {
+      initialLoadedLocaleRef.current = null;
+      return;
+    }
     void load();
-  }, [load]);
+  }, [load, menuLocale]);
 
   const subtotal = useMemo(() => cartSubtotal(cart), [cart]);
 
   // 下单结果页在菜单请求失败时仍会渲染，此时按 VND 回落
   const currency = toStoreCurrency(menu?.store.currency);
 
-  function openItem(item: PublicMenuItem) {
+  const openItem = useCallback((item: PublicMenuItem) => {
     if (item.isSoldOut) return;
     setPicking(item);
-  }
+  }, []);
 
-  function quickAddItem(item: PublicMenuItem) {
-    if (item.isSoldOut) return;
-    if (itemHasRequiredOptions(item)) {
-      setPicking(item);
-      return;
-    }
-    commitSelection(
-      {
-        menuItemId: item.id,
-        name: item.name,
-        priceAmount: item.priceAmount,
-        modifierIds: [],
-        lineKey: cartLineKey(item.id, []),
-      },
-      1,
-    );
-  }
+  const commitSelection = useCallback(
+    (selection: Omit<CartLineSelection, 'quantity'>, quantity = 1) => {
+      setCart((prev) => addToCart(prev, selection, quantity));
+      setPicking(null);
+    },
+    [],
+  );
 
-  function commitSelection(selection: Omit<CartLineSelection, 'quantity'>, quantity = 1) {
-    setCart((prev) => addToCart(prev, selection, quantity));
+  const quickAddItem = useCallback(
+    (item: PublicMenuItem) => {
+      if (item.isSoldOut) return;
+      if (itemHasRequiredOptions(item)) {
+        setPicking(item);
+        return;
+      }
+      commitSelection(
+        {
+          menuItemId: item.id,
+          name: item.name,
+          priceAmount: item.priceAmount,
+          modifierIds: [],
+          lineKey: cartLineKey(item.id, []),
+        },
+        1,
+      );
+    },
+    [commitSelection],
+  );
+
+  const handleCancelPicking = useCallback(() => {
     setPicking(null);
-  }
+  }, []);
+
+  const handleChangeQuantity = useCallback((lineKey: string, delta: number) => {
+    setCart((prev) => changeCartQuantity(prev, lineKey, delta));
+  }, []);
 
   async function submitOrder() {
     if (cart.length === 0) return;
@@ -295,11 +320,9 @@ export function CustomerPickupMenu({ pickupToken }: { pickupToken: string }) {
   }
 
   return (
-    <div
-      className={`mx-auto min-h-dvh w-full min-w-0 max-w-lg ${cart.length > 0 ? 'pb-80' : 'pb-28'}`}
-    >
+    <div className="mx-auto min-h-dvh w-full min-w-0 max-w-lg pb-80">
       <CustomerMenuCover coverImageKey={menu.store.coverImageKey} />
-      <header className="sticky top-0 z-10 border-b border-border bg-paper-50/95 px-4 py-4 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b border-border bg-paper-50 px-4 py-4">
         <div className="flex min-w-0 items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold text-brand-600">{menu.store.name}</p>
@@ -322,6 +345,7 @@ export function CustomerPickupMenu({ pickupToken }: { pickupToken: string }) {
         categories={menu.categories}
         currency={currency}
         acceptingPublicRequests={menu.store.acceptingPublicRequests}
+        hasCoverImage={Boolean(menu.store.coverImageKey)}
         onOpenItem={openItem}
         onQuickAddItem={quickAddItem}
       />
@@ -334,9 +358,7 @@ export function CustomerPickupMenu({ pickupToken }: { pickupToken: string }) {
           isAcceptingOrders={menu.store.acceptingPublicRequests}
           isSubmitting={submitting}
           onNoteChange={setNote}
-          onChangeQuantity={(lineKey, delta) =>
-            setCart((prev) => changeCartQuantity(prev, lineKey, delta))
-          }
+          onChangeQuantity={handleChangeQuantity}
           onSubmit={() => void submitOrder()}
         />
       ) : null}
@@ -344,7 +366,7 @@ export function CustomerPickupMenu({ pickupToken }: { pickupToken: string }) {
         <CustomerItemSheet
           item={picking}
           currency={currency}
-          onCancel={() => setPicking(null)}
+          onCancel={handleCancelPicking}
           onConfirm={commitSelection}
         />
       ) : null}

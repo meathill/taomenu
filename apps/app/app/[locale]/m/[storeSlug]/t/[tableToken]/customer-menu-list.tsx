@@ -50,7 +50,7 @@ export function CustomerMenuList({
   return (
     <div className="min-h-dvh">
       <CustomerMenuCover coverImageKey={coverImageKey} />
-      <header className="sticky top-0 z-10 border-b border-border bg-paper-50/95 px-4 py-4 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b border-border bg-paper-50 px-4 py-4">
         <div className="flex min-w-0 items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold text-brand-600">{storeName}</p>
@@ -72,7 +72,7 @@ export function CustomerMenuList({
             type="button"
             disabled={svcBusy}
             onClick={() => onSendService('call_staff')}
-            className="min-h-10 flex-1 rounded-xl border border-border text-xs font-bold"
+            className="min-h-10 flex-1 touch-manipulation rounded-xl border border-border text-xs font-bold"
           >
             {t('callStaff')}
           </button>
@@ -80,7 +80,7 @@ export function CustomerMenuList({
             type="button"
             disabled={svcBusy}
             onClick={() => onSendService('request_bill')}
-            className="min-h-10 flex-1 rounded-xl border border-border text-xs font-bold"
+            className="min-h-10 flex-1 touch-manipulation rounded-xl border border-border text-xs font-bold"
           >
             {t('requestBill')}
           </button>
@@ -95,6 +95,7 @@ export function CustomerMenuList({
           categories={categories}
           currency={currency}
           acceptingPublicRequests={acceptingPublicRequests}
+          hasCoverImage={Boolean(coverImageKey)}
           onOpenItem={onOpenItem}
           onQuickAddItem={onQuickAddItem}
         />

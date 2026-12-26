@@ -5,6 +5,12 @@ export function CustomerMenuCover({ coverImageKey }: { coverImageKey?: string | 
   if (!coverImageKey) return null;
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={publicMediaPath(coverImageKey)} alt="" className="h-40 w-full object-cover" />
+    <img
+      src={publicMediaPath(coverImageKey)}
+      alt=""
+      decoding="async"
+      fetchPriority="high"
+      className="h-40 w-full object-cover"
+    />
   );
 }
