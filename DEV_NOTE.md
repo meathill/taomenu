@@ -341,3 +341,10 @@
 - **订阅自动恢复（#36）**：SW 的 `pushsubscriptionchange` 直接 POST `/api/push/subscription-change` 并通知窗口；`NotificationSetup` 启动时比对本机订阅、VAPID key 与服务端记录，不一致或被停用时静默补存或强制重订。
 - **手动配对码（#40）**：`/terminal/pair` 支持直接输入 8 位配对码，iOS Safari 非 standalone 访问 `?code=` 时提示先添加到主屏幕再输入配对码。
 - **博客链接校验（#39）**：`sync-cms-articles.test.ts` 禁止正文、摘要和 SEO 描述出现 `taomenu.app`。
+
+## Enhancement 收尾决策（2026-12-26，#31–#34, #41）
+
+- **店主通知入口（#34）**：`getOwnerOverview` 新增 `readiness.activePushSubscriptionCount`；`/app/orders` 顶部复用 `NotificationSetup`（`variant="banner"`），首页 checklist 新增「开启新订单通知」步骤并跳转 `/app/orders`（进度改为动态总数）。`NotificationSetup` 等待本机订阅同步后再决定展示，已订阅态不再重复渲染开启按钮；`stripPushVerifyParam` 保留当前路径和 query 参数。
+- **顾客菜单性能优化（#41）**：`packages/shared/src/currency.ts` 缓存 `Intl.NumberFormat`（上限 64 条）。堂食与外带顾客菜单页改为 Server Component 预取 `initialMenu` 直出首包 HTML（异常时回落客户端拉取），首次挂载语言一致时跳过重复请求。`CustomerMenuCategories` 与 `CustomerMenuItemCard` 用 `memo` + 稳定回调隔离重渲染，去掉粘性页头 `backdrop-blur`、补 `decoding="async"` 与图片优先级提示，并对第 2 个及之后分类应用 `content-visibility: auto`（附 `@supports not` 的 `contain` 回退）。
+- **营销站 AEO 与 Hero 交互（#32, #33）**：首页 Hero 文案仅在触摸设备（`pointer: coarse`）禁用误选高亮，示例菜单 CTA 升级为带图标次级按钮并移至主按钮后；定价页首屏同步露出示例菜单按钮。新增静态 Route Handlers `/llms.txt`、`/llms-full.txt` 与 `/robots.txt`（替换原 `robots.ts`），显式放行主流 AI 爬虫并引用 `llms.txt`，所有链接与价格均从 `@taomenu/shared` 与站点配置动态生成。
+- **Clarity 流量打标（#31）**：`packages/shared/src/clarity.ts` 统一构造引导脚本，在异步加载前即入队 `site`、`surface`、`traffic`、`traffic_reason` 标签（支持 `?tm_traffic=self|qa|bot|clear` 持久化至 `localStorage`、识别 `localhost`/`*.workers.dev`、`navigator.webdriver` 及自动化/Bot UA）。已登录页面通过 `ClarityIdentify`（`actorRole` 避免触发 ARIA role lint）上报不透明 `userId`，Admin 自动标为 `traffic = self`。上线后需在 Clarity 后台保存默认过滤视图（`traffic = real`）并在个人/Grok 浏览器各访问一次带 `?tm_traffic=` 的 URL。
