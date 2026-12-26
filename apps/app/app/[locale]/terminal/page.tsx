@@ -2,6 +2,7 @@ import { getStore } from '@taomenu/db';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
+import { ClarityIdentify } from '@/components/clarity-identify';
 import { PageMessages } from '@/components/page-messages';
 import {
   getOwnerStoreSelection,
@@ -9,6 +10,7 @@ import {
   type StoreSearchParams,
   withStore,
 } from '@/lib/active-store';
+import { isCurrentAdminEmail } from '@/lib/admin';
 import { getDb } from '@/lib/db';
 import { getSession } from '@/lib/session';
 import { getTerminalSession } from '@/lib/terminal-session';
@@ -57,6 +59,12 @@ export default async function TerminalPage({ searchParams }: TerminalPageProps) 
 
   return (
     <PageMessages namespaces={['terminal']}>
+      <ClarityIdentify
+        userId={session.user.id}
+        role={isPairedDevice ? 'staff' : 'owner'}
+        isSelf={isCurrentAdminEmail(session.user.email)}
+        storeId={store.id}
+      />
       <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-4 py-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 lg:px-8">
         <header className="mb-5 flex flex-col gap-3 border-b border-border/80 pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div>

@@ -7,6 +7,10 @@ export type AdminSession = {
   email: string;
 };
 
+export function isCurrentAdminEmail(email: string | null | undefined): boolean {
+  return isAdminEmail(email, getEnv().ADMIN_EMAIL);
+}
+
 /**
  * root 管理员会话；非 admin（含未登录、未配置 ADMIN_EMAIL）一律返回 null。
  * 调用方自行决定 null 的表现：页面里未登录跳登录、已登录则 notFound()；API 里一律 404，
@@ -19,7 +23,7 @@ export async function requireAdmin(): Promise<AdminSession | null> {
   if (!userId || !email) {
     return null;
   }
-  if (!isAdminEmail(email, getEnv().ADMIN_EMAIL)) {
+  if (!isCurrentAdminEmail(email)) {
     return null;
   }
   return { userId, email };

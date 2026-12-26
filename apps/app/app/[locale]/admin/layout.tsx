@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
+import { ClarityIdentify } from '@/components/clarity-identify';
 import { PageMessages } from '@/components/page-messages';
 import { requireAdmin } from '@/lib/admin';
 import { getSession } from '@/lib/session';
@@ -38,6 +39,7 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
 
   return (
     <PageMessages namespaces={['admin']}>
+      <ClarityIdentify userId={admin.userId} role="admin" isSelf />
       <div className="mx-auto w-full max-w-5xl space-y-6 px-4 py-8">
         <header className="flex flex-col gap-2 border-b border-border/80 pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div>

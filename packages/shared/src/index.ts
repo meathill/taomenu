@@ -1,4 +1,20 @@
 export {
+  buildClarityBootstrapScript,
+  CLARITY_SITE_TYPES,
+  CLARITY_TRAFFIC_QUERY_PARAM,
+  CLARITY_TRAFFIC_STORAGE_KEY,
+  CLARITY_TRAFFIC_VALUES,
+  type ClaritySiteType,
+  type ClarityTrafficOverride,
+  type ClarityTrafficValue,
+  classifyClarityTraffic,
+  getClarityId,
+  isBotOrAutomationUserAgent,
+  isLocalOrPreviewHost,
+  parseClarityTrafficOverride,
+  resolveClaritySurface,
+} from './clarity';
+export {
   BILLING_CURRENCIES,
   type BillingCurrency,
   CURRENCY_DECIMALS,
