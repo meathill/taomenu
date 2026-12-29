@@ -9,6 +9,7 @@ const blogPost = readFileSync(
 const landing = readFileSync(new URL('../app/[locale]/[slug]/page.tsx', import.meta.url), 'utf8');
 const sitemap = readFileSync(new URL('../app/sitemap.ts', import.meta.url), 'utf8');
 const middleware = readFileSync(new URL('../middleware.ts', import.meta.url), 'utf8');
+const nextConfig = readFileSync(new URL('../next.config.ts', import.meta.url), 'utf8');
 
 describe('SSG 缓存与跨语言 301 边界（issue #12 & #42）', () => {
   it('落地页、博客列表/详情与 sitemap 统一使用 force-static（对齐只读 staticAssetsIncrementalCache）', () => {
@@ -26,9 +27,10 @@ describe('SSG 缓存与跨语言 301 边界（issue #12 & #42）', () => {
     expect(landing).toContain('generateStaticParams');
   });
 
-  it('middleware 对非 canonical 的 blog 与 landing slug 统一做一步 301', () => {
+  it('middleware 对非 canonical 的 blog 与 landing slug 统一做一步 301，且关闭框架前置尾斜杠 308', () => {
     expect(middleware).toContain('resolveBlogRedirect');
     expect(middleware).toContain('resolveLandingRedirect');
     expect(middleware).toContain('301');
+    expect(nextConfig).toMatch(/skipTrailingSlashRedirect\s*:\s*true/);
   });
 });

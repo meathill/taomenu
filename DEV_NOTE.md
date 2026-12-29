@@ -353,7 +353,7 @@
 
 - **跨语言 URL slug 全面本地化与单跳 301**：
   - `vi` 保持全部 12 个落地页与 9 篇博客的越南语 slug 不变；`en`/`zh`/`ja` 的 12 个落地页（`apps/website/lib/landing-slugs.ts`）与 `en`/`zh` 的 9 篇博客（`apps/website/lib/blog-slugs.ts`；`ja` 博客已在 #12 本地化）全部切换为本语言 ASCII slug，且全局互不重名。
-  - `middleware.ts` 先做 `/en` 前缀与尾斜杠剥离，再走 `resolveBlogRedirect` / `resolveLandingRedirect` 并用标准 `new URL(...)` 构造跳转（避免 `NextURL.clone()` 保留原请求尾斜杠），保证 `/en/old-slug/` 等旧链接一步 301 到最终 canonical，不产生 308 → 301 跳转链。
+  - `next.config.ts` 开启 `skipTrailingSlashRedirect: true`，关闭 Next.js / OpenNext `routingHandler` 在调用 `middleware.ts` 之前抢先执行的 `handleTrailingSlashRedirect`（308）；`middleware.ts` 直接从原始 `new URL(request.url).pathname` 读取未剥离尾斜杠的路径，先做 `/en` 前缀与尾斜杠候选剥离，再走 `resolveBlogRedirect` / `resolveLandingRedirect` 并用标准 `new URL(...)` 构造跳转，保证带尾斜杠或 `/en` 前缀的旧链接（如 `/en/menu-qr-cho-quan-an/`）一步 301 到最终 canonical，不出现 `308 → 301` 两跳；普通路径（如 `/pricing/`）仍由 `middleware.ts` 保持 308 去尾斜杠。
   - `buildLandingAlternates`、`buildBlogAlternates`、`app/sitemap.ts`、`LocaleSwitcher`、`llms.txt` 与全部 MDX/Markdown 站内链接统一输出新 canonical URL（`internal-links.test.ts` 全量守卫）。
 - **博客本地权威源合并与结构化数据**：
   - `lib/cms-blog.ts` 在构建期与本地开发优先加载受 Git 追踪的 `content/blog/{locale}/*.md`（启用独立的 `seoTitle` 与 `seoDescription`，避免 `<title>` 与 `<h1>` 机械重复），同时保留远端 CMS 新增文章合并及 Worker 运行时 `MUICV_CMS` + `toCmsLookupSlugs` 全语言新旧 slug 双向回退；部署后跑 `pnpm blog:sync` 即可将 `en`/`zh` 改名按文章 ID 原地同步回 `muicv` D1。

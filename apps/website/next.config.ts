@@ -12,6 +12,10 @@ const withMDX = createMDX({
 });
 
 const nextConfig: NextConfig = {
+  // 关闭框架在 middleware 之前抢先执行的尾斜杠 308 重定向，交由 middleware.ts 统一处理：
+  // 使带尾斜杠的历史旧 slug（如 /menu-qr-cho-quan-an/、/en/menu-qr-cho-quan-an/）一步 301 到新 canonical，
+  // 避免 308 → 301 两跳；普通路径（如 /pricing/）仍由 middleware.ts 保持 308 去尾斜杠。
+  skipTrailingSlashRedirect: true,
   transpilePackages: ['@taomenu/shared', '@taomenu/ui'],
   images: {
     loader: 'custom',

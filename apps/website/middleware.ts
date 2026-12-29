@@ -18,11 +18,13 @@ function stripDefaultLocaleAndTrailingSlash(pathname: string): string {
 }
 
 function buildRedirectUrl(request: NextRequest, targetPathname: string): URL {
-  return new URL(`${targetPathname}${request.nextUrl.search}`, request.url);
+  const rawUrl = new URL(request.url);
+  return new URL(`${targetPathname}${rawUrl.search}`, rawUrl.origin);
 }
 
 export default function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  // 直接从原始 request.url 读取 pathname，避免 NextURL 在 skipTrailingSlashRedirect 模式下提前剥离尾斜杠
+  const pathname = new URL(request.url).pathname;
   const normalizedCandidate = stripDefaultLocaleAndTrailingSlash(pathname);
 
   // 0) 非 canonical 的 blog / landing slug → 当前语言的公开本地化 slug（一步 301，无跳转链）
