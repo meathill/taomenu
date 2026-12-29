@@ -58,6 +58,8 @@ export type CmsArticleItem = {
   summary: string;
   bodyMarkdown?: string;
   body_markdown?: string;
+  seoTitle?: string;
+  seo_title?: string;
   seoDescription?: string;
   seo_description?: string;
   updatedAt?: string;
@@ -295,6 +297,8 @@ export function isArticleChanged(existing: CmsArticleItem, article: ParsedArticl
   if (existingBody && existingBody !== article.bodyMarkdown) return true;
   if (existing.status !== article.status) return true;
   if (existing.slug !== article.slug) return true;
+  const existingSeoTitle = existing.seoTitle ?? existing.seo_title;
+  if (existingSeoTitle !== undefined && existingSeoTitle !== article.seoTitle) return true;
   const existingSeo = existing.seoDescription ?? existing.seo_description;
   if (existingSeo !== undefined && existingSeo !== article.seoDescription) return true;
   return false;

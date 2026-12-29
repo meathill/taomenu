@@ -44,7 +44,7 @@ describe('sync-cms-articles', () => {
       }
     });
 
-    it('所有 8 个 slug 在 4 种语言中完整对齐', () => {
+    it('所有 9 个主题在 4 种语言中映射回稳定 contentKey 后完整对齐', () => {
       const articles = loadAllBlogArticles();
       const expectedSlugs = [
         'order-bang-qr-thanh-toan-tai-quay',
@@ -58,7 +58,6 @@ describe('sync-cms-articles', () => {
         'cach-bat-thong-bao-don-moi',
       ].sort();
 
-      // ja 使用罗马字 slug（#12），按 blog-slugs.ts 映射回稳定的历史 slug 后比较
       const legacy = loadLegacySlugMap();
       for (const loc of ['vi', 'en', 'zh', 'ja']) {
         const slugs = articles
@@ -82,10 +81,14 @@ describe('sync-cms-articles', () => {
   });
 
   describe('loadLegacySlugMap', () => {
-    it('把 ja 罗马字 slug 映射回 CMS 中的历史越南语 slug', () => {
+    it('把 en/zh/ja 本地化 slug 映射回 CMS 中的历史越南语 slug', () => {
       const legacy = loadLegacySlugMap();
       expect(legacy.get('ja:qr-menyuu-to-qr-order')).toBe('phan-biet-menu-qr-va-qr-order');
-      expect(legacy.size).toBe(9);
+      expect(legacy.get('en:how-to-create-free-qr-menu')).toBe('cach-tao-menu-qr-cho-nha-hang');
+      expect(legacy.get('zh:mianfei-zhizuo-canting-qr-caidan')).toBe(
+        'cach-tao-menu-qr-cho-nha-hang',
+      );
+      expect(legacy.size).toBe(27);
     });
   });
 

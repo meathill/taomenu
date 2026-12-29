@@ -14,7 +14,7 @@ keywords:
   - "tạo mã QR menu miễn phí"
   - "làm menu điện tử bằng mã QR"
   - "tạo thực đơn QR trên điện thoại"
-seoTitle: "Cách tạo menu QR cho nhà hàng miễn phí chỉ trong 5 phút"
+seoTitle: "Cách tạo menu QR cho quán ăn & menu điện tử quán cafe trong 5 phút"
 seoDescription: "Hướng dẫn chi tiết cách tự tạo menu QR cho quán ăn bằng điện thoại trong 5 phút. Miễn phí trọn đời, không cần cài app, in mã QR bàn tiện lợi."
 ---
 
@@ -55,7 +55,7 @@ Trước khi thực hiện, bạn chỉ cần:
 
 ![Giao diện chỉnh sửa menu trực quan ngay trên điện thoại](/screenshots/nha-hang-pho-xua/menu-editor.webp)
 
-> 💡 **Mẹo với gói Pro**: Nếu quán đã có sẵn menu giấy nhiều trang, bạn chỉ cần dùng điện thoại chụp ảnh cuốn menu giấy. Trí tuệ nhân tạo (AI) của TaoMenu sẽ tự động đọc chữ, phân loại và tạo toàn bộ danh sách món ăn chỉ trong vài giây!
+> 💡 **Mẹo nhập nhanh bằng AI (có sẵn ngay từ gói Free)**: Nếu quán đã có thực đơn giấy nhiều trang, bạn chỉ cần dùng điện thoại chụp ảnh hoặc tải file PDF lên. AI của TaoMenu sẽ tự đọc chữ, phân loại và dựng sẵn bản nháp món ăn trong vài chục giây (gói Free tặng 10 lượt/tháng, gói Pro 20 lượt/tháng)!
 
 ### Bước 3: Tạo và in mã QR cho từng bàn
 1. Vào mục **Quản lý bàn** trong hệ thống.
@@ -83,6 +83,31 @@ Trước khi thực hiện, bạn chỉ cần:
 ## Bắt đầu ngay hôm nay
 
 Chỉ với 5 phút thao tác, bạn đã nâng tầm trải nghiệm của quán ăn, tiết kiệm chi phí in ấn và giúp nhân viên phục vụ nhanh hơn.
+
+---
+
+## Kinh nghiệm thực tế: Tạo menu quán ăn tại bàn khác gì menu điện tử quán cafe takeaway?
+
+Tùy theo mô hình phục vụ của quán, bạn chỉ cần chọn đúng loại mã QR trong TaoMenu để luồng khách đi mượt nhất:
+
+- **Khi tạo menu quán ăn phục vụ tại bàn (phở, bún chả, cơm gia đình, lẩu nướng)**: hãy tạo danh sách *Bàn 1, Bàn 2…* để mỗi bàn có một mã QR cố định riêng. Khách ngồi bàn nào quét mã bàn đó, đơn gửi về điện thoại nhân viên hiện rõ số bàn, đồng thời khách dùng được nút gọi phục vụ và yêu cầu tính tiền ngay tại chỗ.
+- **Khi làm menu điện tử quán cafe, trà sữa hoặc tiệm bánh mang đi**: nếu khách gọi món ở quầy rồi cầm đi hoặc tự ra quầy lấy nước, bạn chỉ cần in **1 mã QR lấy món chung** đặt ngay quầy pha chế và gắn các nhóm tùy chọn *mức đường (0%/50%/100%), mức đá, đổi sữa hạt, thêm trân châu*. Mỗi đơn sẽ tự động nhận số thứ tự trong ngày (**#01, #02…**) giúp quầy không bị ùn tắc giờ cao điểm.
+
+## Câu hỏi thường gặp
+
+### Tạo menu QR trên TaoMenu có mất phí duy trì hàng tháng không?
+
+Gói Free miễn phí trọn đời với không giới hạn số bàn và số đơn hàng, bao gồm 1 chỗ nhân viên (tổng 2 máy gồm chủ quán), 2 ngôn ngữ menu cùng 10 lượt nhập menu từ ảnh/PDF bằng AI và 10 lượt dịch AI mỗi tháng.
+
+### Tôi đã có sẵn thực đơn giấy thì làm sao chuyển sang menu điện tử nhanh nhất?
+
+Bạn mở mục nhập menu bằng AI trên điện thoại và chụp ảnh từng trang thực đơn giấy (hoặc tải file PDF). AI sẽ tự trích xuất danh mục, tên món và giá bán thành bản nháp để bạn rà soát rồi bấm xuất bản.
+
+### Đổi giá món ăn hoặc gạt báo hết món thì có phải in lại mã QR trên bàn không?
+
+Không cần in lại. Mã QR của từng bàn là cố định vĩnh viễn; mọi thay đổi về giá, ảnh món hay trạng thái hết món trên điện thoại đều cập nhật tức thì trên mã QR cũ.
+
+---
 
 👉 Xem thêm:
 - [Tạo menu QR cho quán ăn miễn phí](/vi/menu-qr-cho-quan-an)

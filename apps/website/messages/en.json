@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "QR ordering software for small restaurants",
-    "description": "Multi-language QR menus: foreign guests browse and order in their own language. Owners manage everything from a phone — no POS, no guest app."
+    "title": "QR Ordering Software & Free QR Menu Maker for Small Restaurants · TaoMenu",
+    "description": "Create a multilingual QR menu and take dine-in or pickup orders straight on your phone. Guests scan to order in their own language with no app install and no POS hardware — free to start."
   },
   "nav": {
     "pricing": "Pricing",
@@ -111,7 +111,7 @@
     "faq2Q": "Can I run this without a computer or POS?",
     "faq2A": "Yes. A single phone is enough: register, build the menu, receive orders, and record payment.",
     "faq3Q": "Can the free plan run a real business?",
-    "faq3A": "Yes. Free includes 1 staff seat, 2 menu languages (the original plus one more), and manual menu entry — enough for a small shop day to day.",
+    "faq3A": "Yes. The Free plan never expires and includes 1 staff seat (2 devices total including the owner), 2 menu languages (original plus one more), manual editing plus 10 AI photo/PDF menu imports and 10 AI translations per month — plenty for a small shop day to day.",
     "faq4Q": "Does TaoMenu handle payments?",
     "faq4A": "Today, guests pay directly with cash or the shop's own payment QR code — TaoMenu never touches meal money. Online payment is in development.",
     "faq5Q": "Can guests order in their own language?",
@@ -134,7 +134,35 @@
     "finalCtaTitle": "Start free today",
     "finalCtaBody": "Build your menu and take orders at no cost. Want help getting found by tourists? Have a look at Pro+.",
     "finalCtaPrimary": "Start free",
-    "finalCtaSecondary": "See Pro+ pricing"
+    "finalCtaSecondary": "See Pro+ pricing",
+    "casesTitle": "How independent shops run daily service with TaoMenu",
+    "casesSubtitle": "From family noodle houses and takeaway coffee counters to tourist-heavy bistros — keep your direct cash or bank-QR checkout while replacing paper pads with instant mobile tickets.",
+    "case1Title": "Sit-down restaurants & family diners",
+    "case1Tag": "Table QR · Counter or table checkout",
+    "case1Body": "Each table gets a permanent QR code. Guests scan, pick bowl sizes or spice notes, or tap Call Server without waving across a loud room. Tickets chime on staff phones with the table number; guests pay cash or your shop payment QR directly with 0% commission.",
+    "case1Cta": "Explore restaurant ordering software",
+    "case2Title": "Takeaway cafés, bakeries & street stalls",
+    "case2Tag": "Shared pickup QR · Daily queue numbers",
+    "case2Body": "Post one shared pickup QR code at the counter so guests select sugar, ice, milk alternatives, and priced toppings themselves. Every order receives a daily pickup number (#01, #02…), ending rush-hour bottlenecks and misheard drink modifiers.",
+    "case2Cta": "See how to build a QR menu",
+    "case3Title": "Tourist-area restaurants & cafés",
+    "case3Tag": "Owner-reviewed multilingual menus",
+    "case3Body": "Draft translations in English, Chinese, Japanese, Korean, and more with AI, then review dish names and prices before publishing. Visitors read and order confidently in their own language while kitchen tickets arrive in your team’s primary language.",
+    "case3Cta": "Explore multilingual menus",
+    "guidesTitle": "Practical setup guides for shop owners",
+    "guide1Title": "How to create a free restaurant QR menu in 5 minutes",
+    "guide1Body": "Step-by-step from account setup and AI paper-menu photo import to printing A4 table QR sheets.",
+    "guide2Title": "What is a digital menu? Static PDFs vs interactive QR menus",
+    "guide2Body": "Why mobile web menus load faster than heavy PDFs and let you mark sold-out dishes in one tap.",
+    "guide3Title": "QR ordering with counter checkout: keep 100% of your revenue",
+    "guide3Body": "Decouple table ordering from payment processing so service speeds up without gateway fees.",
+    "moreScenario4": "Cafe takeaway",
+    "moreScenario5": "Bakeries & tea shops",
+    "moreScenario6": "Breakfast shops",
+    "moreScenario7": "Fast-food counters",
+    "moreScenario8": "Dessert & sweet shops",
+    "faq8Q": "How do I create a QR menu if I already have a printed paper menu?",
+    "faq8A": "Snap photos or upload a PDF of your paper menu from your phone. TaoMenu’s AI extracts categories, dish names, and prices into an editable draft (10 imports/month included on Free). Review the draft, add modifier groups if needed, hit Publish, and print your QR sheet."
   },
   "pricing": {
     "title": "Simple pricing",
@@ -248,16 +276,20 @@
       "answer": "TaoMenu is ordering software for restaurants that runs on a phone: guests scan a QR code to view the menu and order, and staff receive orders on their phones. No POS hardware needed.",
       "faq": [
         {
-          "q": "Does the restaurant need to buy hardware?",
-          "a": "No. Everything runs on the owner's and staff's existing phones; the QR code can be printed on paper."
+          "q": "Does the restaurant need to buy POS terminals or kitchen printers?",
+          "a": "No. Menu editing, order alerts, and payment recording all run on the smartphones your owner and staff already carry; QR codes print on standard A4 paper."
         },
         {
-          "q": "Can guests order in their own language?",
-          "a": "Yes. Pro supports up to 5 menu languages so tourists can read and order without an interpreter."
+          "q": "Can foreign tourists browse and order in their own language?",
+          "a": "Yes. Free supports 2 menu languages and Pro supports up to 5 languages on the same QR code, while kitchen tickets still display in your staff’s base language."
         },
         {
-          "q": "How do staff get notified of new orders?",
-          "a": "Orders appear in the staff app within seconds. New-order push notifications are available in the installed PWA."
+          "q": "How do staff receive new-order alerts when their phone screen is locked?",
+          "a": "Open the staff terminal in Chrome on Android or add the web app to the Home Screen on iPhone (iOS 16.4+), then enable Web Push notifications and verify with a one-tap test alert."
+        },
+        {
+          "q": "Can dine-in guests add extra dishes mid-meal or call a server?",
+          "a": "Yes. Scanning the table QR again lets guests send another round of items or tap Call Server / Request Bill, tagging their exact table number automatically."
         }
       ]
     },
@@ -267,35 +299,43 @@
       "answer": "A QR menu is a menu that opens on a phone when scanned. TaoMenu lets you build one by hand or from a photo or PDF of your paper menu: Free includes 10 AI imports a month, Pro 20.",
       "faq": [
         {
-          "q": "Do guests need an app to open the QR menu?",
-          "a": "No. It opens in the browser instantly — nothing to install."
+          "q": "Do guests need to download an app to open the QR menu?",
+          "a": "No. Pointing any smartphone camera at the QR code opens your interactive menu right in Safari or Chrome."
         },
         {
-          "q": "Can I update the menu myself?",
-          "a": "Yes. Edit items, prices and availability at any time from your phone; changes go live when you publish."
+          "q": "Can I import my existing paper menu from photos for free?",
+          "a": "Yes. The Free plan includes 10 AI photo/PDF menu imports and 10 AI menu translations every month; Pro includes 20 of each. Every AI import lands in a draft for your review first."
         },
         {
-          "q": "How do I put the QR code on tables?",
-          "a": "Print the A4 table-code sheet, or share the link via chat apps for counter pickup."
+          "q": "Do I have to reprint table QR codes whenever I change prices or mark items sold out?",
+          "a": "Never. Table and pickup QR tokens stay permanently fixed. Price updates and sold-out toggles go live immediately on the existing printed codes."
+        },
+        {
+          "q": "Can cafés and restaurants add size, sugar, ice, and paid topping options?",
+          "a": "Yes. Attach required or multi-select modifier groups to any item and TaoMenu recalculates the order total automatically before submission."
         }
       ]
     },
     "phan-mem-quan-ly-nha-hang-mien-phi": {
       "title": "Free restaurant management software: is it really usable?",
-      "description": "TaoMenu's free plan runs a small shop day to day: 1 staff seat, 2 menu languages (the original plus one more), manual entry. No POS, inventory or accounting.",
-      "answer": "Yes. The free plan is enough for a small shop to run daily: 1 staff seat, 2 menu languages (the original plus one more) and manual menu entry — it does not include POS, inventory or accounting.",
+      "description": "TaoMenu's Free plan runs a real shop with no time limit: 1 staff seat, 2 menu languages, plus 10 AI photo/PDF imports and 10 AI translations per month. No POS, inventory or accounting bloat.",
+      "answer": "Yes. The Free plan never expires and runs daily service for small shops: 1 staff seat (2 devices with the owner), 2 menu languages, manual editing plus 10 AI photo/PDF imports and 10 AI translations monthly — without complex inventory or accounting modules.",
       "faq": [
         {
-          "q": "What exactly does the free plan include?",
-          "a": "1 staff seat (2 total including the owner), 2 menu languages (the original plus one more) and manual menu entry."
+          "q": "What exactly is included in the Free plan?",
+          "a": "1 staff seat (2 devices total including the owner), 2 menu languages, unlimited tables and orders, QR server calls, plus 10 AI photo/PDF menu imports and 10 AI translations per month."
         },
         {
-          "q": "What does Pro add?",
-          "a": "4 staff seats, up to 5 languages, AI menu import, reviewed AI translation and dish photo enhancement, plus premium QR templates."
+          "q": "Will the free tier expire after a 14-day or 30-day trial?",
+          "a": "No. Free stays free indefinitely with no per-order commission. You only upgrade to Pro ($5.99/month) when you need more staff seats, up to 5 languages, or extra AI tools."
         },
         {
-          "q": "Will free disappear after a trial?",
-          "a": "No. Free stays free; you upgrade only when you need more."
+          "q": "What does TaoMenu intentionally leave out?",
+          "a": "We do not bundle raw-ingredient inventory depletion, payroll, or tax accounting, and we never hold your meal revenue — guests pay your shop directly."
+        },
+        {
+          "q": "What happens if I upgrade to Pro for peak tourist season and downgrade later?",
+          "a": "Your dishes, categories, and printed QR codes remain intact. You simply select which 2 menu languages to keep active under Free limits."
         }
       ]
     },
@@ -305,16 +345,20 @@
       "answer": "The whole workflow — building the menu, printing QR codes, receiving orders and recording payment — runs on one phone. Guests don't install anything.",
       "faq": [
         {
-          "q": "Do staff need a computer too?",
-          "a": "No. Staff receive and update orders from their own phones."
+          "q": "Can I set up my entire store without ever touching a laptop?",
+          "a": "Yes. Registration, menu building, AI photo import, QR code generation, and live order handling are all built for mobile screens first."
         },
         {
-          "q": "Can I use it without a printer?",
-          "a": "Yes. Share the menu link via chat apps instead of printing QR codes."
+          "q": "Can staff mix Android phones and iPhones in the same restaurant?",
+          "a": "Yes. Staff pair their browser or installed PWA using an 8-digit pairing code or QR from the owner, regardless of phone brand."
         },
         {
-          "q": "What about shops with many tables?",
-          "a": "Each table gets its own QR code, so orders arrive labeled with the table number."
+          "q": "How do I share the menu if I do not own a printer?",
+          "a": "Export the A4 PDF once at a local print shop, or copy the direct pickup link into WhatsApp, Messenger, or Zalo for walk-up and repeat customers."
+        },
+        {
+          "q": "What happens if the shop Wi-Fi drops or power goes out?",
+          "a": "Because everything runs in the cloud over mobile browsers, your phone battery and 4G/5G cellular data keep orders flowing without interruption."
         }
       ]
     },
@@ -324,16 +368,20 @@
       "answer": "Free includes the original language plus one more, with AI translation in the monthly quota. Pro supports up to 5 languages on the same menu. AI generates draft translations and the owner reviews before anything goes live — no wrong prices or bad dish names in front of guests.",
       "faq": [
         {
-          "q": "Which languages are supported?",
-          "a": "Any language you add to the menu; translation drafts are AI-assisted and reviewed by you."
+          "q": "Which guest languages can I publish on my menu?",
+          "a": "Any major tourist language you choose — including English, Chinese, Japanese, Korean, French, German, or Russian — with AI-assisted drafts reviewed by you."
         },
         {
-          "q": "Does translation cost extra?",
-          "a": "Free includes 10 AI translation jobs per month per store; Pro includes 20."
+          "q": "How much does AI menu translation cost?",
+          "a": "Free includes 2 menu languages and 10 full-menu AI translation jobs per month; Pro supports up to 5 menu languages and 20 AI translation jobs per month."
         },
         {
-          "q": "Will a translation overwrite what I wrote?",
-          "a": "No. AI output goes to drafts, and you confirm each change before it is published."
+          "q": "Will AI translations overwrite dish descriptions I already polished by hand?",
+          "a": "No. Every AI translation generates an editable draft so you can verify local dish names, allergen notes, and prices before publishing."
+        },
+        {
+          "q": "In what language do kitchen and floor staff read incoming orders?",
+          "a": "Orders display in your store’s base language with table or pickup numbers, so kitchen staff never have to decipher foreign text."
         }
       ]
     },
@@ -343,16 +391,20 @@
       "answer": "Guests scan the QR code on the table to call a server or request payment; the request appears immediately on staff phones. No shouting, no hand-waving.",
       "faq": [
         {
-          "q": "Is this included in the free plan?",
-          "a": "Yes. Call-server and payment requests are core free features."
+          "q": "Are QR server calls and bill requests included in the Free plan?",
+          "a": "Yes. Calling a server and requesting the check are core free features on every dine-in table QR code."
         },
         {
-          "q": "Do staff need extra devices?",
-          "a": "No. Requests arrive on the staff phones already in use."
+          "q": "Do I still need battery-powered call buzzers on every table?",
+          "a": "No. The same printed table QR code handles menu browsing, ordering, server calls, and bill requests with zero hardware upkeep."
         },
         {
-          "q": "What if a guest request is unclear?",
-          "a": "Requests are plain text; staff accept or dismiss them and can still walk over if needed."
+          "q": "How quickly do staff see a table call?",
+          "a": "Within seconds on the staff terminal queue, accompanied by audio chimes when open and Web Push alerts when installed as a PWA."
+        },
+        {
+          "q": "How do staff clear a completed table request?",
+          "a": "One tap on the staff phone marks the request handled so the whole team sees nobody else needs to walk to that table twice."
         }
       ]
     },
@@ -362,16 +414,20 @@
       "answer": "A single pickup QR code gives each order a daily pickup number; guests watch progress on their phones. Built for street and takeaway shops without table numbers.",
       "faq": [
         {
-          "q": "Can customers order without seats?",
-          "a": "Yes. The shop places one public pickup code; guests order and get a pickup number."
+          "q": "How do customers order at a sidewalk stall with no tables?",
+          "a": "Display one laminated pickup QR code on your cart or counter; customers scan from the sidewalk, customize their sandwich, and receive a pickup number."
         },
         {
-          "q": "How are pickup numbers assigned?",
-          "a": "Per business day in the shop's timezone, starting from 1."
+          "q": "How do daily pickup numbers work?",
+          "a": "Numbers start at #01 each business day in your shop’s configured timezone and increment automatically per order."
         },
         {
-          "q": "Does the shop need a kitchen printer?",
-          "a": "No. Staff see the queue on their phones and call out numbers when ready."
+          "q": "Can guests specify \"no cilantro, extra pate, mild chili\" without shouting?",
+          "a": "Yes. Set up quick modifier checkboxes and optional paid add-ons so every sandwich ticket arrives in clear writing."
+        },
+        {
+          "q": "Do walk-up customers need to enable push notifications to track their order?",
+          "a": "No. Guests never install an app or grant push permissions; they check live status right on the order confirmation tab while waiting nearby."
         }
       ]
     },
@@ -381,16 +437,20 @@
       "answer": "TaoMenu helps bakeries take orders on a phone: customers scan one shared pickup code, choose size and options, and sold-out items are clearly shown — no POS needed.",
       "faq": [
         {
-          "q": "Can customers pick size and flavor?",
-          "a": "Yes. Each item can have option groups like size, spice level or toppings; the price updates automatically."
+          "q": "Can customers pick pastry sizes, spice levels, and paid fillings?",
+          "a": "Yes. Each item supports custom modifier groups with automatic price adjustments before the customer submits the order."
         },
         {
-          "q": "What happens when an item sells out?",
-          "a": "Mark it sold out in the app — it goes grey and can no longer be ordered from the customer’s phone."
+          "q": "How fast can we hide a pastry tray that just sold out during morning rush?",
+          "a": "Toggle Sold Out on your phone in two seconds — the item immediately greys out on customer screens so nobody orders unavailable bakes."
         },
         {
-          "q": "Can a shop without seating use it?",
-          "a": "Yes. One shared pickup code at the counter; customers order and get a pickup number."
+          "q": "Can a bakery with both three café tables and a takeaway counter use TaoMenu?",
+          "a": "Yes. Print numbered table QR codes for dine-in seats alongside one shared counter pickup QR code for grab-and-go customers."
+        },
+        {
+          "q": "How do we digitize a 50-item bakery board quickly?",
+          "a": "Snap a photo of your menu board and run AI Menu Import (10 free imports/month on Free) to generate an editable draft in seconds."
         }
       ]
     },
@@ -400,16 +460,20 @@
       "answer": "TaoMenu puts the menu on the phone: customers choose sugar, ice, milk and toppings; orders appear in the shop’s queue — staff follow exactly what was chosen.",
       "faq": [
         {
-          "q": "Can customers choose sugar and ice?",
-          "a": "Yes. Each item can have option groups like sugar, ice, milk or toppings; orders arrive exactly as chosen."
+          "q": "Can customers customize sugar percentage, ice level, and oat/soy milk swaps?",
+          "a": "Yes. Configure required single-choice groups (0%/50%/100% sugar, ice level) and priced add-ons (oat milk, espresso shot, boba) per drink."
         },
         {
-          "q": "Does it get chaotic when busy?",
-          "a": "No. Every order gets a daily pickup number; staff follow the queue on their phones."
+          "q": "How does the brew bar stay organized when 15 orders land at 8:30 AM?",
+          "a": "Every order enters a chronological queue with a daily pickup number (#01, #02…) and exact modifiers; baristas tap Ready when each cup hits the counter."
         },
         {
-          "q": "Can foreign tourists use it?",
-          "a": "Yes. The menu shows in the language guests choose; Pro supports up to 5 languages."
+          "q": "Can international tourists order specialty local drinks easily?",
+          "a": "Yes. Add dish photos and publish multilingual descriptions (2 languages free, up to 5 on Pro) so visitors order confidently without holding up the line."
+        },
+        {
+          "q": "Do we need a cup-label printer or iPad POS stand?",
+          "a": "No. Keep one smartphone propped by the espresso machine and jot the short pickup number (#12) on the cup sleeve with a marker."
         }
       ]
     },
@@ -419,16 +483,20 @@
       "answer": "TaoMenu helps breakfast shops take orders on a phone: customers pick and customize their meal, orders appear in the queue — no POS needed.",
       "faq": [
         {
-          "q": "Can customers customize their meal?",
-          "a": "Yes. Each item can have options like less broth or extra onion; customers choose before sending the order."
+          "q": "Can morning diners customize broth, noodles, scallions, and extra meat?",
+          "a": "Yes. Add one-tap modifier options like less broth, no scallions, or extra beef (+price) plus an optional kitchen note box."
         },
         {
-          "q": "Does it work with few staff?",
-          "a": "Yes. Staff only need a phone; orders arrive in the queue automatically, no order-taker needed."
+          "q": "Is it practical for a two-person family breakfast stall?",
+          "a": "Built specifically for lean teams: nobody has to leave the stove to take verbal orders because tickets arrive sequentially on a phone propped at the prep station."
         },
         {
-          "q": "Can regulars order ahead?",
-          "a": "Yes. Regulars order their usual meal on their phone and pick it up when ready."
+          "q": "Can daily commuters place their usual breakfast order a few minutes ahead?",
+          "a": "Yes. Share your pickup menu link via chat apps with regulars so they submit on the walk over and grab their numbered bag when ready."
+        },
+        {
+          "q": "What happens when a morning special runs out at 9:00 AM?",
+          "a": "Flip the item to Sold Out on your phone in one tap; next morning, toggle it back on without retyping anything."
         }
       ]
     },
@@ -438,16 +506,20 @@
       "answer": "TaoMenu helps fast food shops take orders on a phone: customers pick combos and choose their drink; staff follow the pickup numbers.",
       "faq": [
         {
-          "q": "Can combos include choices?",
-          "a": "Yes. A combo can require choosing a drink or offer sauce options; the price updates automatically."
+          "q": "Can meal combos require a drink choice and offer optional paid dipping sauces?",
+          "a": "Yes. Set minimum/maximum selection rules on modifier groups — for example, \"Choose 1 drink (required)\" and \"Extra sauces (up to 3, priced each)\"."
         },
         {
-          "q": "How do customers follow their order?",
-          "a": "Every order gets a daily pickup number; customers watch the status on their phones."
+          "q": "How do waiting customers know their combo bag is ready without crowding the register?",
+          "a": "Their browser shows a bold daily pickup number and live status updates (Accepted → Ready for pickup), reducing counter congestion."
         },
         {
-          "q": "Does the shop need a printer?",
-          "a": "No. The queue lives on staff phones; no kitchen printer needed."
+          "q": "Do we need a kitchen display screen or thermal ticket printer?",
+          "a": "No. Fryers and packers view the shared live queue on smartphones; Free includes owner + 1 staff seat, and Pro includes owner + 4 staff seats."
+        },
+        {
+          "q": "How do we collect cash or QR bank transfers on takeaway orders?",
+          "a": "Collect payment right at the counter by matching the guest’s pickup number, then tap Paid on your phone to close the ticket."
         }
       ]
     },
@@ -457,16 +529,20 @@
       "answer": "TaoMenu helps dessert shops take orders on a phone: customers choose temperature, sweetness and toppings; orders land in the queue as chosen.",
       "faq": [
         {
-          "q": "Can customers choose hot or cold?",
-          "a": "Yes. Each item can have option groups like temperature, sugar level and toppings."
+          "q": "Can guests mix hot/iced options, sweetness levels, and multiple toppings?",
+          "a": "Yes. Combine single-choice groups (Hot / Iced, Less Sweet / Normal) with multi-select priced toppings (coconut jelly, taro balls, durian) on any dessert."
         },
         {
-          "q": "Do toppings cost extra?",
-          "a": "Yes. Each topping has its own price; the total updates automatically on screen."
+          "q": "Does the total price recalculate automatically as guests add toppings?",
+          "a": "Yes. Every topping price adds up live in the guest’s cart and is re-verified on the server when the order is submitted."
         },
         {
-          "q": "Can tourists order by themselves?",
-          "a": "Yes. The multilingual menu helps foreign guests read and order exactly what they want."
+          "q": "How does a multilingual menu help dessert shops in tourist neighborhoods?",
+          "a": "Traditional desserts have unfamiliar local names; clear photos plus AI-assisted descriptions in English, Chinese, Japanese, or Korean turn curious passersby into paying guests."
+        },
+        {
+          "q": "What if one batch of pudding or jelly runs out mid-evening?",
+          "a": "Mark that dish Sold Out from your phone in seconds so late-evening crowds only order items currently in stock."
         }
       ]
     }

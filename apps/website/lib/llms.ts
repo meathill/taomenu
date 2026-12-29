@@ -9,6 +9,7 @@ import {
 } from '@taomenu/shared';
 import { DOC_SLUGS } from '@/lib/docs';
 import { LANDING_SLUGS } from '@/lib/landing';
+import { getLandingSlugForLocale } from '@/lib/landing-slugs';
 import { getAppSignupUrl, getDemoMenuUrl, getPublicWebsiteUrl } from '@/lib/site';
 import enMessages from '@/messages/en.json';
 
@@ -96,9 +97,10 @@ export function buildLlmsTxt(): string {
     (locale) =>
       `- [${LOCALE_NAMES[locale]} Pricing](${localizedUrl(websiteUrl, locale, '/pricing')})`,
   );
-  const landingLinks = LANDING_SLUGS.map(
-    (slug) => `- [${getLandingTitle(slug)}](${websiteUrl}/${slug})`,
-  );
+  const landingLinks = LANDING_SLUGS.map((contentKey) => {
+    const enSlug = getLandingSlugForLocale(contentKey, 'en');
+    return `- [${getLandingTitle(contentKey)}](${websiteUrl}/${enSlug})`;
+  });
   const docLinks = DOC_SLUGS.map((slug) => `- [${slug}](${websiteUrl}/${slug})`);
 
   return [
@@ -114,6 +116,7 @@ export function buildLlmsTxt(): string {
     `- [Start Free](${signupUrl}): Create a free store account`,
     `- [Pricing](${websiteUrl}/pricing): Plans and multi-currency billing`,
     `- [Blog](${websiteUrl}/blog): Guides on QR ordering and multilingual menus`,
+    `- [Vietnamese Homepage](${websiteUrl}/vi): Phần mềm order nhà hàng & tạo menu QR trên điện thoại`,
     `- [Full Reference](${websiteUrl}/llms-full.txt): Detailed plan limits, workflow, and FAQ`,
     '',
     '## Product Boundaries',

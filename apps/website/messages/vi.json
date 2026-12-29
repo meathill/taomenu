@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Phần mềm order nhà hàng bằng QR trên điện thoại",
-    "description": "Menu đa ngôn ngữ qua mã QR: khách nước ngoài tự xem menu và gọi món bằng ngôn ngữ của mình. Chủ quán quản lý trên điện thoại — không cần máy POS hay app."
+    "title": "Phần mềm order nhà hàng & tạo menu QR trên điện thoại · TaoMenu",
+    "description": "Tạo menu quán ăn, menu điện tử quán cafe và nhận order bằng mã QR ngay trên điện thoại. Khách quét mã gọi món đa ngôn ngữ không cần tải app, chủ quán không cần máy POS — bắt đầu miễn phí."
   },
   "nav": {
     "pricing": "Bảng giá",
@@ -20,7 +20,7 @@
   "home": {
     "badge": "Chỉ cần điện thoại",
     "title": "Nhận order bằng mã QR, chỉ cần điện thoại",
-    "subtitle": "Dành cho quán nhỏ ở khu du lịch. Không cần máy POS, khách không cần tải app. Order hiện trên điện thoại của bạn — bắt đầu miễn phí.",
+    "subtitle": "Tạo menu quán ăn, menu điện tử quán cafe và nhận order trực tiếp trên điện thoại. Phù hợp quán độc lập và khu du lịch — không cần máy POS, khách không cần tải app, bắt đầu miễn phí.",
     "primaryCta": "Bắt đầu miễn phí",
     "secondaryCta": "Xem bảng giá",
     "demoCta": "Xem menu mẫu",
@@ -111,7 +111,7 @@
     "faq2Q": "Không có máy tính hay máy POS có dùng được không?",
     "faq2A": "Được. Chỉ cần một chiếc điện thoại: đăng ký, tạo menu, nhận order và ghi nhận thanh toán đều làm được.",
     "faq3Q": "Bản miễn phí dùng để kinh doanh thật được không?",
-    "faq3A": "Được. Free gồm 1 chỗ nhân viên, 2 ngôn ngữ menu (gốc cộng thêm 1) và tạo menu thủ công — đủ để một quán nhỏ vận hành hằng ngày.",
+    "faq3A": "Được. Gói Free không giới hạn thời gian, gồm 1 chỗ nhân viên (tổng 2 máy tính cả chủ quán), 2 ngôn ngữ menu (ngôn ngữ gốc cộng thêm 1), tạo menu thủ công kèm 10 lượt nhập menu từ ảnh/PDF bằng AI và 10 lượt dịch AI mỗi tháng — đủ để một quán nhỏ vận hành hằng ngày.",
     "faq4Q": "TaoMenu có xử lý thanh toán không?",
     "faq4A": "Hiện tại khách thanh toán trực tiếp bằng tiền mặt hoặc mã QR của quán — TaoMenu không chạm vào tiền ăn. Thanh toán trực tuyến đang được phát triển.",
     "faq5Q": "Khách có thể gọi món bằng ngôn ngữ của mình không?",
@@ -134,7 +134,35 @@
     "finalCtaTitle": "Bắt đầu miễn phí ngay hôm nay",
     "finalCtaBody": "Tạo menu và nhận order miễn phí. Muốn du khách dễ tìm thấy quán hơn? Hãy xem gói Pro+.",
     "finalCtaPrimary": "Bắt đầu miễn phí",
-    "finalCtaSecondary": "Xem giá Pro+"
+    "finalCtaSecondary": "Xem giá Pro+",
+    "casesTitle": "Thực tế vận hành tại quán ăn & quán cafe Việt Nam",
+    "casesSubtitle": "Từ quán phở sáng, menu điện tử quán cafe takeaway đến nhà hàng phố cổ đón khách Tây — giữ nguyên thói quen thu tiền mặt hoặc VietQR tại quầy, chỉ thay giấy bút bằng mã QR gọn nhẹ.",
+    "case1Title": "Quán phở, bún chả & nhà hàng ăn tại bàn",
+    "case1Tag": "Mã QR theo bàn · Thu VietQR/tiền mặt",
+    "case1Body": "Mỗi bàn dán một mã QR cố định. Khách quét mã chọn tô lớn/nhỏ, ít bánh, không hành hoặc bấm Gọi phục vụ ngay tại bàn. Điện thoại nhân viên đổ chuông kèm số bàn rõ ràng; ăn xong khách thanh toán tiền mặt hoặc quét VietQR của chủ quán tại quầy, không mất phí trung gian.",
+    "case1Cta": "Xem giải pháp cho nhà hàng ăn tại bàn",
+    "case2Title": "Menu điện tử quán cafe, trà sữa & tiệm mang đi",
+    "case2Tag": "Tạo menu QR · Số thứ tự lấy món",
+    "case2Body": "Dán một mã lấy món chung ở quầy pha chế để khách tự chọn mức đường (0%/50%/100%), đá, loại sữa và topping có tính giá cộng thêm. Hệ thống cấp số lấy món trong ngày (#01, #02…), hết cảnh xếp hàng chen chúc và nghe nhầm khẩu vị giờ cao điểm.",
+    "case2Cta": "Xem cách tạo menu QR cho quán ăn & cafe",
+    "case3Title": "Quán đón khách du lịch tại Hội An, Đà Nẵng, Hà Nội, TP.HCM",
+    "case3Tag": "Menu đa ngôn ngữ có kiểm duyệt",
+    "case3Body": "Tạo menu quán bằng tiếng Việt rồi dùng AI dịch bản nháp sang tiếng Anh, Trung, Nhật, Hàn. Chủ quán kiểm tra lại tên món và giá trước khi xuất bản: du khách đọc thực đơn bằng tiếng mẹ đẻ, còn bếp và nhân viên vẫn nhận phiếu món bằng tiếng Việt.",
+    "case3Cta": "Xem giải pháp menu đa ngôn ngữ",
+    "guidesTitle": "Hướng dẫn thực chiến cho chủ quán mới bắt đầu",
+    "guide1Title": "Cách tạo menu QR cho quán ăn & cafe trong 5 phút",
+    "guide1Body": "Quy trình 4 bước từ đăng ký, nhập món hoặc chụp ảnh menu giấy bằng AI đến in mã QR khổ A4 đặt bàn.",
+    "guide2Title": "Menu điện tử là gì? So sánh PDF tĩnh và QR tương tác",
+    "guide2Body": "Vì sao menu điện tử quán cafe tương tác tải nhanh hơn file ảnh/PDF và cho phép gạt tắt món hết trong 1 giây.",
+    "guide3Title": "Order bằng QR nhưng thanh toán tiền mặt / VietQR tại quầy",
+    "guide3Body": "Cách tách riêng khâu gọi món và thu ngân để giảm 80% thời gian ghi đơn mà vẫn giữ 100% dòng tiền trực tiếp.",
+    "moreScenario4": "Quán cafe takeaway",
+    "moreScenario5": "Tiệm bánh & trà sữa",
+    "moreScenario6": "Quán ăn sáng",
+    "moreScenario7": "Quán đồ ăn nhanh",
+    "moreScenario8": "Quán chè & đồ ngọt",
+    "faq8Q": "Cách tạo menu quán ăn hoặc menu điện tử quán cafe trên điện thoại như thế nào?",
+    "faq8A": "Bạn đăng ký tài khoản miễn phí, thêm danh mục và món ăn (hoặc chụp ảnh thực đơn giấy để AI trích xuất bản nháp — gói Free có sẵn 10 lượt/tháng), thiết lập nhóm tùy chọn như đường/đá/topping, bấm Xuất bản rồi tải trang mã QR A4 về in dán lên bàn hoặc quầy."
   },
   "pricing": {
     "title": "Bảng giá đơn giản",
@@ -248,54 +276,78 @@
       "answer": "TaoMenu là phần mềm order cho nhà hàng chạy trên điện thoại: khách quét mã QR để xem menu và gọi món, nhân viên nhận order ngay trên điện thoại. Không cần máy POS.",
       "faq": [
         {
-          "q": "Nhà hàng có phải mua thêm thiết bị không?",
-          "a": "Không. Mọi thứ chạy trên điện thoại có sẵn của chủ quán và nhân viên; mã QR chỉ cần in ra giấy."
+          "q": "Nhà hàng có phải mua thêm máy POS hay máy in bếp không?",
+          "a": "Không. Toàn bộ quy trình tạo thực đơn, nhận đơn và xác nhận thanh toán chạy trên điện thoại thông minh sẵn có của chủ quán và nhân viên; mã QR chỉ cần in giấy A4 hoặc mica để bàn."
         },
         {
-          "q": "Khách có thể gọi món bằng ngôn ngữ của mình không?",
-          "a": "Có. Pro hỗ trợ tối đa 5 ngôn ngữ menu để khách du lịch tự đọc và gọi món không cần phiên dịch."
+          "q": "Khách du lịch nước ngoài có thể gọi món bằng ngôn ngữ của mình không?",
+          "a": "Có. Gói Free hỗ trợ 2 ngôn ngữ menu (ví dụ Việt - Anh), gói Pro hỗ trợ tối đa 5 ngôn ngữ trên cùng một mã QR để khách tự đọc mô tả món và đặt món không cần phiên dịch."
         },
         {
-          "q": "Nhân viên nhận order thế nào?",
-          "a": "Order hiện trong app nhân viên trong vài giây. Thông báo push khi có order mới có sẵn khi cài PWA."
+          "q": "Nhân viên nhận thông báo đơn mới khi khóa màn hình thế nào?",
+          "a": "Trên Android mở bằng Chrome, trên iPhone (iOS 16.4+) chọn Thêm vào Màn hình chính rồi bật thông báo Push trong mục Máy nhân viên. Khi trang đơn đang mở, danh sách tự làm mới và phát âm báo."
+        },
+        {
+          "q": "Khách ngồi tại bàn muốn gọi thêm món hoặc xin thanh toán thì làm sao?",
+          "a": "Khách chỉ cần quét lại mã QR của bàn đó để gửi thêm món mới hoặc bấm nút Gọi phục vụ / Yêu cầu thanh toán, tín hiệu kèm số bàn sẽ hiện ngay trên máy nhân viên."
+        },
+        {
+          "q": "Quán vẫn thu tiền mặt và chuyển khoản VietQR tại quầy như cũ được không?",
+          "a": "Hoàn toàn được. TaoMenu không giữ tiền ăn và không thu phí phần trăm đơn hàng; khách ăn xong thanh toán trực tiếp bằng tiền mặt hoặc mã VietQR ngân hàng của quán."
         }
       ]
     },
     "menu-qr-cho-quan-an": {
-      "title": "Menu QR cho quán ăn: biến thực đơn giấy thành menu điện tử quét là xem",
-      "description": "Tạo menu điện tử (menu QR) cho quán ăn, cà phê hay cửa hàng. Tự tạo bằng tay hoặc nhập từ ảnh/PDF — bắt đầu miễn phí.",
-      "answer": "Menu điện tử là thực đơn mở trên điện thoại khi quét mã QR. TaoMenu giúp bạn tự tạo bằng tay hoặc từ ảnh/PDF của thực đơn giấy: Free có 10 lượt nhập AI mỗi tháng, Pro 20 lượt.",
+      "title": "Tạo menu QR cho quán ăn & menu điện tử quán cafe: quét mã là xem ngay",
+      "description": "Cách tạo menu quán ăn, menu điện tử quán cafe miễn phí trên điện thoại. Tự nhập món hoặc chụp ảnh thực đơn giấy bằng AI (Free 10 lượt/tháng), báo hết món tức thì, không cần tải app.",
+      "answer": "Menu điện tử (menu QR) là thực đơn tương tác mở ngay trên trình duyệt khi khách quét mã. Với TaoMenu, bạn tự tạo menu quán ăn hoặc menu điện tử quán cafe trên điện thoại chỉ trong vài phút: nhập tay miễn phí hoặc chụp ảnh/PDF thực đơn giấy để AI tạo bản nháp (Free 10 lượt/tháng, Pro 20 lượt).",
       "faq": [
         {
-          "q": "Khách mở menu QR có cần tải app không?",
-          "a": "Không. Mở ngay trong trình duyệt — không cần cài gì."
+          "q": "Khách quét mã mở menu điện tử có cần cài ứng dụng không?",
+          "a": "Không. Khách mở camera điện thoại hoặc Zalo quét mã là thực đơn hiển thị ngay trên trình duyệt Safari/Chrome, tốc độ tải nhẹ kể cả khi dùng 4G."
         },
         {
-          "q": "Tôi tự cập nhật menu được không?",
-          "a": "Được. Sửa món, giá và trạng thái bất cứ lúc nào từ điện thoại; thay đổi có hiệu lực khi bạn đăng."
+          "q": "Tạo menu quán bằng ảnh chụp thực đơn giấy có mất phí không?",
+          "a": "Gói Free đã tặng sẵn 10 lượt nhập menu từ ảnh/PDF bằng AI và 10 lượt dịch AI mỗi tháng. Kết quả AI luôn lưu vào bản nháp để chủ quán kiểm tra tên món và giá trước khi bấm xuất bản."
         },
         {
-          "q": "Đặt mã QR lên bàn thế nào?",
-          "a": "In trang mã bàn A4, hoặc gửi link qua ứng dụng nhắn tin cho quán lấy tại quầy."
+          "q": "Menu điện tử quán cafe có thiết lập được chọn size, mức đường, đá và topping không?",
+          "a": "Có. Mỗi đồ uống hoặc món ăn có thể gắn nhiều nhóm tùy chọn (bắt buộc chọn size, tùy chọn 0%/50%/100% đường, thêm trân châu cộng tiền), tổng giá tự động tính lại trước khi khách gửi đơn."
+        },
+        {
+          "q": "Khi đổi giá hoặc hết món có phải in lại mã QR trên bàn không?",
+          "a": "Không bao giờ phải in lại. Mã QR của từng bàn là cố định vĩnh viễn; bạn đổi giá, thêm món mới hay gạt nút báo hết món trên điện thoại thì khách quét mã cũ sẽ thấy ngay nội dung mới."
+        },
+        {
+          "q": "Nên in mã QR kích thước bao nhiêu để khách dễ quét nhất?",
+          "a": "Bạn tải sẵn file dàn trang A4 trong mục Quản lý bàn, mỗi ô mã QR nên rộng tối thiểu 5×5 cm, dùng giấy cán mờ hoặc đế mica tránh đặt thẳng dưới đèn rọi gây lóa camera."
         }
       ]
     },
     "phan-mem-quan-ly-nha-hang-mien-phi": {
       "title": "Phần mềm quản lý nhà hàng miễn phí: dùng thật được không?",
-      "description": "Bản Free của TaoMenu đủ để một quán nhỏ hoạt động hằng ngày: 1 chỗ nhân viên, 2 ngôn ngữ menu (gốc cộng thêm 1), nhập tay. Không gồm POS, kho hay kế toán.",
-      "answer": "Được. Bản Free đủ để một quán nhỏ hoạt động hằng ngày: 1 chỗ nhân viên, 2 ngôn ngữ menu (gốc cộng thêm 1) và nhập món thủ công — không gồm POS, kho hay kế toán.",
+      "description": "Bản Free của TaoMenu dùng kinh doanh thật không giới hạn thời gian: 1 chỗ nhân viên, 2 ngôn ngữ menu, kèm 10 lượt nhập ảnh/PDF và 10 lượt dịch AI mỗi tháng. Không gồm kho hay kế toán.",
+      "answer": "Dùng thật được lâu dài. Bản Free của TaoMenu gồm 1 chỗ nhân viên (tổng 2 máy gồm chủ quán), 2 ngôn ngữ menu, tạo món thủ công kèm 10 lượt nhập menu ảnh/PDF bằng AI và 10 lượt dịch AI mỗi tháng — không giới hạn số đơn hàng, không ép mua máy POS.",
       "faq": [
         {
-          "q": "Bản miễn phí gồm những gì?",
-          "a": "1 chỗ nhân viên (tổng 2 chỗ gồm chủ quán), 2 ngôn ngữ menu (gốc cộng thêm 1) và nhập món thủ công."
+          "q": "Bản miễn phí gồm chính xác những quyền lợi nào?",
+          "a": "1 chỗ nhân viên (tổng 2 thiết bị gồm chủ quán), 2 ngôn ngữ thực đơn (ngôn ngữ gốc + 1), không giới hạn số bàn và số đơn, gọi phục vụ bằng QR, cùng 10 lượt nhập menu AI và 10 lượt dịch AI mỗi tháng."
         },
         {
-          "q": "Pro khác gì?",
-          "a": "4 chỗ nhân viên, tối đa 5 ngôn ngữ, nhập menu bằng AI, dịch AI có kiểm tra, làm đẹp ảnh món và mẫu QR cao cấp."
+          "q": "Bản Free có giới hạn số ngày dùng thử hay chèn quảng cáo món ăn quán khác không?",
+          "a": "Không hết hạn và không bao giờ chèn quảng cáo quán khác. Điểm khác biệt hiển thị duy nhất là dòng chữ nhỏ \"Powered by TaoMenu\" ở cuối chân trang thực đơn (gói Pro có thể ẩn đi)."
         },
         {
-          "q": "Bản miễn phí có hết hạn không?",
-          "a": "Không. Free ở lại mãi; bạn chỉ trả phí khi cần nhiều hơn."
+          "q": "Những tính năng nào không có trong TaoMenu?",
+          "a": "TaoMenu là phần mềm tạo menu QR và nhận order gọn nhẹ, không bao gồm quản lý tồn kho định lượng nguyên liệu, kế toán thuế hay phát hành hóa đơn điện tử của hệ thống ERP/POS lớn."
+        },
+        {
+          "q": "Khi nào quán nên nâng cấp lên gói Pro (149.000đ/tháng)?",
+          "a": "Khi quán có đông nhân viên chạy bàn cùng lúc (Pro gồm 4 chỗ nhân viên, tổng 5 máy), cần tới 5 ngôn ngữ cho khách du lịch, nhập giọng nói tiếng Việt, làm đẹp ảnh món AI hoặc dùng mẫu in QR cao cấp."
+        },
+        {
+          "q": "Đang dùng Pro mà mùa thấp điểm muốn quay về Free thì dữ liệu menu có mất không?",
+          "a": "Không mất món ăn hay mã QR bàn đã in. Nếu thực đơn đang bật quá 2 ngôn ngữ, bạn chỉ cần chọn giữ lại 2 ngôn ngữ chính để tiếp tục xuất bản theo hạn mức Free."
         }
       ]
     },
@@ -305,16 +357,24 @@
       "answer": "Toàn bộ quy trình — tạo menu, in mã QR, nhận order và ghi nhận thanh toán — chạy trên một chiếc điện thoại. Khách không cần cài gì.",
       "faq": [
         {
-          "q": "Nhân viên có cần máy tính không?",
-          "a": "Không. Nhân viên nhận và cập nhật order ngay trên điện thoại của mình."
+          "q": "Chủ quán không có máy tính để bàn hay laptop có tự cài đặt hết được không?",
+          "a": "Hoàn toàn được. Giao diện quản trị của TaoMenu được thiết kế ưu tiên màn hình điện thoại: từ tạo quán, chụp ảnh món, chỉnh giá đến tải file mã QR đều thao tác gọn bằng một tay."
         },
         {
-          "q": "Không có máy in có dùng được không?",
-          "a": "Được. Gửi link menu qua ứng dụng nhắn tin thay vì in mã QR."
+          "q": "Nhân viên dùng điện thoại Android và iPhone khác nhau có ghép chung một quán được không?",
+          "a": "Được. Chủ quán tạo mã ghép 8 chữ số trong mục Nhân viên & thiết bị; nhân viên dùng bất kỳ điện thoại Android hay iPhone nào đăng nhập và nhập mã ghép là nhận đơn chung ngay."
         },
         {
-          "q": "Quán nhiều bàn thì sao?",
-          "a": "Mỗi bàn có một mã QR riêng, order về kèm số bàn rõ ràng."
+          "q": "Quán không có máy in thì làm sao đưa mã QR cho khách?",
+          "a": "Bạn có thể lưu ảnh mã QR trên điện thoại rồi mang ra tiệm photo in vài nghìn đồng một tờ A4, hoặc gửi trực tiếp đường link thực đơn qua Zalo, Messenger cho khách quen đặt trước."
+        },
+        {
+          "q": "Mất điện hoặc đứt cáp Wi-Fi của quán thì hệ thống có bị tê liệt như máy POS không?",
+          "a": "Không. Vì chạy trên đám mây, cả điện thoại chủ quán lẫn điện thoại khách chỉ cần có sóng di động 4G/5G và pin điện thoại là vẫn quét mã, gửi và nhận order bình thường."
+        },
+        {
+          "q": "Quán có 15–20 bàn thì làm sao biết đơn trên điện thoại là của bàn nào?",
+          "a": "Mỗi bàn có một mã QR riêng gắn sẵn tên bàn (Bàn 1, Bàn 2, Sân thượng…). Khi khách gửi đơn, thẻ đơn trên điện thoại nhân viên hiển thị nổi bật số bàn ở ngay dòng đầu tiên."
         }
       ]
     },
@@ -324,16 +384,24 @@
       "answer": "Gói miễn phí gồm ngôn ngữ gốc cộng thêm 1, dịch AI trong hạn mức tháng. Pro hỗ trợ tối đa 5 ngôn ngữ trên cùng một menu. AI tạo bản dịch nháp và chủ quán duyệt trước khi đăng — không có giá sai hay tên món sai trước mặt khách.",
       "faq": [
         {
-          "q": "Hỗ trợ những ngôn ngữ nào?",
-          "a": "Bất kỳ ngôn ngữ nào bạn thêm vào menu; bản dịch do AI hỗ trợ và bạn kiểm tra lại."
+          "q": "Menu đa ngôn ngữ hỗ trợ dịch sang những thứ tiếng nào cho khách du lịch?",
+          "a": "Hỗ trợ đầy đủ các ngôn ngữ khách quốc tế phổ biến tại Việt Nam như tiếng Anh, tiếng Trung, tiếng Hàn, tiếng Nhật, tiếng Pháp, tiếng Nga… theo lựa chọn của chủ quán."
         },
         {
-          "q": "Dịch có tốn thêm phí không?",
-          "a": "Gói miễn phí gồm 10 lượt dịch AI mỗi tháng cho mỗi quán; Pro gồm 20 lượt."
+          "q": "AI dịch tên món Việt như Bún chả, Phở tái nạm có sợ bị dịch ngô nghê không?",
+          "a": "AI của TaoMenu được tối ưu cho ngữ cảnh ẩm thực để vừa giữ tên gọi đặc trưng vừa giải thích nguyên liệu dễ hiểu, đồng thời luôn lưu ở dạng bản nháp để bạn sửa và duyệt trước khi hiển thị cho khách."
         },
         {
-          "q": "Bản dịch có ghi đè nội dung tôi tự viết không?",
-          "a": "Không. Kết quả AI vào bản nháp và bạn xác nhận từng thay đổi trước khi đăng."
+          "q": "Khách nước ngoài vào quán làm sao chuyển sang ngôn ngữ của họ?",
+          "a": "Trang thực đơn tự động ưu tiên ngôn ngữ trình duyệt trên điện thoại của khách, đồng thời luôn có nút chọn ngôn ngữ rõ ràng ở đầu trang để khách chuyển đổi trong 1 chạm."
+        },
+        {
+          "q": "Khách gọi món bằng tiếng Hàn hay tiếng Trung thì bếp đọc đơn bằng tiếng gì?",
+          "a": "Phiếu order gửi về máy chủ quán và nhân viên luôn hiển thị theo ngôn ngữ gốc của quán (tiếng Việt), giúp bếp làm món chính xác tuyệt đối mà không cần biết ngoại ngữ."
+        },
+        {
+          "q": "Chi phí sử dụng tính năng dịch thực đơn AI như thế nào?",
+          "a": "Gói Free đã bao gồm 2 ngôn ngữ menu và 10 lượt dịch cả thực đơn bằng AI mỗi tháng; gói Pro mở rộng tối đa 5 ngôn ngữ và 20 lượt dịch AI mỗi tháng."
         }
       ]
     },
@@ -343,16 +411,24 @@
       "answer": "Khách quét mã QR trên bàn để gọi phục vụ hoặc yêu cầu thanh toán; yêu cầu hiện ngay trên điện thoại nhân viên. Không phải vẫy tay, không phải hét to.",
       "faq": [
         {
-          "q": "Tính năng này có trong bản miễn phí không?",
-          "a": "Có. Gọi phục vụ và yêu cầu thanh toán là tính năng miễn phí cốt lõi."
+          "q": "Tính năng gọi nhân viên và yêu cầu thanh toán bằng QR có miễn phí không?",
+          "a": "Có. Đây là tính năng cốt lõi miễn phí 100% trong gói Free cho mọi cửa hàng dùng mã QR theo bàn."
         },
         {
-          "q": "Nhân viên có cần thêm thiết bị không?",
-          "a": "Không. Yêu cầu hiện trên điện thoại nhân viên đang dùng."
+          "q": "Khách có phải tải app hay đăng nhập mới gọi được nhân viên không?",
+          "a": "Không. Ngay trên trang web thực đơn vừa quét ở bàn, khách chỉ cần bấm nút Gọi phục vụ hoặc Yêu cầu thanh toán là yêu cầu gửi đi tức thì."
         },
         {
-          "q": "Yêu cầu của khách không rõ thì sao?",
-          "a": "Yêu cầu là chữ; nhân viên chấp nhận hoặc bỏ qua và vẫn có thể đến bàn nếu cần."
+          "q": "Quán có cần lắp chuông bấm không dây trên từng bàn nữa không?",
+          "a": "Không cần tốn chi phí mua chuông bấm và thay pin định kỳ. Mã QR dán trên bàn vừa là thực đơn gọi món vừa thay thế luôn nút chuông gọi phục vụ."
+        },
+        {
+          "q": "Nhân viên đang ở trong bếp hoặc tầng dưới làm sao biết bàn tầng trên gọi?",
+          "a": "Yêu cầu hiện ngay trên màn hình Máy nhân viên kèm âm báo và thông báo Push (khi đã bật thông báo đơn mới), ghi rõ số bàn và loại yêu cầu để nhân viên chuẩn bị sẵn hóa đơn trước khi lên."
+        },
+        {
+          "q": "Làm sao tránh trường hợp trẻ em bấm nghịch liên tục?",
+          "a": "Hệ thống kiểm soát trạng thái yêu cầu theo phiên bàn và nhân viên có thể xác nhận hoặc đóng yêu cầu gọn bằng một chạm trên điện thoại."
         }
       ]
     },
@@ -362,16 +438,24 @@
       "answer": "Một mã QR lấy món chung, mỗi order có số thứ tự trong ngày và khách xem tiến trình trên điện thoại. Dành cho quán vỉa hè và quán mang đi không có số bàn.",
       "faq": [
         {
-          "q": "Khách không có chỗ ngồi vẫn order được không?",
-          "a": "Được. Quán đặt một mã lấy món công khai; khách order và nhận số thứ tự."
+          "q": "Quán bánh mì vỉa hè không có bàn ghế thì dán mã QR ở đâu?",
+          "a": "Chỉ cần in một tờ mã QR lấy món chung khổ A4 hoặc A5 ép nhựa, dán ngay trước xe bánh mì hoặc cột chờ để khách đứng từ xa cũng quét gọi món được."
         },
         {
-          "q": "Số thứ tự tính thế nào?",
-          "a": "Theo ngày kinh doanh theo giờ của quán, bắt đầu từ 1."
+          "q": "Khách chọn bánh mì không hành, ít ớt, thêm chả trứng thì thiết lập thế nào?",
+          "a": "Bạn tạo nhóm tùy chọn \"Rau & gia vị\" (không hành, không ngò, ít ớt) và nhóm \"Thêm nhân\" (thêm trứng +5.000đ, thêm chả +10.000đ) để khách tự tích chọn rõ ràng."
         },
         {
-          "q": "Quán có cần máy in bếp không?",
-          "a": "Không. Nhân viên xem hàng đợi trên điện thoại và gọi số khi món sẵn sàng."
+          "q": "Số thứ tự lấy món trong ngày được đánh số và làm mới ra sao?",
+          "a": "Hệ thống tự động cấp số từ #01 theo múi giờ kinh doanh của quán (Asia/Ho_Chi_Minh) và tự reset về #01 khi sang ngày kinh doanh mới."
+        },
+        {
+          "q": "Khách quét mã đặt xong có cần bật thông báo Push để chờ lấy bánh không?",
+          "a": "Không làm phiền khách bằng quyền thông báo. Khách chỉ cần nhìn màn hình trang đơn hàng hoặc kéo xuống làm mới để thấy trạng thái chuyển sang \"Sẵn sàng lấy món\", kết hợp nhân viên đọc số tại quầy."
+        },
+        {
+          "q": "Một xe bánh mì 2 người đứng bán dùng gói Free có đủ không?",
+          "a": "Rất vừa vặn. Gói Free cho phép 1 tài khoản chủ quán và 1 chỗ nhân viên cùng mở hàng đợi đơn hàng trên 2 chiếc điện thoại mà không tốn đồng phí phần mềm nào."
         }
       ]
     },
@@ -381,16 +465,24 @@
       "answer": "TaoMenu giúp tiệm bánh nhận order trên điện thoại: khách quét một mã lấy món chung, tự chọn size và tùy chọn, món hết hiển thị rõ — không cần POS.",
       "faq": [
         {
-          "q": "Khách có chọn được size và vị không?",
-          "a": "Có. Mỗi món có thể kèm nhóm tùy chọn như size, độ cay, topping; giá tự cập nhật."
+          "q": "Tiệm bánh ngọt, bánh mặn có nhiều khay bánh hết sớm trong ngày thì xử lý thế nào?",
+          "a": "Mẻ bánh nào vừa bán hết, nhân viên chỉ cần gạt nút Báo hết món trên điện thoại; món đó lập tức chuyển màu xám trên thực đơn khách đang xem để không ai đặt nhầm."
         },
         {
-          "q": "Món hết thì sao?",
-          "a": "Chỉ cần báo hết trong app, món đó hiển thị mờ và không thể đặt trên điện thoại khách."
+          "q": "Khách mua hộp bánh mix vị hoặc chọn size bánh sinh nhật nhỏ/vừa có tự tính giá không?",
+          "a": "Có. Mỗi kích cỡ hoặc vị nhân cộng thêm được gắn mức chênh lệch giá cụ thể, hệ thống tự cộng tổng tiền chính xác trước khi khách bấm Đặt món."
         },
         {
-          "q": "Tiệm không có chỗ ngồi dùng được không?",
-          "a": "Được. Một mã lấy món chung ở quầy, khách order và nhận số thứ tự."
+          "q": "Tiệm vừa có vài bàn ngồi lại vừa có khách mua mang đi thì dùng mã QR thế nào?",
+          "a": "TaoMenu hỗ trợ song song cả hai: bàn ngồi lại dán mã QR theo số bàn, còn quầy thu ngân đặt một mã QR lấy món chung cấp số thứ tự cho khách takeaway."
+        },
+        {
+          "q": "Làm sao đưa thực đơn hơn 40 loại bánh và đồ uống lên hệ thống nhanh nhất?",
+          "a": "Chụp ảnh bảng giá hoặc thực đơn giấy của tiệm rồi dùng tính năng nhập menu AI (gói Free có 10 lượt/tháng) để tạo danh sách nháp chỉ trong vài chục giây."
+        },
+        {
+          "q": "Tiệm có thể thêm ảnh chụp thật cho từng loại bánh không?",
+          "a": "Có. Bạn chụp ảnh bánh trực tiếp bằng điện thoại và tải lên từng món; gói Pro còn có thêm 10 lượt làm đẹp ảnh món bằng AI có kiểm duyệt mỗi tháng."
         }
       ]
     },
@@ -400,16 +492,24 @@
       "answer": "TaoMenu đưa thực đơn lên điện thoại: khách tự chọn đường, đá, sữa và topping; order hiện ngay trong hàng đợi của quán — nhân viên làm theo đúng lựa chọn.",
       "faq": [
         {
-          "q": "Khách tự chọn đường đá được không?",
-          "a": "Được. Mỗi món kèm nhóm tùy chọn như đường, đá, sữa hoặc topping; khách chọn xong order về đúng ý."
+          "q": "Khách tự chọn mức đường, mức đá và đổi sữa hạt trên menu điện tử quán cafe thế nào?",
+          "a": "Bạn tạo các nhóm tùy chọn như Mức đường (0%, 30%, 50%, 100%), Mức đá (Đá riêng, Ít đá, Bình thường) và Đổi sữa (+10.000đ sữa yến mạch); khách chạm chọn xong mới gửi đơn về quầy pha chế."
         },
         {
-          "q": "Đông khách có bị loạn không?",
-          "a": "Không. Mỗi order có số thứ tự trong ngày; nhân viên làm theo hàng đợi trên điện thoại."
+          "q": "Giờ cao điểm buổi sáng 15–20 khách tới cùng lúc có sợ làm nhầm ly không?",
+          "a": "Không. Mỗi đơn tự động gắn một số thứ tự trong ngày (#01, #02…) kèm danh sách từng ly và topping chi tiết trên điện thoại barista, làm xong ly nào bấm báo sẵn sàng đơn đó."
         },
         {
-          "q": "Khách nước ngoài dùng được không?",
-          "a": "Được. Menu hiển thị theo ngôn ngữ khách chọn; Pro hỗ trợ tối đa 5 ngôn ngữ."
+          "q": "Hết trân châu hoặc hết một loại trà giữa chừng thì tắt nhanh được không?",
+          "a": "Được. Bạn có thể báo hết món ngay trên điện thoại trong vài giây để khách đến sau biết ngay mà không phải hỏi lại tại quầy."
+        },
+        {
+          "q": "Quán cafe nhỏ ở phố du lịch có cho khách Tây tự gọi cà phê muối, bạc xỉu được không?",
+          "a": "Rất hiệu quả. Bật thêm tiếng Anh (miễn phí trong gói Free 2 ngôn ngữ, hoặc lên tới 5 ngôn ngữ với Pro) kèm mô tả hương vị để khách nước ngoài tự tin chọn món và độ ngọt."
+        },
+        {
+          "q": "Quán không có máy POS và máy in tem dán ly thì vận hành ra sao?",
+          "a": "Barista nhìn trực tiếp hàng đợi trên điện thoại đặt ở quầy pha chế, đọc số lấy món hoặc ghi nhanh số thứ tự (#05) bằng bút lông lên thân ly nhựa là hoàn tất."
         }
       ]
     },
@@ -419,16 +519,24 @@
       "answer": "TaoMenu giúp quán ăn sáng nhận order trên điện thoại: khách tự chọn món và tùy chỉnh, order hiện trong hàng đợi — không cần POS.",
       "faq": [
         {
-          "q": "Khách sửa món theo ý được không?",
-          "a": "Được. Mỗi món có thể kèm tùy chọn như ít nước, nhiều hành; khách tự chọn trước khi gửi order."
+          "q": "Khách ăn phở, bún buổi sáng hay dặn \"không hành, ít bánh, nước trong\" thì chọn ở đâu?",
+          "a": "Bạn gắn sẵn nhóm tùy chọn miễn phí (Không hành, Nhiều hành, Ít bánh, Nước trong/Nước béo) ngay dưới món phở/bún để khách tích chọn trong 2 giây, ngoài ra vẫn có thêm ô ghi chú bếp."
         },
         {
-          "q": "Quán ít nhân viên có dùng được không?",
-          "a": "Được. Nhân viên chỉ cần điện thoại; order tự về hàng đợi, không cần người ghi món."
+          "q": "Quán ăn sáng chỉ có 2 vợ chồng vừa trụng phở vừa thu tiền có kịp bấm điện thoại không?",
+          "a": "Chỉ cần dựng một chiếc điện thoại mở sẵn màn hình đơn hàng cạnh nồi nước dùng: đơn mới tự hiện lên kèm tiếng chuông, làm xong chạm 1 lần để báo món và thu tiền mặt/VietQR."
         },
         {
-          "q": "Khách quen đặt trước được không?",
-          "a": "Được. Khách tự đặt món quen thuộc trên điện thoại và đến lấy khi món xong."
+          "q": "Khách quen đi làm buổi sáng muốn đặt trước 5 phút rồi ghé lấy ngay được không?",
+          "a": "Được. Bạn gửi đường link mã lấy món của quán qua Zalo cho khách quen; trên đường đi khách mở link đặt món trước, tới cửa đọc số thứ tự là nhận hộp mang đi ngay."
+        },
+        {
+          "q": "Quán vừa có bàn nhựa vỉa hè vừa bán mang đi thì chia mã QR thế nào?",
+          "a": "Các bàn ngồi ăn tại chỗ dán mã QR Bàn 1, Bàn 2…; còn trước tủ kính bán mang đi dán 1 mã QR lấy món chung để hai luồng đơn không bao giờ lẫn vào nhau."
+        },
+        {
+          "q": "Hết quẩy hoặc hết bắp bò lúc 8h30 sáng thì cập nhật có lâu không?",
+          "a": "Chưa tới 3 giây: mở mục Menu trên điện thoại, gạt nút Báo hết món cho món đó là khách vào sau không đặt nhầm nữa."
         }
       ]
     },
@@ -438,16 +546,24 @@
       "answer": "TaoMenu giúp quán đồ ăn nhanh nhận order trên điện thoại: khách tự chọn combo, chọn nước đi kèm; nhân viên làm theo số thứ tự.",
       "faq": [
         {
-          "q": "Combo kèm lựa chọn được không?",
-          "a": "Được. Combo có thể bắt buộc chọn nước hoặc tùy chọn sốt; giá tự cập nhật."
+          "q": "Thiết lập combo gà rán bắt buộc chọn 1 lon nước và tùy chọn thêm sốt như thế nào?",
+          "a": "Trong trình sửa món của TaoMenu, bạn tạo nhóm \"Chọn đồ uống đi kèm\" (bắt buộc chọn 1) và nhóm \"Thêm sốt chấm\" (chọn nhiều, tự cộng thêm tiền cho từng loại sốt)."
         },
         {
-          "q": "Khách theo dõi món thế nào?",
-          "a": "Mỗi order có số thứ tự trong ngày; khách xem trạng thái trên điện thoại."
+          "q": "Làm sao khách biết combo của mình đã chiên xong để lên quầy nhận?",
+          "a": "Sau khi gửi đơn, màn hình điện thoại của khách hiển thị số thứ tự lớn (ví dụ #18) và trạng thái đơn; khi bếp bấm Sẵn sàng lấy món, khách thấy trạng thái đổi ngay và nghe nhân viên gọi số."
         },
         {
-          "q": "Quán cần máy in không?",
-          "a": "Không. Hàng đợi hiện trên điện thoại nhân viên, không cần máy in bếp."
+          "q": "Quán đồ ăn nhanh không mua màn hình gọi số TV và máy in bếp có dùng được không?",
+          "a": "Hoàn toàn được. Điện thoại của nhân viên bếp và nhân viên quầy cùng đăng nhập xem chung hàng đợi thời gian thực, tiết kiệm hàng chục triệu đồng tiền phần cứng."
+        },
+        {
+          "q": "Gói miễn phí hỗ trợ tối đa bao nhiêu thiết bị nhân viên cùng xử lý đơn?",
+          "a": "Gói Free hỗ trợ máy chủ quán cộng 1 chỗ nhân viên (tổng 2 máy). Nếu bếp, quầy đóng gói và thu ngân cần nhiều máy hơn, gói Pro hỗ trợ sẵn 4 chỗ nhân viên (tổng 5 máy) và có thể mua lẻ thêm."
+        },
+        {
+          "q": "Thanh toán đơn đồ ăn nhanh diễn ra ở bước nào để tránh khách đặt ảo?",
+          "a": "Với khách mang đi lần đầu, nhân viên có thể thu tiền mặt hoặc VietQR ngay khi khách báo số đơn tại quầy rồi bấm Nhận đơn để bếp bắt đầu chiên."
         }
       ]
     },
@@ -457,16 +573,24 @@
       "answer": "TaoMenu giúp quán chè nhận order trên điện thoại: khách tự chọn nhiệt độ, đường và topping; order về hàng đợi đúng ý.",
       "faq": [
         {
-          "q": "Khách chọn nóng lạnh được không?",
-          "a": "Được. Mỗi món kèm nhóm tùy chọn như nhiệt độ, độ đường và topping."
+          "q": "Một bát chè có hàng chục kiểu kết hợp nóng/lạnh, ít ngọt, thêm trân châu cốt dừa thì cài đặt ra sao?",
+          "a": "Bạn tạo 3 nhóm tùy chọn rõ ràng: Nhiệt độ (Chè đá / Chè nóng), Độ ngọt (Ít ngọt / Bình thường) và Topping thêm (Trân châu dừa +5k, Thạch găng +5k, Sầu riêng +15k)."
         },
         {
-          "q": "Chọn topping có tính giá không?",
-          "a": "Có. Mỗi topping có giá riêng; tổng tiền tự cập nhật trên màn hình."
+          "q": "Giá tiền khi khách chọn 3–4 loại topping có tự cộng chính xác không?",
+          "a": "Có. Hệ thống tự động cộng giá gốc của món chè với từng topping khách tích chọn trên máy chủ, cả khách và nhân viên múc chè đều thấy tổng tiền minh bạch như nhau."
         },
         {
-          "q": "Khách du lịch tự order được không?",
-          "a": "Được. Menu đa ngôn ngữ giúp khách nước ngoài tự đọc và gọi món đúng ý."
+          "q": "Buổi tối quán chè vỉa hè thiếu sáng thì khách quét mã QR như thế nào?",
+          "a": "Bạn nên in mã QR nền trắng tương phản cao (tối thiểu 6×6 cm) dán tại quầy có đèn sáng hoặc trên khay bàn; camera điện thoại hiện nay bắt mã trong chưa đầy 1 giây."
+        },
+        {
+          "q": "Khách du lịch không biết chè bưởi, sâm bổ lượng gồm nguyên liệu gì thì sao?",
+          "a": "Bạn thêm ảnh chụp bát chè thật kèm mô tả ngắn về nguyên liệu (đậu xanh, nhãn nhục, nước cốt dừa) rồi bật dịch AI sang tiếng Anh/Trung/Hàn để khách Tây yên tâm gọi thử."
+        },
+        {
+          "q": "Món chè theo mùa hoặc nấu số lượng ít bán hết sớm thì tắt thế nào?",
+          "a": "Mở danh sách món trên điện thoại và bật công tắc Hết món bằng 1 chạm; ngày hôm sau nấu mẻ mới lại bật mở bán lại mà không phải xóa món."
         }
       ]
     }

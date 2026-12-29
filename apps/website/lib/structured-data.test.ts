@@ -47,18 +47,25 @@ describe('结构化数据不伪造评分（issue #10）', () => {
   });
 });
 
-describe('博客文章 BlogPosting schema（issue #12）', () => {
+describe('博客文章 BlogPosting + BreadcrumbList + FAQPage schema（issue #12 & #42）', () => {
   const blogPost = readFileSync(
     new URL('../app/[locale]/blog/[slug]/page.tsx', import.meta.url),
     'utf8',
   );
 
-  it('博客详情声明 BlogPosting 并含必填字段', () => {
+  it('博客详情声明 BlogPosting 并含必填字段，同时支持 BreadcrumbList 与正文提取的 FAQPage', () => {
     expect(blogPost).toContain("'@type': 'BlogPosting'");
     expect(blogPost).toContain('headline:');
     expect(blogPost).toContain('image:');
     expect(blogPost).toContain('datePublished:');
     expect(blogPost).toContain('author:');
+    expect(blogPost).toContain("'@type': 'BreadcrumbList'");
+    expect(blogPost).toContain("'@type': 'FAQPage'");
+  });
+
+  it('博客 metadata 使用独立的 seoTitle 与 seoDescription', () => {
+    expect(blogPost).toContain('seoTitle');
+    expect(blogPost).toContain('seoDescription');
   });
 
   it('博客详情不移除站点级 schema 依赖（Organization/WebSite 仍在 layout）', () => {

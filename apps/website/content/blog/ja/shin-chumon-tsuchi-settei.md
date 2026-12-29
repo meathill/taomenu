@@ -14,7 +14,7 @@ keywords:
   - "QRオーダー 新規注文 通知"
   - "飲食店 注文 プッシュ通知"
   - "iPhone Webプッシュ ホーム画面に追加"
-seoTitle: "TaoMenuの新規注文通知を有効にする方法：AndroidとiPhoneの設定手順"
+seoTitle: "TaoMenu新規注文プッシュ通知の設定方法（Android・iPhone対応）"
 seoDescription: "注文を受けるスマホでTaoMenuの新規注文通知を2分で設定できます。AndroidはChromeからそのまま有効化、iPhoneは先にホーム画面への追加が必要です。スタッフ端末の設定方法と、通知が届かないときのチェックリストも紹介します。"
 ---
 # TaoMenuの新規注文通知を有効にする方法：AndroidとiPhoneの設定手順

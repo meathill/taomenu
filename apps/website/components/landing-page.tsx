@@ -7,6 +7,7 @@ import { LightboxImage } from '@/components/lightbox-image';
 import { Link } from '@/i18n/routing';
 import { getLandingContent } from '@/lib/content-sources';
 import { LANDING_HERO, LANDING_RELATED, LANDING_UPDATED_AT, type LandingSlug } from '@/lib/landing';
+import { getLandingHrefForLocale, getLandingSlugForLocale } from '@/lib/landing-slugs';
 import { absoluteWebsiteUrl } from '@/lib/seo';
 import { getAppSignupUrl } from '@/lib/site';
 
@@ -36,6 +37,10 @@ export async function LandingPage({ slug, params }: LandingPageProps) {
   const title = tSlug('title');
   const description = tSlug('description');
   const answer = tSlug('answer');
+  const publicSlug = getLandingSlugForLocale(slug, locale);
+  const canonicalUrl = absoluteWebsiteUrl(
+    locale === DEFAULT_LOCALE ? `/${publicSlug}` : `/${locale}/${publicSlug}`,
+  );
 
   return (
     <article className="mx-auto max-w-3xl py-8 sm:py-12">
@@ -52,7 +57,12 @@ export async function LandingPage({ slug, params }: LandingPageProps) {
               name: t('homeLabel'),
               item: absoluteWebsiteUrl(locale === DEFAULT_LOCALE ? '' : `/${locale}`),
             },
-            { '@type': 'ListItem', position: 2, name: title },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: title,
+              item: canonicalUrl,
+            },
           ],
         }}
       />
@@ -108,6 +118,7 @@ export async function LandingPage({ slug, params }: LandingPageProps) {
       {faq.length > 0 ? <FaqSection faq={faq} title={t('faqTitle')} /> : null}
 
       <RelatedSection
+        locale={locale}
         related={related}
         title={t('relatedTitle')}
         relatedTitles={
@@ -149,10 +160,12 @@ function FaqSection({ faq, title }: { faq: FaqItem[]; title: string }) {
 }
 
 function RelatedSection({
+  locale,
   related,
   title,
   relatedTitles,
 }: {
+  locale: string;
   related: LandingSlug[];
   title: string;
   relatedTitles: Record<LandingSlug, string>;
@@ -161,14 +174,14 @@ function RelatedSection({
     <section className="mt-12">
       <h2 className="text-2xl font-extrabold text-ink-900">{title}</h2>
       <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-        {related.map((slug) => (
-          <li key={slug}>
+        {related.map((contentKey) => (
+          <li key={contentKey}>
             <Link
-              href={`/${slug}`}
+              href={getLandingHrefForLocale(contentKey, locale)}
               prefetch={false}
               className="flex h-full items-center justify-between gap-2 rounded-xl border border-border bg-white p-4 text-sm font-bold text-ink-900 hover:bg-brand-50"
             >
-              <span>{relatedTitles[slug]}</span>
+              <span>{relatedTitles[contentKey]}</span>
               <ArrowRightIcon className="size-4 shrink-0 text-brand-600" aria-hidden />
             </Link>
           </li>

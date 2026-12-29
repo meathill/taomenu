@@ -1,6 +1,6 @@
 ---
 title: "Does QR Ordering Require Online Payment?"
-slug: "order-qr-co-can-thanh-toan-online-khong"
+slug: "does-qr-ordering-require-online-payment"
 summary: "Understand the clear difference between digital table ordering and online payment processing. Why decoupling ordering from checkout provides maximum flexibility for small dining venues."
 status: published
 publishedAt: "2026-08-26T08:00:00.000Z"
@@ -14,7 +14,7 @@ keywords:
   - "table ordering with cash checkout"
   - "in-person payment QR menu"
   - "decouple ordering and payment"
-seoTitle: "Does QR Ordering Require Online Payment? Explained for Owners"
+seoTitle: "Does QR Table Ordering Require Online Payment? Cash & QR Options"
 seoDescription: "Learn why QR code ordering does not force online credit card payments. Keep your cash, card, and counter checkout flow without extra gateway fees."
 ---
 
@@ -77,7 +77,25 @@ For traditional dine-in restaurants, cafes, and casual eateries, combining **tab
 
 You don't need complex online payment integrations or costly transaction fees to digitize ordering. Start using **table QR ordering** today to liberate staff from handwriting tickets while keeping your proven, secure cash management process.
 
+---
+
+## Frequently asked questions
+
+### What if a table asks to swap or cancel an item before the kitchen makes it?
+
+Because payment happens at the end of the meal rather than through a locked prepayment gateway, there are zero card-refund delays or disputed chargeback fees—you simply settle the actual dishes served.
+
+### Does TaoMenu charge a percentage commission on cash or direct QR sales?
+
+Never. TaoMenu offers a $0 Free tier and flat monthly plans; we never take a cut of your food and beverage revenue.
+
+### Will optional online payment be available in the future?
+
+Online payment integration is on our product roadmap as an optional toggle, while direct counter cash and shop-QR settlement will always remain supported.
+
+---
+
 👉 Learn more:
-- [QR Ordering with Counter Checkout Guide](/blog/order-bang-qr-thanh-toan-tai-quay)
-- [Smartphone-Based Restaurant Management](/phan-mem-order-tren-dien-thoai)
+- [QR Ordering with Counter Checkout Guide](/blog/qr-ordering-counter-checkout)
+- [Smartphone-Based Restaurant Management](/phone-ordering-software)
 - [TaoMenu Pricing](/pricing)

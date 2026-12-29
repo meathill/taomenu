@@ -47,7 +47,7 @@ Một bộ máy POS truyền thống bao gồm:
 | Hạng mục so sánh | Hệ thống máy POS truyền thống | Giải pháp điện thoại đám mây (TaoMenu) |
 |---|---|---|
 | **Chi phí thiết bị ban đầu** | 15.000.000 - 30.000.000 VNĐ | **0 VNĐ (dùng điện thoại có sẵn)** |
-| **Phí phần mềm hàng năm** | 2.000.000 - 5.000.000 VNĐ | **Miễn phí trọn đời (Bản Free) hoặc 199.000đ/tháng (Pro)** |
+| **Phí phần mềm hàng năm** | 2.000.000 - 5.000.000 VNĐ | **Miễn phí trọn đời (Bản Free) hoặc 149.000đ/tháng (Pro)** |
 | **Thời gian triển khai** | 2 - 5 ngày (chờ giao máy, lắp đặt, hướng dẫn) | **5 phút (tự đăng ký và in mã QR)** |
 | **Không gian chiếm dụng** | Chiếm nửa bàn thu ngân, dây nhợ lằng nhằng | **Không chiếm diện tích (nằm trong túi áo)** |
 | **Khi mất điện / mất mạng** | Ngừng hoạt động hoàn toàn | **Chạy bình thường nhờ 4G và pin điện thoại** |
@@ -73,6 +73,24 @@ Giải pháp phần mềm trên điện thoại kết hợp mã QR bàn là lự
 ## Kết luận
 
 Đừng để những lời tư vấn mua sắm thiết bị đắt đỏ làm bạn tiêu tốn ngân sách khởi nghiệp quý giá. Với công nghệ hiện đại, một chiếc điện thoại thông minh cùng hệ thống **TaoMenu** đã đủ sức giúp quán của bạn vận hành chuyên nghiệp, trơn tru và hiện đại không kém gì các chuỗi lớn.
+
+---
+
+## Câu hỏi thường gặp
+
+### Gói Pro của TaoMenu giá bao nhiêu một tháng so với phí phần mềm máy POS?
+
+Gói Free có giá 0đ trọn đời; gói Pro chỉ 149.000đ/tháng (thanh toán theo năm được tặng 2 tháng, tương đương khoảng 124.000đ/tháng) mà không tốn 15–30 triệu đồng mua phần cứng ban đầu.
+
+### Nếu sau này quán mở rộng thêm nhiều nhân viên chạy bàn thì điện thoại có đáp ứng nổi không?
+
+Đáp ứng rất tốt: gói Pro hỗ trợ sẵn chủ quán + 4 chỗ nhân viên (tổng 5 thiết bị nhận đơn thời gian thực), và bạn có thể mua thêm từng chỗ nhân viên lẻ khi quán mở rộng thêm tầng.
+
+### Quán không mua máy in bill nhiệt thì khách cần xem hóa đơn tính tiền bằng cách nào?
+
+Toàn bộ danh sách món đã gọi, đơn giá từng topping và tổng tiền đều hiện chi tiết ngay trên màn hình điện thoại của cả khách lẫn thu ngân, đối chiếu minh bạch trong vài giây mà không tốn giấy in nhiệt.
+
+---
 
 👉 Xem thêm:
 - [Phần mềm quản lý nhà hàng miễn phí](/vi/phan-mem-quan-ly-nha-hang-mien-phi)

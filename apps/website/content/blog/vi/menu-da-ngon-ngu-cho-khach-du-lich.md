@@ -75,6 +75,24 @@ Du khách quốc tế cực kỳ ấn tượng với những quán ăn địa ph
 
 Chỉ với vài thao tác đơn giản trên điện thoại, bạn có thể biến quán ăn truyền thống của mình thành điểm đến thân thiện với bạn bè quốc tế.
 
+---
+
+## Câu hỏi thường gặp
+
+### Gói miễn phí của TaoMenu mở được mấy ngôn ngữ cho khách du lịch?
+
+Gói Free mở sẵn 2 ngôn ngữ thực đơn (ví dụ Tiếng Việt + Tiếng Anh) kèm 10 lượt dịch toàn bộ thực đơn bằng AI mỗi tháng; khi quán đón thêm khách Hàn, Trung, Nhật thì nâng cấp gói Pro để mở tối đa 5 ngôn ngữ.
+
+### Khách nước ngoài đặt món trên giao diện tiếng Anh/Trung thì nhân viên bếp đọc bằng tiếng gì?
+
+Đơn hàng hiển thị trên điện thoại nhân viên và bếp luôn dùng ngôn ngữ gốc của quán (tiếng Việt) kèm số bàn rõ ràng, nhân viên không biết ngoại ngữ vẫn làm món chính xác 100%.
+
+### Tôi muốn giữ nguyên tên món gốc như "Phở Bò", "Bún Chả" và chỉ dịch phần giải thích nguyên liệu được không?
+
+Hoàn toàn được. AI của TaoMenu tạo bản dịch vào vùng nháp để chủ quán toàn quyền sửa chữ trước khi bấm xuất bản lên thực đơn chính thức.
+
+---
+
 👉 Xem thêm:
 - [Menu đa ngôn ngữ cho nhà hàng](/vi/menu-da-ngon-ngu)
 - [Tạo menu QR cho quán ăn](/vi/menu-qr-cho-quan-an)

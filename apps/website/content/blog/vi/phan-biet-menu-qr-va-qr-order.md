@@ -74,6 +74,24 @@ Nhiều quán ăn từng in mã QR dẫn link tới file ảnh trên Facebook ho
 
 Với [TaoMenu](https://menu.dyqr.me/vi), bạn có thể bắt đầu sử dụng hệ thống QR Order tương tác hiện đại ngay hôm nay mà không mất bất kỳ chi phí ban đầu nào.
 
+---
+
+## Câu hỏi thường gặp
+
+### Quán mới mở nên làm Menu QR chỉ xem trước hay bật luôn QR Order gọi món?
+
+Nên bật luôn QR Order tương tác trên TaoMenu vì cả hai đều miễn phí và cùng tốn đúng 5 phút tạo thực đơn, nhưng QR Order giúp khách gửi đơn thẳng tới điện thoại nhân viên mà không phải vẫy gọi.
+
+### Khi dùng QR Order, khách vẫn muốn gọi trực tiếp với nhân viên như truyền thống có được không?
+
+Hoàn toàn linh hoạt. Khách trẻ thích nhanh có thể tự bấm đặt trên điện thoại, còn nhóm khách quen muốn nhờ nhân viên tư vấn thì nhân viên mở mã bàn bấm món giúp ngay tại chỗ.
+
+### Chuyển từ mã QR file PDF cũ sang QR Order trên TaoMenu có mất nhiều thời gian nhập lại không?
+
+Không hề lâu: bạn tải chính file PDF thực đơn cũ đó lên công cụ nhập menu AI của TaoMenu (miễn phí 10 lượt/tháng ở gói Free), hệ thống sẽ bóc tách sẵn danh sách món trong vài chục giây.
+
+---
+
 👉 Xem thêm:
 - [Phần mềm order nhà hàng bằng mã QR](/vi/phan-mem-order-nha-hang)
 - [Order bằng QR nhưng thanh toán tại quầy](/vi/blog/order-bang-qr-thanh-toan-tai-quay)

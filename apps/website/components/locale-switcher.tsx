@@ -5,21 +5,31 @@ import { useLocale } from 'next-intl';
 import type { ChangeEvent } from 'react';
 import { usePathname, useRouter } from '@/i18n/routing';
 import { getBlogSlugForLocale, resolveBlogContentKey } from '@/lib/blog-slugs';
+import { getLandingSlugForLocale, resolveLandingContentKey } from '@/lib/landing-slugs';
 
 type LocaleSwitcherProps = {
   label: string;
 };
 
 function remapPathForLocale(pathname: string, nextLocale: Locale): string {
-  const match = /^\/blog\/([^/]+)$/.exec(pathname);
-  if (!match?.[1]) {
+  const blogMatch = /^\/blog\/([^/]+)$/.exec(pathname);
+  if (blogMatch?.[1]) {
+    const contentKey = resolveBlogContentKey(blogMatch[1]);
+    if (contentKey) {
+      return `/blog/${getBlogSlugForLocale(contentKey, nextLocale)}`;
+    }
     return pathname;
   }
-  const contentKey = resolveBlogContentKey(match[1]);
-  if (!contentKey) {
-    return pathname;
+
+  const landingMatch = /^\/([^/]+)$/.exec(pathname);
+  if (landingMatch?.[1]) {
+    const contentKey = resolveLandingContentKey(landingMatch[1]);
+    if (contentKey) {
+      return `/${getLandingSlugForLocale(contentKey, nextLocale)}`;
+    }
   }
-  return `/blog/${getBlogSlugForLocale(contentKey, nextLocale)}`;
+
+  return pathname;
 }
 
 export function LocaleSwitcher({ label }: LocaleSwitcherProps) {

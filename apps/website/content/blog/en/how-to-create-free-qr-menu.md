@@ -1,6 +1,6 @@
 ---
 title: "How to Create a Free QR Menu for Your Restaurant in 5 Minutes"
-slug: "cach-tao-menu-qr-cho-nha-hang"
+slug: "how-to-create-free-qr-menu"
 summary: "A step-by-step guide to setting up a sleek, mobile-friendly QR code menu for your restaurant or cafe completely free. No technical skills or app downloads required."
 status: published
 publishedAt: "2026-08-26T08:00:00.000Z"
@@ -14,7 +14,7 @@ keywords:
   - "how to make a digital menu QR code"
   - "QR code food menu maker"
   - "mobile restaurant menu builder"
-seoTitle: "How to Create a Free QR Menu for Your Restaurant in 5 Minutes"
+seoTitle: "How to Create a Free Restaurant QR Menu on Your Phone (5-Min Guide)"
 seoDescription: "Step-by-step guide on creating a free restaurant QR menu using your smartphone. Ready in 5 minutes, no app required, free printable table QR codes."
 ---
 
@@ -54,7 +54,7 @@ All you need is:
 
 ![Editing menu categories and items on a mobile screen](/screenshots/nha-hang-pho-xua/menu-editor.webp)
 
-> 💡 **Pro Tip**: If you already have a physical paper menu, simply take photos of each page. TaoMenu's AI Menu Import will scan and extract categories, item names, and prices automatically in seconds!
+> 💡 **Fast AI Import (included on Free)**: Already have a printed paper menu? Snap photos or upload a PDF—TaoMenu's AI Menu Import extracts categories, item names, and prices into an editable draft in seconds (10 free imports/month on Free, 20/month on Pro)!
 
 ### Step 3: Generate and Print Table QR Codes
 1. Go to the **Table Management** section.
@@ -83,7 +83,32 @@ All you need is:
 
 In just five minutes, you can modernize your customer experience, eliminate printing costs, and streamline front-of-house operations.
 
+---
+
+## Dine-in table QR vs. takeaway counter QR: choosing the right setup
+
+Depending on your floor layout, pick the QR mode that matches how guests move through your shop:
+
+- **Sit-down restaurants and family diners**: generate numbered table codes (*Table 1* through *Table 15*) so every ticket and server call arrives tagged with the exact table number.
+- **Takeaway cafés, bubble-tea bars, and bakeries**: print **one shared pickup QR code** for your counter and attach drink modifier groups (*sweetness, ice level, milk swaps, toppings*). Every order receives a sequential daily pickup number (**#01, #02…**) automatically.
+
+## Frequently asked questions
+
+### Is TaoMenu's QR menu builder really free forever?
+
+Yes. The Free plan has no trial expiration or per-order commission, and includes 1 staff seat (2 devices total with the owner), 2 menu languages, plus 10 AI photo/PDF menu imports and 10 AI translations every month.
+
+### Do I need to reprint table QR codes when I change prices or mark a dish sold out?
+
+Never. Printed table and counter QR codes stay permanently valid; price edits and sold-out switches take effect immediately when you hit Publish.
+
+### Do guests need to install an app or register an account to view the menu?
+
+No. Scanning with any standard phone camera opens the interactive web menu straight inside mobile Safari or Chrome.
+
+---
+
 👉 Learn more:
-- [Free QR Menu Maker for Restaurants](/menu-qr-cho-quan-an)
-- [Staff Call & Counter Checkout via QR](/goi-nhan-vien-bang-ma-qr)
+- [Free QR Menu Maker for Restaurants](/qr-menu-for-restaurants)
+- [Staff Call & Counter Checkout via QR](/qr-code-call-waiter)
 - [TaoMenu Pricing & Features](/pricing)

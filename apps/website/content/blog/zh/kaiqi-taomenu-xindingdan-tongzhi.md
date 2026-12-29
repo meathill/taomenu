@@ -1,6 +1,6 @@
 ---
 title: "开启 TaoMenu 新订单通知：Android 与 iPhone 设置步骤"
-slug: "cach-bat-thong-bao-don-moi"
+slug: "kaiqi-taomenu-xindingdan-tongzhi"
 summary: "顾客扫码下单后，TaoMenu 可以向店主和店员的手机推送新订单提醒，锁屏时也能看到。本文分别讲 Android 和 iPhone 的开启步骤、店员设备怎么开、收不到通知时怎么逐项排查，两分钟即可完成设置。"
 status: published
 publishedAt: "2026-12-18T03:00:00.000Z"
@@ -14,7 +14,7 @@ keywords:
   - "扫码点餐 新订单提醒"
   - "餐厅接单 推送通知"
   - "iPhone 网页推送 添加到主屏幕"
-seoTitle: "开启 TaoMenu 新订单通知：Android 与 iPhone 设置步骤"
+seoTitle: "TaoMenu 新订单手机锁屏推送怎么开？Android 与 iPhone 设置教程"
 seoDescription: "两分钟为接单手机开启 TaoMenu 新订单通知：Android 用 Chrome 直接开启，iPhone 需先添加到主屏幕。附店员设备设置方法和收不到通知时的排查清单。"
 ---
 # 开启 TaoMenu 新订单通知：Android 与 iPhone 设置步骤

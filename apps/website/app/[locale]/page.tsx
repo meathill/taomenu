@@ -1,22 +1,23 @@
 import {
   ArrowSquareOutIcon,
   BrowserIcon,
-  CoffeeIcon,
   DesktopTowerIcon,
   DeviceMobileIcon,
-  MapPinIcon,
   MoneyIcon,
-  QrCodeIcon,
-  RoadHorizonIcon,
-  ShareNetworkIcon,
-  StarIcon,
-  StorefrontIcon,
 } from '@phosphor-icons/react/dist/ssr';
 import { BILLING_PROMOS, formatPromoEndDate, isProPlusEarlyBirdActive } from '@taomenu/shared';
 import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { HeroGallery } from '@/components/hero-gallery';
+import {
+  type FaqItem,
+  FaqSection,
+  GrowthSection,
+  type HomeT,
+  LocalCaseStudiesSection,
+  ScenariosSection,
+} from '@/components/home-sections';
 import { JsonLd } from '@/components/json-ld';
 import { PhoneFrame } from '@/components/phone-frame';
 import { Link } from '@/i18n/routing';
@@ -41,9 +42,6 @@ export async function generateMetadata({ params }: HomePageProps) {
   return buildPageMetadata(locale, '', t('title'), t('description'));
 }
 
-type FaqItem = { q: string; a: string };
-type HomeT = Awaited<ReturnType<typeof getTranslations>>;
-
 export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -53,7 +51,7 @@ export default async function HomePage({ params }: HomePageProps) {
     ? formatPromoEndDate(BILLING_PROMOS.proPlusEarlyBird.endDate, locale)
     : null;
 
-  const faq: FaqItem[] = [1, 2, 3, 4, 5, 6, 7].map((index) => ({
+  const faq: FaqItem[] = [1, 2, 3, 4, 5, 6, 7, 8].map((index) => ({
     q: t(`faq${index}Q`),
     a: t(`faq${index}A`),
   }));
@@ -64,74 +62,9 @@ export default async function HomePage({ params }: HomePageProps) {
 
       <HowItWorks t={t} locale={locale} />
 
-      <section className="mt-14 lg:hidden">
-        <h2 className="text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl">
-          {t('highlightsTitle')}
-        </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {HIGHLIGHTS.map((item) => (
-            <HighlightCard key={item.index} icon={item.icon} t={t} index={item.index} />
-          ))}
-        </div>
-      </section>
+      <LocalCaseStudiesSection t={t} locale={locale} />
 
-      <section className="mt-14">
-        <h2 className="text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl">
-          {t('scenariosTitle')}
-        </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <ScenarioCard
-            icon={<StorefrontIcon className="size-6" aria-hidden />}
-            title={t('scenario1Title')}
-            body={t('scenario1Body')}
-            href="/phan-mem-order-nha-hang"
-          />
-          <ScenarioCard
-            icon={<CoffeeIcon className="size-6" aria-hidden />}
-            title={t('scenario2Title')}
-            body={t('scenario2Body')}
-            href="/menu-qr-cho-quan-an"
-          />
-          <ScenarioCard
-            icon={<RoadHorizonIcon className="size-6" aria-hidden />}
-            title={t('scenario3Title')}
-            body={t('scenario3Body')}
-            href="/phan-mem-order-tren-dien-thoai"
-          />
-          <ScenarioCard
-            icon={<QrCodeIcon className="size-6" aria-hidden />}
-            title={t('scenario4Title')}
-            body={t('scenario4Body')}
-            href="/phan-mem-order-quan-banh-mi"
-          />
-        </div>
-        <p className="mt-4 text-sm text-muted-foreground">
-          {t('moreScenarios')}{' '}
-          <Link
-            href="/phan-mem-quan-ly-nha-hang-mien-phi"
-            prefetch={false}
-            className="font-semibold text-brand-700 hover:underline"
-          >
-            {t('moreScenario1')}
-          </Link>
-          {' · '}
-          <Link
-            href="/menu-da-ngon-ngu"
-            prefetch={false}
-            className="font-semibold text-brand-700 hover:underline"
-          >
-            {t('moreScenario2')}
-          </Link>
-          {' · '}
-          <Link
-            href="/goi-nhan-vien-bang-ma-qr"
-            prefetch={false}
-            className="font-semibold text-brand-700 hover:underline"
-          >
-            {t('moreScenario3')}
-          </Link>
-        </p>
-      </section>
+      <ScenariosSection t={t} locale={locale} />
 
       <GrowthSection t={t} earlyBirdDate={earlyBirdDate} />
 
@@ -175,6 +108,13 @@ export default async function HomePage({ params }: HomePageProps) {
     </div>
   );
 }
+
+const HIGHLIGHTS: { index: 1 | 2 | 3 | 4; icon: ReactNode }[] = [
+  { index: 1, icon: <DesktopTowerIcon className="size-6" aria-hidden /> },
+  { index: 2, icon: <BrowserIcon className="size-6" aria-hidden /> },
+  { index: 3, icon: <DeviceMobileIcon className="size-6" aria-hidden /> },
+  { index: 4, icon: <MoneyIcon className="size-6" aria-hidden /> },
+];
 
 function HeroSection({ t, locale }: { t: HomeT; locale: string }) {
   const altBySlide = {
@@ -244,7 +184,27 @@ function HeroSection({ t, locale }: { t: HomeT; locale: string }) {
           </Link>
         </div>
 
-        <CompactHighlights t={t} />
+        <div className="mt-8 min-w-0">
+          <h2 className="text-sm font-bold tracking-tight text-ink-900">{t('highlightsTitle')}</h2>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2 sm:gap-4">
+            {HIGHLIGHTS.map((item) => (
+              <li
+                key={item.index}
+                className="min-w-0 rounded-xl border border-border bg-white p-3.5 shadow-sm"
+              >
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                  {item.icon}
+                </div>
+                <h3 className="mt-2 text-sm font-bold text-ink-900">
+                  {t(`highlight${item.index}Title`)}
+                </h3>
+                <p className="mt-0.5 text-sm leading-snug text-muted-foreground">
+                  {t(`highlight${item.index}Body`)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <div className="mx-auto w-full min-w-0 max-w-[22rem] sm:max-w-[24rem] lg:max-w-[20rem] lg:justify-self-end">
@@ -255,9 +215,6 @@ function HeroSection({ t, locale }: { t: HomeT; locale: string }) {
 }
 
 function HowImageBox({ children }: { children: ReactNode }) {
-  // Block layout with a definite height, so phone frames keep their aspect
-  // before lazy images load. A flex + items-center parent made h-full collapse
-  // into a short black bezel.
   return (
     <div className="h-72 bg-brand-50 p-5 sm:h-80">
       <div className="mx-auto h-full w-fit max-w-full">{children}</div>
@@ -343,138 +300,5 @@ function HowStep({ index, t }: { index: 1 | 2 | 3; t: HomeT }) {
         </p>
       </div>
     </div>
-  );
-}
-
-const HIGHLIGHTS: { index: 1 | 2 | 3 | 4; icon: ReactNode }[] = [
-  { index: 1, icon: <DesktopTowerIcon className="size-6" aria-hidden /> },
-  { index: 2, icon: <BrowserIcon className="size-6" aria-hidden /> },
-  { index: 3, icon: <DeviceMobileIcon className="size-6" aria-hidden /> },
-  { index: 4, icon: <MoneyIcon className="size-6" aria-hidden /> },
-];
-
-function CompactHighlights({ t }: { t: HomeT }) {
-  return (
-    <div className="mt-8 hidden min-w-0 lg:block">
-      <h2 className="text-sm font-bold tracking-tight text-ink-900">{t('highlightsTitle')}</h2>
-      <ul className="mt-3 grid grid-cols-2 gap-4">
-        {HIGHLIGHTS.map((item) => (
-          <li key={item.index} className="min-w-0 rounded-xl border border-border bg-white p-3">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
-              {item.icon}
-            </div>
-            <h3 className="mt-2 text-sm font-bold text-ink-900">
-              {t(`highlight${item.index}Title`)}
-            </h3>
-            <p className="mt-0.5 text-sm leading-snug text-muted-foreground">
-              {t(`highlight${item.index}Body`)}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function HighlightCard({ icon, t, index }: { icon: ReactNode; t: HomeT; index: number }) {
-  return (
-    <div className="rounded-2xl border border-border bg-white p-5 shadow-sm">
-      <div className="flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-        {icon}
-      </div>
-      <h3 className="mt-3 text-base font-bold text-ink-900">{t(`highlight${index}Title`)}</h3>
-      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-        {t(`highlight${index}Body`)}
-      </p>
-    </div>
-  );
-}
-
-function ScenarioCard({
-  icon,
-  title,
-  body,
-  href,
-}: {
-  icon: ReactNode;
-  title: string;
-  body: string;
-  href: string;
-}) {
-  return (
-    <Link
-      href={href}
-      prefetch={false}
-      className="flex h-full flex-col rounded-2xl border border-border bg-white p-5 shadow-sm hover:bg-brand-50"
-    >
-      <div className="flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-        {icon}
-      </div>
-      <h3 className="mt-3 font-bold text-ink-900">{title}</h3>
-      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{body}</p>
-    </Link>
-  );
-}
-
-function GrowthSection({ t, earlyBirdDate }: { t: HomeT; earlyBirdDate: string | null }) {
-  const channels = [
-    { icon: <MapPinIcon className="size-6" aria-hidden />, key: 'Maps' as const },
-    { icon: <StarIcon className="size-6" aria-hidden />, key: 'Reviews' as const },
-    { icon: <ShareNetworkIcon className="size-6" aria-hidden />, key: 'Social' as const },
-  ];
-
-  return (
-    <section className="mt-14 rounded-2xl bg-brand-50 p-6 sm:p-8">
-      <h2 className="text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl">
-        {t('growthTitle')}
-      </h2>
-      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-        {t('growthSubtitle')}
-      </p>
-      <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-900 sm:text-base">
-        {t('growthBody')}
-      </p>
-      <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-        {channels.map((channel) => (
-          <li key={channel.key} className="min-w-0 rounded-2xl bg-white p-5 shadow-sm">
-            <div className="flex size-11 items-center justify-center rounded-xl bg-jade-600 text-white">
-              {channel.icon}
-            </div>
-            <h3 className="mt-3 font-bold text-ink-900">{t(`growth${channel.key}Title`)}</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-              {t(`growth${channel.key}Body`)}
-            </p>
-          </li>
-        ))}
-      </ul>
-      {earlyBirdDate ? (
-        <p className="mt-6 text-sm font-medium text-jade-800">
-          {t('growthEarlyBird', { date: earlyBirdDate })}
-        </p>
-      ) : null}
-      <Link
-        href="/pricing"
-        prefetch={false}
-        className="mt-5 inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-600 px-6 py-3 text-base font-bold text-white hover:bg-brand-700"
-      >
-        {t('growthCta')}
-      </Link>
-    </section>
-  );
-}
-
-function FaqSection({ faq, title }: { faq: FaqItem[]; title: string }) {
-  return (
-    <section className="mt-14">
-      <h2 className="text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl">{title}</h2>
-      <ul className="mt-6 grid gap-4 md:grid-cols-2">
-        {faq.map((item) => (
-          <li key={item.q} className="rounded-2xl border border-border bg-white p-5">
-            <h3 className="font-bold text-ink-900">{item.q}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.a}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }

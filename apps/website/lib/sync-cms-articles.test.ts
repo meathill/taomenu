@@ -4,8 +4,10 @@ import {
   isArticleChanged,
   LOCALE_MAP,
   loadAllBlogArticles,
+  loadLegacySlugMap,
   type ParsedArticle,
 } from '../../../scripts/sync-cms-articles';
+import { BLOG_POST_SLUGS, type BlogContentKey } from './blog-slugs';
 
 describe('sync-cms-articles', () => {
   describe('LOCALE_MAP', () => {
@@ -43,47 +45,22 @@ describe('sync-cms-articles', () => {
       }
     });
 
-    it('vi/en/zh 共用历史 slug，ja 使用罗马字本地化 slug（issue #12）', () => {
+    it('vi 使用越南语 slug，en/zh/ja 各自使用独立本地化 slug 且与 BLOG_POST_SLUGS 严格一致（issue #42）', () => {
       const articles = loadAllBlogArticles();
-      const sharedSlugs = [
-        'order-bang-qr-thanh-toan-tai-quay',
-        'menu-dien-tu-la-gi',
-        'cach-tao-menu-qr-cho-nha-hang',
-        'qr-order-co-can-may-pos-khong',
-        'order-qr-co-can-thanh-toan-online-khong',
-        'menu-da-ngon-ngu-cho-khach-du-lich',
-        'quan-an-nho-co-can-may-pos-khong',
-        'phan-biet-menu-qr-va-qr-order',
-        'cach-bat-thong-bao-don-moi',
-      ].sort();
-      const jaSlugs = [
-        'qr-chumon-reji-kaikei',
-        'dejitaru-menyuu-toha',
-        'qr-menyuu-muryou-sakusei',
-        'qr-chumon-pos-hitsuyo',
-        'qr-chumon-online-kessai',
-        'tagengo-qr-menyuu',
-        'kogata-inshokuten-pos',
-        'qr-menyuu-to-qr-order',
-        'shin-chumon-tsuchi-settei',
-      ].sort();
+      const keys = Object.keys(BLOG_POST_SLUGS) as BlogContentKey[];
 
-      for (const loc of ['vi', 'en', 'zh']) {
-        const slugs = articles
+      for (const loc of ['vi', 'en', 'zh', 'ja'] as const) {
+        const expected = keys.map((k) => BLOG_POST_SLUGS[k][loc]).sort();
+        const actual = articles
           .filter((a) => a.folderLocale === loc)
           .map((a) => a.slug)
           .sort();
-        expect(slugs).toEqual(sharedSlugs);
+        expect(actual, `${loc} 博客文件 slug 与 BLOG_POST_SLUGS 不一致`).toEqual(expected);
       }
 
-      const actualJa = articles
-        .filter((a) => a.folderLocale === 'ja')
-        .map((a) => a.slug)
-        .sort();
-      expect(actualJa).toEqual(jaSlugs);
-      for (const slug of actualJa) {
-        expect(sharedSlugs).not.toContain(slug);
-      }
+      const legacy = loadLegacySlugMap();
+      // en(9) + zh(9) + ja(9) = 27 条非越南语本地化 slug 均可映射回 CMS 历史越南语 slug
+      expect(legacy.size).toBe(27);
     });
 
     it('博客正文、摘要和 SEO 描述不包含失效的 taomenu.app 域名（issue #39）', () => {

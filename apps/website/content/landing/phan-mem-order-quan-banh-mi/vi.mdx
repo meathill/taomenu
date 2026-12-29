@@ -1,21 +1,38 @@
-## Cách hoạt động
+## Một mã QR lấy món chung — giải cứu xe bánh mì & quán vỉa hè giờ cao điểm
 
-1. **Đặt một mã lấy món** ở quầy hoặc dán ngoài cửa.
-2. **Khách quét mã**, chọn món và đặt order — không cần chỗ ngồi.
-3. **Order nhận số thứ tự trong ngày** (theo giờ của quán, bắt đầu từ 1).
-4. **Nhân viên làm món theo thứ tự** và gọi số khi xong.
-5. **Khách xem tiến trình trên điện thoại**: đang làm / sẵn sàng.
+Từ 6h30 đến 8h30 sáng hoặc giờ tan tầm, khách đứng vây quanh xe bánh mì đồng loạt gọi *"1 ổ đầy đủ không hành ít ớt"*, *"2 ổ ốp la thêm chả mang đi"*. Giữa tiếng còi xe ồn ào, người làm bánh vừa nướng vừa nghe rất dễ bỏ nhầm ớt hoặc quên tính tiền phần nhân gọi thêm. TaoMenu thiết kế riêng luồng **mã lấy món công khai (Pickup QR)** cho quán ít hoặc không có bàn ngồi:
 
-## Ai nên dùng
+1. **Dán 1 tờ mã QR duy nhất trước tủ kính**: in khổ A5 hoặc A4 ép nhựa treo ở tầm mắt để khách đứng từ xa 1–2 mét vẫn quét được ngay khi mới tới.
+2. **Khách tự tích chọn rau, ớt và nhân thêm**: không cần chen lên sát quầy để dặn miệng.
+3. **Cấp số thứ tự tự động trong ngày (#01, #02…)**: tính theo đúng múi giờ kinh doanh của quán, qua ngày mới tự quay về #01.
+4. **Làm bánh theo hàng đợi, gọi số trao tay**: nhân viên nhìn điện thoại làm đúng thứ tự, bấm *Sẵn sàng* và đọc số nhận tiền mặt hoặc VietQR.
 
-- Tiệm bánh mì, trà sữa, đồ ăn nhanh đông khách mua mang đi.
-- Quán vỉa hè ít hoặc không có chỗ ngồi.
-- Quán muốn hết cảnh khách chen lấn hỏi "món tôi đâu rồi?".
+<Screenshot
+  src="/screenshots/tiem-banh-mi-sai-gon/menu.webp"
+  caption="Khách đứng chờ ở vỉa hè quét một mã lấy món chung để chọn bánh và đồ uống — món nào hết trong ngày sẽ tự mờ đi."
+/>
 
-## Lưu ý
+## Gợi ý cấu hình nhóm tùy chọn chuẩn cho tiệm bánh mì Việt Nam
 
-- Số thứ tự reset theo ngày kinh doanh của quán, không phải theo lịch quốc tế.
-- Quán không cần máy in bếp: hàng đợi hiện trên điện thoại nhân viên.
-- Khách không cần tải app: mọi thứ chạy trong trình duyệt.
+Bạn có thể dựng xong thực đơn bánh mì trong 5 phút với cấu trúc tùy chọn giúp tăng doanh thu bán kèm:
 
-Kết hợp [menu QR cho quán ăn](/menu-qr-cho-quan-an) để khách vừa xem thực đơn vừa theo dõi số thứ tự của mình. Xem [bảng giá](/pricing).
+- **Nhóm Rau & Gia vị (chọn nhiều, 0đ)**: *Đầy đủ rau ớt*, *Không hành ngò*, *Không ớt*, *Ít nước sốt*, *Để riêng rau*.
+- **Nhóm Thêm nhân (chọn nhiều, tự cộng giá)**: *Thêm trứng ốp la (+7.000đ)*, *Thêm chả lụa (+10.000đ)*, *Thêm phô mai (+8.000đ)*.
+- **Combo Nước uống buổi sáng**: *Cà phê sữa đá*, *Sữa đậu nành*, *Trà tắc* — khách tiện tay bấm thêm đồ uống nhiều hơn hẳn so với khi đứng hỏi vội ở quầy.
+
+<Screenshot
+  src="/screenshots/tiem-banh-mi-sai-gon/modifiers.webp"
+  caption="Từng yêu cầu không hành, ít cay hay thêm nhân đều hiển thị thành chữ rõ ràng và tự cộng tổng tiền."
+/>
+
+<Screenshot
+  src="/screenshots/tiem-banh-mi-sai-gon/order.webp"
+  caption="Màn hình số lấy món của khách: xem trực tiếp trạng thái Đang làm / Sẵn sàng trên trình duyệt mà không phải cài app."
+/>
+
+## Vừa gọn cho xe đẩy vỉa hè, vừa sẵn sàng đón khách Tây
+
+- **Không cần ổ cắm điện cố định hay máy in nhiệt**: toàn bộ chạy bằng pin điện thoại và 4G, xem thêm [phần mềm order trên điện thoại](/phan-mem-order-tren-dien-thoai).
+- **Khách du lịch cực thích bánh mì Việt**: bật miễn phí thêm tiếng Anh (hoặc tới 5 ngôn ngữ ở gói Pro) với [menu đa ngôn ngữ](/menu-da-ngon-ngu) để khách nước ngoài hiểu rõ nhân pate, thịt nguội, xíu mại và tự chọn mức cay.
+
+Bắt đầu với gói Free 0đ (hỗ trợ chủ quán + 1 máy phụ bán) hoặc xem chi tiết tại [bảng giá](/pricing).

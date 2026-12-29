@@ -348,3 +348,16 @@
 - **顾客菜单性能优化（#41）**：`packages/shared/src/currency.ts` 缓存 `Intl.NumberFormat`（上限 64 条）。堂食与外带顾客菜单页改为 Server Component 预取 `initialMenu` 直出首包 HTML（异常时回落客户端拉取），首次挂载语言一致时跳过重复请求。`CustomerMenuCategories` 与 `CustomerMenuItemCard` 用 `memo` + 稳定回调隔离重渲染，去掉粘性页头 `backdrop-blur`、补 `decoding="async"` 与图片优先级提示，并对第 2 个及之后分类应用 `content-visibility: auto`（附 `@supports not` 的 `contain` 回退）。
 - **营销站 AEO 与 Hero 交互（#32, #33）**：首页 Hero 文案仅在触摸设备（`pointer: coarse`）禁用误选高亮，示例菜单 CTA 升级为带图标次级按钮并移至主按钮后；定价页首屏同步露出示例菜单按钮。新增静态 Route Handlers `/llms.txt`、`/llms-full.txt` 与 `/robots.txt`（替换原 `robots.ts`），显式放行主流 AI 爬虫并引用 `llms.txt`，所有链接与价格均从 `@taomenu/shared` 与站点配置动态生成。
 - **Clarity 流量打标（#31）**：`packages/shared/src/clarity.ts` 统一构造引导脚本，在异步加载前即入队 `site`、`surface`、`traffic`、`traffic_reason` 标签（支持 `?tm_traffic=self|qa|bot|clear` 持久化至 `localStorage`、识别 `localhost`/`*.workers.dev`、`navigator.webdriver` 及自动化/Bot UA）。已登录页面通过 `ClarityIdentify`（`actorRole` 避免触发 ARIA role lint）上报不透明 `userId`，Admin 自动标为 `traffic = self`。上线后需在 Clarity 后台保存默认过滤视图（`traffic = real`）并在个人/Grok 浏览器各访问一次带 `?tm_traffic=` 的 URL。
+
+## 营销站跨语言 SEO、内容深化与 IndexNow 收敛（2026-12-29，#42）
+
+- **跨语言 URL slug 全面本地化与单跳 301**：
+  - `vi` 保持全部 12 个落地页与 9 篇博客的越南语 slug 不变；`en`/`zh`/`ja` 的 12 个落地页（`apps/website/lib/landing-slugs.ts`）与 `en`/`zh` 的 9 篇博客（`apps/website/lib/blog-slugs.ts`；`ja` 博客已在 #12 本地化）全部切换为本语言 ASCII slug，且全局互不重名。
+  - `middleware.ts` 先做 `/en` 前缀与尾斜杠剥离，再走 `resolveBlogRedirect` / `resolveLandingRedirect` 并用标准 `new URL(...)` 构造跳转（避免 `NextURL.clone()` 保留原请求尾斜杠），保证 `/en/old-slug/` 等旧链接一步 301 到最终 canonical，不产生 308 → 301 跳转链。
+  - `buildLandingAlternates`、`buildBlogAlternates`、`app/sitemap.ts`、`LocaleSwitcher`、`llms.txt` 与全部 MDX/Markdown 站内链接统一输出新 canonical URL（`internal-links.test.ts` 全量守卫）。
+- **博客本地权威源合并与结构化数据**：
+  - `lib/cms-blog.ts` 在构建期与本地开发优先加载受 Git 追踪的 `content/blog/{locale}/*.md`（启用独立的 `seoTitle` 与 `seoDescription`，避免 `<title>` 与 `<h1>` 机械重复），同时保留远端 CMS 新增文章合并及 Worker 运行时 `MUICV_CMS` + `toCmsLookupSlugs` 全语言新旧 slug 双向回退；部署后跑 `pnpm blog:sync` 即可将 `en`/`zh` 改名按文章 ID 原地同步回 `muicv` D1。
+  - 博客详情页新增 `BreadcrumbList` JSON-LD，并通过 `extractMarkdownFaq` 从文章可见 FAQ 章节自动提取问答注入 `FAQPage` JSON-LD（确保结构化数据与可见正文严格一致）。
+- **纯 SSG 缓存一致性与 IndexNow 301 旧路径合并推送**：
+  - 移除 `app/sitemap.ts` 与 `cms-blog.ts` 中残留的 `revalidate: 86400`，使 `/blog` 与 `/sitemap.xml` 不再退化为 1 天 ISR，与只读 `staticAssetsIncrementalCache` 完全对齐。Workers Custom Domain 直接在边缘节点执行并命中 Static Assets 预渲染缓存（无传统 CDN 反代层 `cf-cache-status` 属正常架构）。
+  - `scripts/indexnow-submit.ts`（`lib/indexnow.ts`）默认将当前 `sitemap.xml` 的 112 条 canonical URL 与全部 63 条历史 301 越南语 slug 旧 URL 合并去重推送，促使 Bing/Yandex 尽快重抓旧 URL 并完成 301 索引替换。

@@ -1,6 +1,6 @@
 ---
 title: "Multilingual QR Menus: How to Attract and Serve Foreign Tourists"
-slug: "menu-da-ngon-ngu-cho-khach-du-lich"
+slug: "multilingual-qr-menu-for-tourists"
 summary: "How restaurants and cafes in tourist hotspots can eliminate language barriers, increase overseas guest check sizes, and streamline service with AI-powered multilingual QR menus."
 status: published
 publishedAt: "2026-08-26T08:00:00.000Z"
@@ -14,7 +14,7 @@ keywords:
   - "tourist friendly digital menu"
   - "restaurant menu translation"
   - "AI menu translation"
-seoTitle: "Multilingual QR Menus: How to Attract and Serve Foreign Tourists"
+seoTitle: "Multilingual Restaurant QR Menus: Serve Foreign Tourists Easily"
 seoDescription: "Discover how multilingual QR code menus (English, Chinese, Japanese, Korean) help local restaurants serve international travelers effortlessly."
 ---
 
@@ -75,7 +75,25 @@ Foreign travelers love modern, welcoming, and accessible dining experiences. Thi
 
 Turn your authentic local eatery into a world-class destination for global travelers with just a few clicks.
 
+---
+
+## Frequently asked questions
+
+### How many menu languages can I publish on the Free plan vs. Pro?
+
+Free supports 2 menu languages (your base language plus 1 foreign language) with 10 full-menu AI translation jobs per month; Pro supports up to 5 menu languages and 20 AI translation jobs per month.
+
+### If a tourist orders from the Japanese or Chinese menu view, what language does my kitchen see?
+
+Incoming orders on staff smartphones always render in your store’s primary language alongside the table or pickup number, so kitchen staff never have to translate tickets.
+
+### Can I review and tweak AI translations before tourists see them?
+
+Yes. Every AI translation is saved as an editable draft first so you can keep authentic local dish names and verify ingredient notes before publishing.
+
+---
+
 👉 Learn more:
-- [Multilingual Menus for Restaurants](/menu-da-ngon-ngu)
-- [Free QR Menu Creator](/menu-qr-cho-quan-an)
+- [Multilingual Menus for Restaurants](/multilingual-restaurant-menu)
+- [Free QR Menu Creator](/qr-menu-for-restaurants)
 - [TaoMenu Plans & Pricing](/pricing)

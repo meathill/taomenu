@@ -1,30 +1,35 @@
-## Giờ trưa, quầy lấy đồ chật kín người
+## Biến điện thoại của khách thành kiosk tự chọn combo — giải phóng quầy thu ngân
 
-Quán ăn nhanh giờ cao điểm lúc nào cũng đông: khách chen ở quầy gọi món, nhân viên vừa ghi vừa hỏi lại "combo gà hay combo cơm?", tiếng gọi số hòa trong tiếng ồn. Phần mềm order quán đồ ăn nhanh đưa thực đơn lên điện thoại: khách quét mã, chọn combo và đồ uống kèm theo — order về thẳng hàng đợi, nhân viên chỉ việc làm theo số.
+Ở quán gà rán, burger, cơm gà xối mỡ hay mỳ Ý đồ ăn nhanh, khách thường đứng chắn ngay trước quầy thu ngân 3–4 phút chỉ để suy nghĩ *"nên gọi lẻ hay gọi combo, combo này đổi Coca sang trà đào thêm bao nhiêu tiền, lấy sốt cay hay sốt phô mai?"*. Chỉ cần 4 nhóm khách phân vân như vậy là cả sảnh trước quầy kẹt cứng.
+
+TaoMenu mang trải nghiệm màn hình tự đặt món (self-ordering kiosk) của các chuỗi lớn lên chính điện thoại của khách mà chủ quán **không tốn một đồng mua màn hình cảm ứng**:
 
 <Screenshot
   src="/screenshots/fastfood-viet/menu.webp"
-  caption="Thực đơn combo và món chính hiện trên điện thoại khách — chọn xong là order về quầy."
+  caption="Khách quét mã xem ảnh combo rõ ràng và tự phối món trên điện thoại — quầy thu ngân không còn cảnh đứng ùn ứ hỏi thực đơn."
 />
 
-## Combo kèm lựa chọn: chọn nước, chọn sốt ngay trên màn hình
+## Cấu hình Combo bắt buộc chọn nước & gợi ý nâng cấp (Upsell) thông minh
 
-Combo gà rán kèm nước nào? Gà rán chấm sốt gì? Khách tự chọn ngay trên điện thoại thay vì đứng trước quầy suy nghĩ. Quán cũng dễ dàng bán thêm: nâng cấp nước, thêm sốt phô mai với giá riêng.
+Hệ thống nhóm tùy chọn của TaoMenu hỗ trợ đầy đủ quy tắc **bắt buộc chọn tối thiểu/tối đa** và **chọn nhiều tính giá riêng**, cực kỳ khớp với nghiệp vụ fast-food:
+
+- **Bước 1 — Chọn món chính / phần gà (bắt buộc chọn 1)**: *Đùi gà giòn cay* hoặc *Cánh gà sốt mật ong*.
+- **Bước 2 — Chọn nước đi kèm trong combo (bắt buộc chọn 1)**: *Pepsi tươi (0đ)*, *Trà chanh (0đ)* hoặc *Nâng cấp Trà đào cam sả (+10.000đ)*.
+- **Bước 3 — Bán kèm sốt chấm & món phụ (chọn nhiều)**: *Sốt phô mai (+7.000đ)*, *Nâng cấp khoai tây lắc lớn (+12.000đ)*.
 
 <Screenshot
   src="/screenshots/fastfood-viet/modifiers.webp"
-  caption="Combo kèm lựa chọn bắt buộc: chọn nước đi kèm ngay trên màn hình."
+  caption="Quy tắc combo bắt buộc chọn đồ uống đi kèm giúp đơn gửi xuống bếp không bao giờ bị thiếu thông tin."
 />
 
-## Số lấy món: hết cảnh túm tụm trước quầy
+## Phối hợp nhịp nhàng giữa bếp chiên và quầy đóng gói bằng số thứ tự
 
-Mỗi order có số thứ tự; khách xem trạng thái trên điện thoại, đến đúng lúc là nhận. Giờ cao điểm quán phục vụ được nhiều khách hơn mà không cần thêm nhân viên ghi món.
+- **Không cần màn hình TV gọi số hay máy in bill bếp**: người đứng bếp chiên và người đóng gói ở quầy cùng mở hàng đợi trên điện thoại (gói Free có sẵn 2 máy, gói Pro có sẵn 5 máy).
+- **Khách tự theo dõi số lấy đồ ăn trên điện thoại**: mỗi đơn có số lớn như **#15**; khi quầy đóng gói đủ món và bấm *Sẵn sàng lấy món*, trạng thái trên máy khách đổi ngay để khách bước lên nhận đồ và thanh toán tiền mặt/VietQR gọn gàng.
 
 <Screenshot
   src="/screenshots/fastfood-viet/order.webp"
-  caption="Số lấy món hiện trên điện thoại khách — đúng giờ là đến lấy, không chen chúc."
+  caption="Khách ngồi ghế chờ hoặc đứng thoáng phía ngoài xem số thứ tự trên điện thoại thay vì vây kín quầy ra đồ."
 />
 
-## Bắt đầu miễn phí, không cần POS
-
-Tạo menu, dán mã QR ở quầy và nhận order đầu tiên ngay hôm nay. Khách không cần tải app; quán không cần máy POS hay máy in bếp. Xem [bảng giá](/pricing) để so sánh bản Free và Pro.
+So sánh sâu hơn giữa xem ảnh tĩnh và đặt món tương tác tại bài blog [menu QR xem món và QR order khác nhau thế nào](/blog/phan-biet-menu-qr-va-qr-order), xem thêm giải pháp cho [quán ăn tại bàn](/phan-mem-order-nha-hang) hoặc kiểm tra các gói tại [bảng giá](/pricing).

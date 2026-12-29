@@ -1,11 +1,12 @@
 import { formatCurrency, getBillingPrice, LOCALES, PLAN_LIMITS } from '@taomenu/shared';
 import { describe, expect, it } from 'vitest';
 import { LANDING_SLUGS } from './landing';
+import { getLandingSlugForLocale } from './landing-slugs';
 import { AI_CRAWLER_USER_AGENTS, buildLlmsFullTxt, buildLlmsTxt, buildRobotsTxt } from './llms';
 import { getAppSignupUrl, getDemoMenuUrl, getPublicWebsiteUrl } from './site';
 
 describe('llms.txt & robots.txt', () => {
-  it('buildLlmsTxt 输出核心链接、所有落地页和准确价格', () => {
+  it('buildLlmsTxt 输出核心链接、所有英文落地页本地化 canonical URL 和准确价格', () => {
     const content = buildLlmsTxt();
     const websiteUrl = getPublicWebsiteUrl();
 
@@ -23,8 +24,10 @@ describe('llms.txt & robots.txt', () => {
     );
     expect(content).toContain(`${PLAN_LIMITS.free.maxAiMenuImportsPerMonth} AI photo/PDF`);
 
-    for (const slug of LANDING_SLUGS) {
-      expect(content).toContain(`${websiteUrl}/${slug}`);
+    for (const contentKey of LANDING_SLUGS) {
+      const enSlug = getLandingSlugForLocale(contentKey, 'en');
+      expect(content).toContain(`${websiteUrl}/${enSlug}`);
+      expect(content).not.toContain(`${websiteUrl}/${contentKey}`);
     }
     for (const locale of LOCALES) {
       if (locale === 'en') {

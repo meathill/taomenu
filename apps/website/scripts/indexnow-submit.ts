@@ -1,12 +1,32 @@
 /*
- * IndexNow 提交脚本（taomenu issue #13）：抓取线上 sitemap（支持 sitemap index），把全部 URL 推送给 IndexNow（Bing/Yandex 等）。
+ * IndexNow 提交脚本（taomenu issue #13 & #42）：
+ * 抓取线上 sitemap（支持 sitemap index），并默认附带发生 301 永久重定向的历史旧 URL，
+ * 一并推送给 IndexNow（Bing/Yandex 等），促使搜索引擎立即重抓旧跨语言越南语 slug 并切换至新本地化 URL。
  * key 文件：public/6a0570a9ec964a52bf1b057b81d3c9eb.txt（随 Worker 静态资源上线，带扩展名，不经过 middleware）。
  *
  * 用法：
- *   pnpm indexnow --dry-run   # 只打印，不发送
- *   pnpm indexnow             # 正式提交
+ *   pnpm indexnow --dry-run        # 只打印，不发送
+ *   pnpm indexnow --sitemap-only   # 仅发送当前 sitemap URL（不附带 301 历史旧 URL）
+ *   pnpm indexnow                  # 正式提交（sitemap 新 URL + 301 迁移旧 URL）
  * deploy 脚本部署成功后会自动跑一次，失败不影响部署。
  */
+
+import { registerHooks } from 'node:module';
+
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier.startsWith('.') && !/\.[cm]?[jt]s$/.test(specifier)) {
+      try {
+        return nextResolve(`${specifier}.ts`, context);
+      } catch {
+        // 补 .ts 失败时回落默认解析
+      }
+    }
+    return nextResolve(specifier, context);
+  },
+});
+
+const { buildIndexNowUrlList } = await import('../lib/indexnow');
 
 const HOST = 'menu.dyqr.me';
 const KEY = '6a0570a9ec964a52bf1b057b81d3c9eb';
@@ -42,14 +62,19 @@ async function fetchSitemapUrls(): Promise<string[]> {
 
 async function main() {
   const isDryRun = process.argv.includes('--dry-run');
-  const urls = await fetchSitemapUrls();
-  if (urls.length === 0) throw new Error('sitemap 中没有解析到任何 URL，中止');
+  const isSitemapOnly = process.argv.includes('--sitemap-only');
+  const sitemapUrls = await fetchSitemapUrls();
+  if (sitemapUrls.length === 0) throw new Error('sitemap 中没有解析到任何 URL，中止');
+
+  const urls = buildIndexNowUrlList(HOST, sitemapUrls, !isSitemapOnly);
 
   const foreign = urls.filter((url) => new URL(url).host !== HOST);
   if (foreign.length > 0)
-    throw new Error(`sitemap 中存在非 ${HOST} 的 URL，中止：\n${foreign.join('\n')}`);
+    throw new Error(`URL 列表中存在非 ${HOST} 的 URL，中止：\n${foreign.join('\n')}`);
 
-  console.log(`共 ${urls.length} 条 URL`);
+  console.log(
+    `共 ${urls.length} 条 URL（sitemap: ${sitemapUrls.length} 条${isSitemapOnly ? '' : `，附带 301 旧路径: ${urls.length - sitemapUrls.length} 条`}）`,
+  );
   for (const url of urls) console.log(`  ${url}`);
   if (isDryRun) {
     console.log('\n--dry-run：未发送。');

@@ -100,8 +100,8 @@ export const LANDING_HERO: Record<LandingSlug, LandingHero | null> = {
   },
 };
 
-/** 落地页内容最后更新时间，人工随内容变更，避免构建时动态生成 */
-export const LANDING_UPDATED_AT = '2026-08';
+// 落地页内容最后更新时间，人工随内容变更，避免构建时动态生成
+export const LANDING_UPDATED_AT = '2026-12';
 
 /** 每页「相关内容」链接（相互网状内链），label 取各语言 landing.{slug}.title */
 export const LANDING_RELATED: Record<LandingSlug, LandingSlug[]> = {

@@ -14,7 +14,7 @@ keywords:
   - "quét mã đặt món thanh toán tiền mặt"
   - "thanh toán tại quầy QR menu"
   - "tách biệt order và thanh toán"
-seoTitle: "Order bằng mã QR có bắt buộc thanh toán online không?"
+seoTitle: "Gọi món bằng mã QR có bắt buộc thanh toán online không? Giải đáp"
 seoDescription: "Giải đáp thắc mắc về gọi món bằng QR và thanh toán online. Cách quán ăn nhỏ kết hợp QR order với tiền mặt hoặc VietQR tại quầy hiệu quả nhất."
 ---
 
@@ -76,6 +76,24 @@ Còn đối với hầu hết các quán ăn phục vụ tại bàn, quán nhậ
 ## Tổng kết
 
 Bạn không cần phải lo lắng về cổng thanh toán phức tạp hay phí giao dịch cắt cổ. Hãy triển khai **gọi món bằng mã QR** ngay hôm nay để giải phóng nhân viên khỏi việc ghi chép thủ công, trong khi vẫn giữ nguyên cách quản lý tài chính an toàn, thân quen của quán.
+
+---
+
+## Câu hỏi thường gặp
+
+### Nếu khách lỡ đặt nhầm món hoặc muốn đổi món giữa bữa thì xử lý thế nào khi chưa thu tiền online?
+
+Đó chính là ưu điểm lớn nhất của việc tách rời đặt món và thanh toán: vì chưa trừ tiền qua cổng online nên quán không phải làm thủ tục hoàn tiền (refund) rắc rối, chỉ cần điều chỉnh đơn và thu đúng số tiền thực tế lúc khách ra về.
+
+### Quán thu tiền mặt và VietQR trực tiếp thì TaoMenu có thu phí hoa hồng trên từng đơn không?
+
+Tuyệt đối không. TaoMenu là phần mềm SaaS hỗ trợ thực đơn và gọi món (có gói Free 0đ và gói Pro cố định theo tháng), không thu bất kỳ đồng chiết khấu phần trăm nào trên doanh thu bán hàng của quán.
+
+### Sau này TaoMenu có hỗ trợ thêm tùy chọn thanh toán trực tuyến cho quán cần thu trước không?
+
+Tính năng kết nối thanh toán trực tuyến đang nằm trên lộ trình phát triển dưới dạng tùy chọn bật/tắt; những quán thích thu tiền mặt và VietQR tại quầy vẫn luôn giữ được luồng thu trực tiếp 0% phí.
+
+---
 
 👉 Xem thêm:
 - [Order bằng QR nhưng thanh toán tại quầy](/vi/blog/order-bang-qr-thanh-toan-tai-quay)

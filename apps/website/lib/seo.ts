@@ -1,8 +1,10 @@
 import { DEFAULT_LOCALE, LOCALES } from '@taomenu/shared';
 import { getBlogSlugForLocale, resolveBlogContentKey } from '@/lib/blog-slugs';
+import type { LandingSlug } from '@/lib/landing';
+import { getLandingSlugForLocale, resolveLandingContentKey } from '@/lib/landing-slugs';
 import { getPublicWebsiteUrl } from '@/lib/site';
 
-/** 拼接站点绝对 URL，path 以 / 开头（空串表示首页） */
+// 拼接站点绝对 URL，path 以 / 开头（空串表示首页）
 export function absoluteWebsiteUrl(path = ''): string {
   return `${getPublicWebsiteUrl()}${path}`;
 }
@@ -25,12 +27,8 @@ function toLocalizedPath(locale: string, normalized: string): string {
   return `/${locale}${normalized}`;
 }
 
-/**
- * 生成 canonical + hreflang 标签所需的 alternates。
- * path 为站内路径（如 ''、'/pricing'、'/phan-mem-order-nha-hang'），
- * x-default 指向默认语言，与 middleware 的 locale 协商一致。
- * 约定：默认语言 en 裸路径（/pricing），其余语言带前缀（/ja/pricing），全量无尾斜杠（根 / 除外）。
- */
+// 生成通用页 canonical + hreflang 标签所需的 alternates。
+// 默认语言 en 裸路径（/pricing），其余语言带前缀（/ja/pricing），全量无尾斜杠（根 / 除外）。
 export function buildAlternates(locale: string, path: string) {
   const normalized = normalizeSeoPath(path);
   const canonical = absoluteWebsiteUrl(toLocalizedPath(locale, normalized));
@@ -45,10 +43,6 @@ export function buildAlternates(locale: string, path: string) {
   };
 }
 
-/**
- * 页面级 metadata 统一构造：title / description / canonical+hreflang / OG。
- * openGraph 只覆盖本页字段，images 等其余字段由 layout 默认值合并保留。
- */
 export function buildPageMetadata(
   locale: string,
   path: string,
@@ -80,10 +74,59 @@ export function buildPageMetadata(
   };
 }
 
-/**
- * 博客文章的 canonical + hreflang：各语言可用不同 slug（日文罗马字本地化）。
- * contentKey 为稳定翻译组 ID（历史越南语 slug）；未知文章回退为各语言共用同一 slug。
- */
+// 营销落地页的 canonical + hreflang：各语言使用各自本地化 slug，绝不指向跨语言 301 页。
+export function buildLandingAlternates(locale: string, slugOrKey: string) {
+  const contentKey: LandingSlug | null = resolveLandingContentKey(slugOrKey);
+  if (!contentKey) {
+    return buildAlternates(locale, `/${slugOrKey}`);
+  }
+  const canonicalPath = toLocalizedPath(locale, `/${getLandingSlugForLocale(contentKey, locale)}`);
+  const canonical = absoluteWebsiteUrl(canonicalPath);
+  const languages: Record<string, string> = {};
+  for (const code of LOCALES) {
+    const localizedSlug = getLandingSlugForLocale(contentKey, code);
+    languages[code] = absoluteWebsiteUrl(toLocalizedPath(code, `/${localizedSlug}`));
+  }
+  languages['x-default'] = absoluteWebsiteUrl(
+    toLocalizedPath(DEFAULT_LOCALE, `/${getLandingSlugForLocale(contentKey, DEFAULT_LOCALE)}`),
+  );
+  return { canonical, languages };
+}
+
+export function buildLandingPageMetadata(
+  locale: string,
+  contentKey: LandingSlug,
+  title: string,
+  description: string,
+) {
+  const publicSlug = getLandingSlugForLocale(contentKey, locale);
+  const path = `/${publicSlug}`;
+  return {
+    title,
+    description,
+    alternates: buildLandingAlternates(locale, contentKey),
+    openGraph: {
+      title,
+      description,
+      url: absoluteWebsiteUrl(toLocalizedPath(locale, path)),
+      images: [
+        {
+          url: absoluteWebsiteUrl('/brand/og-default.png'),
+          width: 1200,
+          height: 630,
+          alt: 'TaoMenu',
+        },
+      ],
+    },
+    twitter: {
+      title,
+      description,
+      images: [absoluteWebsiteUrl('/brand/og-default.png')],
+    },
+  };
+}
+
+// 博客文章的 canonical + hreflang：各语言使用各自本地化 slug。
 export function buildBlogAlternates(locale: string, slug: string) {
   const contentKey = resolveBlogContentKey(slug) ?? slug;
   const canonicalPath = toLocalizedPath(

@@ -1,7 +1,13 @@
 import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+
+dayjs.extend(utc);
 
 export function formatDate(value: string): string {
-  const parsed = dayjs(value);
+  if (!value) {
+    return value;
+  }
+  const parsed = dayjs.utc(value);
   if (!parsed.isValid()) {
     return value;
   }

@@ -94,6 +94,24 @@ Chủ quán và nhân viên chỉ cần sử dụng chính chiếc điện tho�
 
 Ứng dụng công nghệ cho nhà hàng không đồng nghĩa với việc phải mua sắm máy móc đắt đỏ hay làm phức tạp hóa khâu thu ngân. Bắt đầu với **Order bằng QR và thanh toán tại quầy** là bước đi thông minh, tiết kiệm chi phí và giải phóng sức lao động cho đội ngũ của bạn ngay hôm nay.
 
+---
+
+## Câu hỏi thường gặp
+
+### Khách quét QR gọi món mà không thanh toán trước thì làm sao tránh khách lạ ngoài quán đặt đơn ảo?
+
+Mỗi bàn có mã QR riêng chỉ dán tại bàn ăn trong quán; với đơn mang đi lần đầu hoặc đơn số lượng lớn, nhân viên thấy đơn báo trên điện thoại có thể xác nhận nhanh với khách tại bàn/quầy trước khi bấm Nhận đơn cho bếp làm.
+
+### Quán dán sẵn mã VietQR ngân hàng của chủ quán ở quầy thu ngân để kết hợp được không?
+
+Cực kỳ phù hợp. TaoMenu tính sẵn tổng tiền chuẩn xác từng bàn trên điện thoại nhân viên; khách chỉ cần quét mã VietQR ngân hàng sẵn có của quán để chuyển khoản đúng số tiền đó với phí trung gian 0%.
+
+### Khi khách ăn xong muốn biết tổng tiền ngay tại bàn trước khi ra quầy thì xem ở đâu?
+
+Tổng tiền tạm tính luôn hiển thị minh bạch trên trang đơn hàng trong điện thoại của khách, và khách có thể bấm nút Yêu cầu thanh toán để nhân viên hỗ trợ ngay.
+
+---
+
 👉 Xem thêm:
 - [Phần mềm order nhà hàng trên điện thoại](/vi/phan-mem-order-tren-dien-thoai)
 - [Cách tạo menu QR cho quán ăn](/vi/menu-qr-cho-quan-an)

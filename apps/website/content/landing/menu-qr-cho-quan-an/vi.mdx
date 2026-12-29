@@ -1,34 +1,43 @@
-## Tạo menu QR trong vài bước
+## Cách tạo menu quán ăn & menu điện tử quán cafe trong 5 phút
 
-1. **Tạo menu**: nhập món bằng tay (miễn phí), hoặc chụp ảnh thực đơn giấy để AI tạo bản nháp (Pro).
-2. **Tạo mã QR**: mã bàn cho từng bàn, hoặc một mã lấy món chung cho quán mang đi.
-3. **In hoặc chia sẻ**: in trang A4 dán lên bàn, hoặc gửi link qua Zalo, Facebook Messenger.
-4. **Khách quét và gọi món** ngay trong trình duyệt — không cần tải app.
+Không cần thuê thiết kế website hay mua máy tính bảng đặt bàn. Bạn có thể tự **tạo menu QR** hoàn chỉnh ngay trên chiếc điện thoại đang dùng theo 4 bước:
+
+1. **Tạo tài khoản và danh mục món**: đăng nhập miễn phí trên điện thoại, chia nhóm rõ ràng như *Món chính / Phở & Bún*, *Cà phê & Trà trái cây*, *Topping thêm*.
+2. **Nhập món thủ công hoặc chụp ảnh thực đơn giấy bằng AI**: gõ trực tiếp tên món và giá, hoặc chụp ảnh/tải file PDF cuốn thực đơn giấy sẵn có để AI trích xuất thành bản nháp (gói **Free** có sẵn **10 lượt nhập AI/tháng**, gói **Pro** 20 lượt).
+3. **Gắn nhóm tùy chọn (size, đường, đá, ghi chú)**: rất quan trọng khi làm **menu điện tử quán cafe** hoặc quán phở — khách tự tích chọn *ít đường, đá riêng, không hành, thêm quẩy (+5.000đ)* và thấy tổng tiền cập nhật tức thì.
+4. **Xuất bản và in mã QR**: tải trang mã bàn khổ A4 đã dàn sẵn để in dán lên từng bàn, hoặc in 1 mã lấy món chung đặt tại quầy thu ngân.
 
 <Screenshot
   src="/screenshots/nha-hang-pho-xua/menu.webp"
-  caption="Menu điện tử mở ngay khi khách quét mã — có hình ảnh, mô tả và giá."
+  caption="Menu điện tử mở ngay trong trình duyệt khi khách quét mã — hình ảnh rõ nét, giá minh bạch, không cần cài ứng dụng."
 />
 
-Mã QR cố định cho từng bàn: in một lần, dùng lâu dài; đổi tên bàn không làm thay đổi mã.
+## So sánh thực đơn giấy, mã QR file ảnh/PDF và Menu QR tương tác
+
+Nhiều chủ quán từng thử tạo mã QR trỏ về ảnh chụp thực đơn trên Google Drive nhưng khách rất ngại quét vì tải chậm và chữ li ti. Bảng dưới đây giúp bạn thấy rõ sự khác biệt trước khi triển khai:
+
+| Tiêu chí thực tế | Thực đơn giấy ép plastic | Mã QR mở ảnh / PDF tĩnh | Menu QR tương tác (TaoMenu) |
+|---|---|---|---|
+| **Tốc độ mở bằng 4G** | Không cần mạng | Chậm (file 5–15 MB, phải phóng to thu nhỏ) | **Mở trong ~1 giây**, chữ tự co giãn vừa màn hình |
+| **Đổi giá, thêm món theo mùa** | Phải thiết kế và in lại toàn bộ | Phải sửa file gốc rồi tải đè link | **Sửa trên điện thoại 10 giây**, giữ nguyên mã QR cũ |
+| **Báo hết món (Sold out)** | Nhân viên phải ra xin lỗi khách | Không báo được trên file ảnh | **Gạt công tắc 1 chạm**, món hết tự chuyển xám |
+| **Gửi order & tùy chọn món** | Nhân viên đứng chờ ghi giấy | Khách xem xong vẫn phải vẫy gọi người ghi | **Khách tự chọn size/đường/đá và bấm gửi đơn** |
+| **Đón khách nước ngoài** | Chỉ in được 1–2 thứ tiếng chật chội | Phải tách nhiều mã QR gây rối | **Tự hiển thị theo ngôn ngữ khách chọn** (Free 2, Pro 5) |
 
 <Screenshot
   src="/screenshots/nha-hang-pho-xua/qr-tables.webp"
-  caption="Mỗi bàn một mã QR riêng — in trang A4 dán lên bàn là dùng được."
+  caption="Mã QR cố định cho từng bàn — in một lần dùng lâu dài, đổi giá hay đổi tên bàn không bao giờ làm hỏng mã đã dán."
 />
 
-## Ai nên dùng
+## Kinh nghiệm triển khai thực tế cho quán ăn và quán cafe
 
-- Quán đang in lại thực đơn giấy mỗi khi đổi giá hay hết món.
-- Quán muốn khách tự xem hình ảnh, mô tả món và gọi món không cần hỏi nhân viên.
-- Quán đón khách nước ngoài — menu QR hiển thị theo ngôn ngữ khách chọn, xem thêm [menu đa ngôn ngữ](/menu-da-ngon-ngu).
+- **Với quán ăn gia đình, quán phở, quán nhậu (ăn tại bàn)**: tạo mã riêng cho từng bàn (*Bàn 1, Bàn 2, Tầng 2 - Bàn 5*). Khi khách quét mã gọi món hoặc bấm [gọi nhân viên bằng mã QR](/goi-nhan-vien-bang-ma-qr), điện thoại nhân viên hiện chính xác số bàn. Ăn xong khách vẫn trả tiền mặt hoặc quét VietQR ngân hàng của chủ quán tại quầy.
+- **Với menu điện tử quán cafe, trà sữa, tiệm bánh mang đi**: nếu khách gọi và thanh toán ngay ở quầy, bạn chỉ cần đặt **1 mã QR lấy món chung** tại quầy pha chế. Mỗi đơn sẽ tự nhận số thứ tự trong ngày (#01, #02…), xem thêm mô hình [phần mềm order quán cafe takeaway](/phan-mem-order-quan-cafe-takeaway).
+- **Với quán ở khu phố du lịch**: bật thêm tiếng Anh ngay trong gói Free (hoặc tối đa 5 ngôn ngữ với gói Pro) theo hướng dẫn [menu đa ngôn ngữ cho nhà hàng](/menu-da-ngon-ngu) để khách Tây tự xem ảnh và đặt món.
 
-## Lưu ý
+## Lưu ý trung thực về phạm vi sản phẩm
 
-- Menu QR thay cho **thực đơn giấy**, không phải website quảng cáo hay đặt món giao hàng.
-- Bản nháp AI (từ ảnh/PDF) luôn cần bạn rà soát trước khi đăng; TaoMenu không tự đưa nội dung lên menu.
-- Gói miễn phí gồm ngôn ngữ gốc cộng thêm 1; Pro hỗ trợ tối đa 5 ngôn ngữ trên cùng một menu.
+- Mọi bản nháp tạo bằng AI (từ ảnh chụp menu hoặc dịch thuật) **luôn cần chủ quán kiểm tra và xác nhận** trước khi xuất bản lên thực đơn chính thức.
+- TaoMenu thay thế cuốn thực đơn giấy và sổ ghi order, **không phải** sàn giao đồ ăn và không thu phí hoa hồng trên doanh thu của quán.
 
-## Free hay Pro
-
-Tạo menu bằng tay miễn phí. Nâng cấp Pro để chụp ảnh menu nhập nhanh, dùng mẫu QR cao cấp và mở nhiều ngôn ngữ. Xem [bảng giá](/pricing).
+Xem chi tiết hướng dẫn từng bước tại bài viết [cách tạo menu QR cho nhà hàng trong 5 phút](/blog/cach-tao-menu-qr-cho-nha-hang) hoặc đối chiếu quyền lợi Free và Pro tại [bảng giá](/pricing).

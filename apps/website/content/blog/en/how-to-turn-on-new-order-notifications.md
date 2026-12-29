@@ -1,6 +1,6 @@
 ---
 title: "How to Turn On New-Order Notifications in TaoMenu on Android and iPhone"
-slug: "cach-bat-thong-bao-don-moi"
+slug: "how-to-turn-on-new-order-notifications"
 summary: "When a customer scans the QR code and places an order, TaoMenu can alert the owner's and staff's phones, even when the screen is locked. This guide covers the steps for Android and iPhone, how to set up staff devices, and what to check if notifications don't arrive. Setup takes about two minutes."
 status: published
 publishedAt: "2026-12-18T03:00:00.000Z"
@@ -14,7 +14,7 @@ keywords:
   - "QR ordering new order alert"
   - "restaurant order push notification"
   - "iPhone web push add to home screen"
-seoTitle: "Turn On TaoMenu New-Order Notifications on Android and iPhone"
+seoTitle: "Enable TaoMenu New-Order Push Alerts on Android & iPhone"
 seoDescription: "Set up TaoMenu new-order notifications on your order-taking phone in two minutes. Android works straight from Chrome, iPhone needs Add to Home Screen first. Includes staff device setup and a checklist for missing notifications."
 ---
 # How to Turn On New-Order Notifications in TaoMenu on Android and iPhone

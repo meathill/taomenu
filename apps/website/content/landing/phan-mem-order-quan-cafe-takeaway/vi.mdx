@@ -1,30 +1,40 @@
-## Giờ cao điểm, quầy pickup rối như tơ vò
+## Menu điện tử quán cafe takeaway: hết ùn tắc quầy pha chế giờ đi làm
 
-Buổi sáng và giờ nghỉ trưa, quán cà phê takeaway luôn trong cảnh khách xếp hàng chờ pha chế, nhân viên vừa pha vừa phải ghi nhớ từng ly: ly nào ít đường, ly nào nhiều đá. Phần mềm order quán cafe takeaway giúp khách tự chọn món và tùy chỉnh ngay trên điện thoại, order về thẳng danh sách pha chế — nhân viên chỉ việc làm theo, hết nhầm lẫn.
+Từ 7h30 đến 9h00 sáng và 12h00 đến 13h30 trưa, quầy cà phê và trà sữa mang đi luôn chịu áp lực kép: khách vội đi làm đứng xếp hàng sốt ruột, còn barista vừa xay pha vừa phải hỏi đi hỏi lại từng người *"ít đường hay bình thường, đá chung hay đá riêng, có thêm kem muối hay trân châu trắng không?"*. Chỉ cần nghe nhầm một ly sữa tươi thành sữa đặc là quán phải pha đền ly mới.
+
+Khi tạo **menu điện tử quán cafe** trên TaoMenu và dán mã QR tại quầy:
 
 <Screenshot
   src="/screenshots/ca-phe-nhanh-corner/menu.webp"
-  caption="Khách quét mã tại quầy, chọn cà phê hay trà sữa rồi tự điều chỉnh theo ý mình."
+  caption="Menu điện tử quán cafe mở ngay trên trình duyệt — khách đang đứng chờ từ xa cũng quét chọn món trước được."
 />
 
-## Đường, đá, sữa — khách tự chọn, không cần nói
+## Ma trận tùy chọn đường, đá, sữa & topping chuẩn quầy pha chế
 
-"Ít đường, nhiều đá, sữa tươi" — thay vì phải hét to cho nhân viên nghe giữa quán ồn ào, khách chọn từng mục ngay trên màn hình. Quán còn bán được thêm topping: trân châu, thạch trái cây, pudding với giá riêng.
+Bạn hoàn toàn chủ động thiết kế các nhóm tùy chọn cho từng dòng đồ uống (cà phê máy, trà trái cây, trà sữa, đá xay):
+
+| Nhóm tùy chọn | Kiểu chọn | Ví dụ cấu hình thực tế tại quán cafe |
+|---|---|---|
+| **Kích cỡ ly (Size)** | Bắt buộc chọn 1 | Size M (giá gốc) · Size L (+8.000đ) |
+| **Độ ngọt (Đường)** | Bắt buộc chọn 1 | Không đường (0%) · Ít ngọt (30%) · Vừa (70%) · Bình thường (100%) |
+| **Mức đá** | Bắt buộc chọn 1 | Đá chung bình thường · Ít đá · Đá để riêng bịch ngoài |
+| **Nâng cấp nền sữa / cà phê** | Tùy chọn | Đổi sữa yến mạch Oatside (+12.000đ) · Thêm 1 shot Espresso (+10.000đ) |
+| **Topping ăn kèm** | Chọn nhiều | Trân châu trắng (+7.000đ) · Kem phô mai muối biển (+10.000đ) · Thạch sương sáo (+5.000đ) |
 
 <Screenshot
   src="/screenshots/ca-phe-nhanh-corner/modifiers.webp"
-  caption="Chọn đường, đá và sữa ngay trên điện thoại — nhân viên nhận order đúng theo lựa chọn."
+  caption="Khách tự chạm chọn mức đường, đá và topping — tổng tiền ly nước tự cộng chính xác trước khi gửi đơn."
 />
 
-## Số lấy món, khách xem được tiến trình
+## Quy trình ra món không cần máy POS hay máy in tem dán ly
 
-Mỗi order nhận số thứ tự trong ngày; khách vừa chờ vừa xem trạng thái trên điện thoại. Giờ cao điểm, người đến đúng lúc ly pha xong là cầm đi ngay — quầy không còn cảnh túm tụm hỏi "ly của tôi đâu?".
+- **Số lấy món ngắn gọn (#01, #02…)**: đơn gửi xong, khách nhận ngay số thứ tự trong ngày trên màn hình điện thoại; barista chỉ cần dùng bút lông ghi nhanh **#08** lên thân ly rồi pha theo đúng công thức hiển thị trên điện thoại đặt cạnh máy pha.
+- **Đón khách Tây gọi đặc sản cà phê Việt**: bật thêm tiếng Anh, Hàn, Nhật trên [menu đa ngôn ngữ](/menu-da-ngon-ngu) kèm mô tả ngắn cho *Cà phê muối, Bạc xỉu, Cà phê trứng* để du khách tự tin gọi món.
+- **Thu tiền mặt hoặc VietQR ngay tại quầy**: giữ trọn 100% doanh thu từng ly nước theo hướng dẫn [order bằng QR nhưng thanh toán tại quầy](/blog/order-bang-qr-thanh-toan-tai-quay).
 
 <Screenshot
   src="/screenshots/ca-phe-nhanh-corner/order.webp"
-  caption="Số lấy món và trạng thái hiện trên điện thoại — đúng giờ là đến lấy, không phải đứng chờ."
+  caption="Khách theo dõi trạng thái pha chế theo số thứ tự trên điện thoại — ly xong mới bước lên quầy nhận, mặt tiền quán luôn thông thoáng."
 />
 
-## Bắt đầu miễn phí, chỉ cần một chiếc điện thoại
-
-Tạo menu, dán mã QR ở quầy và nhận order đầu tiên ngay hôm nay. Không cần POS, không cần máy in, khách không cần tải app. Xem [bảng giá](/pricing) để so sánh bản Free và Pro.
+ Tìm hiểu thêm khái niệm tổng quan tại [menu điện tử là gì](/blog/menu-dien-tu-la-gi), cách tự [tạo menu QR cho quán ăn & cafe](/menu-qr-cho-quan-an), hoặc xem các gói Free và Pro tại [bảng giá](/pricing).

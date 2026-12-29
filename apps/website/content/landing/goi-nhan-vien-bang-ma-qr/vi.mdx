@@ -1,20 +1,34 @@
-## Cách hoạt động
+## Cách hoạt động: biến mã QR trên bàn thành nút gọi phục vụ & xin thanh toán
 
-1. **Khách quét mã QR** trên bàn — mã này là mã order của bàn đó.
-2. **Khách chọn "Gọi phục vụ" hoặc "Yêu cầu thanh toán"** trên trang menu.
-3. **Yêu cầu hiện ngay trên điện thoại nhân viên** kèm số bàn và lời nhắn.
-4. **Nhân viên xử lý** và xác nhận; khách thấy trạng thái ngay trên màn hình.
+Trong quán ăn đông khách, quán sân vườn rộng hoặc quán 2–3 tầng, khách thường phải ngoái cổ vẫy tay nhiều lần mới gọi được người tính tiền, còn nhân viên thì mỏi chân chạy lên chạy xuống chỉ để hỏi "bàn mình cần gì ạ?". Tính năng **gọi nhân viên bằng mã QR** tích hợp sẵn ngay trên trang thực đơn bàn của TaoMenu:
 
-## Ai nên dùng
+1. **Khách quét mã QR đang dán trên bàn**: chính là tờ mã QR dùng để xem thực đơn và đặt món, không cần dán thêm mã thứ hai.
+2. **Chạm "Gọi phục vụ" hoặc "Yêu cầu thanh toán"**: hai nút thao tác nằm rõ ràng ngay trên màn hình theo dõi bàn ăn của khách.
+3. **Tín hiệu báo tức thì trên điện thoại nhân viên**: thẻ yêu cầu bật lên ở đầu hàng đợi kèm **số bàn chính xác**, âm báo và thông báo Push (khi đã cài PWA).
+4. **Nhân viên chuẩn bị sẵn trước khi tới bàn**: thấy bàn 6 bấm *Yêu cầu thanh toán*, thu ngân kiểm luôn tổng bill trên điện thoại hoặc cầm sẵn mã VietQR / tiền lẻ ra bàn trong một lượt đi duy nhất.
 
-- Quán đông khách, khách phải vẫy tay mãi mới gọi được nhân viên.
-- Quán có khách nước ngoài khó gọi nhân viên bằng lời — xem thêm [menu đa ngôn ngữ](/menu-da-ngon-ngu).
-- Quán muốn giảm bước chân của nhân viên: gộp yêu cầu thay vì đi lại từng bàn.
+<Screenshot
+  src="/screenshots/nha-hang-pho-xua/staff.webp"
+  caption="Yêu cầu gọi phục vụ và thanh toán từ bàn hiện rõ cùng hàng đợi đơn hàng trên điện thoại nhân viên."
+/>
 
-## Lưu ý
+## Vì sao tiện và tiết kiệm hơn chuông bấm không dây đặt bàn?
 
-- Đây là tính năng **miễn phí** cốt lõi, không giới hạn trong bản Free.
-- Yêu cầu là chữ viết: nhân viên đọc rõ ràng, không lo nghe nhầm.
-- Nếu cần, nhân viên vẫn đến tận bàn để xử lý; yêu cầu chỉ là tín hiệu báo.
+Nhiều nhà hàng từng chi vài triệu đồng mua bộ chuông bấm không dây dán lên từng bàn nhưng chỉ sau vài tháng đã gặp phiền toái: chuông dính nước súp hỏng mạch, hết pin đồng loạt không biết, khách bấm nhưng màn hình LED ở quầy bị khuất không ai nhìn thấy.
 
-Ghép với [phần mềm order nhà hàng](/phan-mem-order-nha-hang) để có một quy trình phục vụ khép kín từ gọi món đến thanh toán.
+- **Chi phí thiết bị 0 đồng, không lo hết pin**: tờ mã QR in giấy ép nhựa hoặc đế mica trên bàn hoạt động bền bỉ năm này qua năm khác.
+- **Phân biệt rõ "gọi hỗ trợ" và "gọi tính tiền"**: chuông bấm thông thường chỉ kêu "đinh đong" khiến nhân viên phải chạy tới hỏi rồi lại chạy ngược về quầy lấy hóa đơn; với TaoMenu, nhân viên biết trước khách muốn tính tiền để xử lý gọn trong 1 lượt.
+- **Thân thiện tuyệt đối với khách nước ngoài**: du khách không biết gọi *"Em ơi tính tiền!"* bằng tiếng Việt chỉ cần bấm nút thanh toán theo ngôn ngữ trên máy họ — rất hợp khi đi kèm [menu đa ngôn ngữ](/menu-da-ngon-ngu).
+
+<Screenshot
+  src="/screenshots/nha-hang-pho-xua/payment.webp"
+  caption="Nhân viên kiểm tra tổng tiền và xác nhận thanh toán tiền mặt hoặc VietQR ngay trên điện thoại."
+/>
+
+## Lưu ý vận hành thực tế tại quán
+
+- **Miễn phí 100% trong gói Free**: cả gọi phục vụ lẫn yêu cầu thanh toán đều là tính năng cốt lõi miễn phí, không bị khóa sau tường thu phí.
+- **Đồng bộ trạng thái giữa nhiều nhân viên**: khi một bạn chạy bàn bấm xác nhận đã tiếp nhận yêu cầu trên điện thoại, các máy khác thấy ngay để không xảy ra cảnh 2–3 người cùng chạy tới một bàn.
+- **Bật thông báo cho máy bỏ túi**: xem hướng dẫn [cách bật thông báo đơn mới trên Android và iPhone](/blog/cach-bat-thong-bao-don-moi) để nhân viên nhận rung báo ngay cả khi đang khóa màn hình.
+
+Kết hợp trọn bộ với [phần mềm order nhà hàng](/phan-mem-order-nha-hang) và mô hình [order bằng QR nhưng thanh toán tại quầy](/blog/order-bang-qr-thanh-toan-tai-quay), hoặc xem chi tiết các gói tại [bảng giá](/pricing).

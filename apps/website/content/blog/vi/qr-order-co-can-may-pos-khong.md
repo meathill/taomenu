@@ -83,6 +83,24 @@ Bạn chỉ nên cân nhắc đầu tư hệ thống POS phần cứng chuyên d
 
 Nếu bạn là quán ăn độc lập, quán ăn sáng, quán phở, bún chả hay quán cafe nhỏ — giải pháp QR order trên điện thoại là lựa chọn vừa vặn, hiệu quả và kinh tế nhất.
 
+---
+
+## Câu hỏi thường gặp
+
+### Không có máy POS thì cuối ngày chủ quán xem lại các đơn đã bán ở đâu?
+
+Toàn bộ đơn hàng theo bàn và đơn lấy tại quầy đều được lưu theo thời gian thực trên tài khoản quản lý của chủ quán; bạn mở điện thoại ở nhà cũng xem được số đơn và tổng doanh thu từng ngày.
+
+### Nhân viên dùng điện thoại cá nhân nhận đơn thì có sợ sửa nhầm giá thực đơn không?
+
+Không. Chế độ Máy nhân viên (ghép bằng mã 8 chữ số) chỉ cấp quyền nhận đơn, cập nhật tiến độ món và ghi nhận thu tiền, không có quyền tự ý xóa món hay sửa bảng giá của chủ quán.
+
+### Quán muốn đặt cố định một chiếc máy tính bảng cũ ở quầy thu ngân thay máy POS được không?
+
+Rất tốt. Bất kỳ chiếc iPad hoặc máy tính bảng Android cũ nào mở trình duyệt đều dùng làm màn hình trung tâm nhận đơn cực mượt mà không tốn tiền mua phần cứng POS độc quyền.
+
+---
+
 👉 Xem thêm:
 - [Phần mềm order nhà hàng trên điện thoại](/vi/phan-mem-order-tren-dien-thoai)
 - [Quán ăn nhỏ có thực sự cần máy POS không?](/vi/blog/quan-an-nho-co-can-may-pos-khong)

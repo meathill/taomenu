@@ -1,6 +1,6 @@
 ---
 title: "QR Ordering with Counter Checkout: The Practical Guide for Small Restaurants"
-slug: "order-bang-qr-thanh-toan-tai-quay"
+slug: "qr-ordering-counter-checkout"
 summary: "Allow customers to scan a QR code, browse the menu, and place orders directly from their tables while keeping your existing cash, card, or counter payment workflow."
 status: published
 publishedAt: "2026-08-26T08:00:00.000Z"
@@ -14,7 +14,7 @@ keywords:
   - "scan QR to order food"
   - "table ordering without POS"
   - "small restaurant order management"
-seoTitle: "QR Ordering with Counter Checkout: Practical Guide for Small Restaurants"
+seoTitle: "QR Ordering with Counter Checkout: Keep Cash & Direct Payments"
 seoDescription: "Discover how small restaurants can implement table QR ordering while keeping traditional cash or card counter checkout without expensive POS hardware."
 ---
 
@@ -92,7 +92,25 @@ You and your staff only need standard smartphones. Everything from receiving inc
 
 Modernizing your restaurant does not require buying expensive machines or adding payment complexity. Starting with **QR code ordering and counter checkout** is the smartest, most budget-friendly way to streamline service today.
 
+---
+
+## Frequently asked questions
+
+### How do we prevent accidental or fake orders when online prepayment is turned off?
+
+Table QR codes stay physically inside your dining room, and every incoming ticket starts in a Pending state so staff can glance at the table or counter before tapping Accept to start kitchen prep.
+
+### Can we use our existing bank QR stand, Zelle, Venmo, or card reader at the counter?
+
+Yes. TaoMenu calculates the exact table or pickup total on your staff phone, and you collect payment through whichever cash or direct transfer method you already trust—with 0% platform fees.
+
+### Can guests check their running bill total before walking to the counter?
+
+Yes. Guests see transparent item prices, modifier add-ons, and their order total directly on their mobile browser confirmation screen.
+
+---
+
 👉 Learn more:
-- [Mobile-First Restaurant Ordering Software](/phan-mem-order-tren-dien-thoai)
-- [Create Free QR Menu for Restaurants](/menu-qr-cho-quan-an)
+- [Mobile-First Restaurant Ordering Software](/phone-ordering-software)
+- [Create Free QR Menu for Restaurants](/qr-menu-for-restaurants)
 - [Pricing & Plans](/pricing)
