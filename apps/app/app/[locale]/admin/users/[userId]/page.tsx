@@ -3,6 +3,11 @@ import { formatCurrency } from '@taomenu/shared';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
+import {
+  ADMIN_TABLE_CELL as CELL,
+  formatAdminDate as formatDate,
+  ADMIN_TABLE_NUM_CELL as NUM_CELL,
+} from '@/lib/admin-format';
 import { getDb } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -14,13 +19,6 @@ type UserDetailPageProps = {
 export async function generateMetadata() {
   const t = await getTranslations('admin');
   return { title: t('userDetail') };
-}
-
-const CELL = 'px-3 py-3 align-top';
-const NUM_CELL = 'px-3 py-3 align-top text-right tabular-nums';
-
-function formatDate(value: Date, locale: string): string {
-  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(value);
 }
 
 export default async function AdminUserDetailPage({ params }: UserDetailPageProps) {

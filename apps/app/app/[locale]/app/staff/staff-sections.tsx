@@ -1,7 +1,6 @@
 'use client';
 
 import { CopyIcon, DeviceMobileIcon, ShieldCheckIcon, TrashIcon } from '@phosphor-icons/react';
-import { formatCurrency } from '@taomenu/shared';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/components/button';
 import { QrImage } from '@/components/qr-image';

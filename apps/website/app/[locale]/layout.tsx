@@ -1,4 +1,4 @@
-import { APP_NAME, DEFAULT_LOCALE, LOCALES } from '@taomenu/shared';
+import { APP_NAME, DEFAULT_LOCALE } from '@taomenu/shared';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';

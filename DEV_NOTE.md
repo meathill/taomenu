@@ -209,7 +209,7 @@
 
 - 交互重构：`menu-editor.tsx:397` 拆出 `menu-category-drawer.tsx:157` / `menu-item-drawer.tsx:272` / `menu-modifier-draft.ts:176` 等抽屉，表单走 `field-switch.tsx:28` 与 `responsive-drawer.tsx:60`；加载态统一骨架屏 `menu-editor-skeleton.tsx:60` / `customer-menu-skeleton.tsx:52`。
 - 保存语义：规格组整组一次保存 `packages/db/src/repositories/modifier-save.ts:124`，`pending` 态在 `menu-modifier-draft.ts:176` 聚合后提交，避免逐项写库。
-- 多语言：`menu-modifier-translations.tsx:144` / `menu-translation-panel.tsx:313` 按 `stores.baseLocale` 分级，FREE 单语言硬限仍在 `validateMenuForPublish`。
+- 多语言：`menu-modifier-translations.tsx:144` / `menu-translation-panel.tsx:313` 按 `stores.baseLocale` 分级，语言数量上限统一由 `validateMenuForPublish` / `isMenuLocaleAllowed` 校验（2026-11-14 起 Free 放宽至 `maxMenuLocales=2`）。
 - 样式收敛：工具条/表单按钮统一 `outline/default`，列表行保持 `ghost sm`。
 
 ## 营销站 CMS 博客（2026-08-24）
@@ -225,7 +225,7 @@
 
 ## 博客多语言内容与 CMS 发布管线（2026-08-26）
 
-- 内容库：保存在 `apps/website/content/blog/{vi,en,zh,ja}/*.md`，共 8 大核心主题 × 4 种语言 = 32 篇 Markdown 源文件（版本受 Git 追踪保护）。
+- 内容库：保存在 `apps/website/content/blog/{vi,en,zh,ja}/*.md`，最初 8 大核心主题 × 4 种语言 = 32 篇（2026-12 新增通知教程后为 9 主题 × 4 语言 = 36 篇）Markdown 源文件（版本受 Git 追踪保护）。
 - 同步脚本：`scripts/sync-cms-articles.ts`（命令 `pnpm blog:sync` 写入 / `pnpm blog:check` 预检），自动解析 Frontmatter 并通过 Cloudflare D1 批量 Upsert（`site=taomenu`, `locale`, `slug` 唯一索引）将文章发布到 `muicv` CMS 的 `articles` 集合。
 - 映射规则：本地 `vi` → CMS `vi`，`en` → `en`，`zh` → `zh-CN`，`ja` → `ja`；`status: 'published'` 自动生效。
 - 测试覆盖：`apps/website/lib/sync-cms-articles.test.ts` 确保 32 篇 Markdown 结构合规、Slug 在 4 语言中严格对齐。
@@ -313,7 +313,7 @@
 
 - 现象：已有菜单的门店上传另一种语言的菜单照片，识别完成后因 `LOCALE_MISMATCH` 无法写入草稿，但仍扣掉了每月额度；额度文案加载前先闪出 `0 / 20`。
 - AI Worker 识别后用 `resolveMenuImportTargetLocale` 判断：语言不一致且已有分类时，调用 MiMo `translateMenu` 把整份识别结果翻译成门店主语言（`apps/ai/src/import-translation.ts`），结构与价格不变，漏翻条目保留原文；`saveMenuImportResult` 的 `originalOutput` 把原文按下标存进每条建议的 `original`。
-- 写入草稿（`applyMenuImport`）：译文写主语言；若原文语言属于支持的菜单语言、且 `assertLocaleAllowed` 通过（Pro 最多 5 种，Free 只有 1 种），原文另写一份翻译行（`source: 'ai'`），否则只保留译文。逻辑在 `menu-import-original.ts`。旧的未翻译草稿仍会提示重新识别。
+- 写入草稿（`applyMenuImport`）：译文写主语言；若原文语言属于支持的菜单语言、且 `assertLocaleAllowed` 通过（Pro 最多 5 种，Free 自 `b1c63ff` 起为基础语言 + 1 种共 2 种），原文另写一份翻译行（`source: 'ai'`），否则只保留译文。逻辑在 `menu-import-original.ts`。旧的未翻译草稿仍会提示重新识别。
 - 额度：`getMenuImportUsage` 不再统计 `failed` 的导入；翻译后所有成功的导入都能写入，不再出现"扣了额度却用不了"。
 - 前端：额度在接口返回前不显示、开始按钮禁用；审核列表在分类/菜品名下显示"原文：…"，顶部提示已从 X 翻译成 Y（Pro / Free 文案不同）。
 
@@ -329,6 +329,25 @@
 - 额度：放弃本身不产生额度；还没识别过就放弃（`cancelled` 且 `completedAt` 为空）不计入。已经识别出结果再放弃的仍计入，避免反复识别再放弃白用额度。
 - `getLatestMenuImport` 先调用 `retireUnappliableMenuImport`：已有分类、建议语言与主语言不同、且没有原文（修复前的草稿）时，标记为 `failed` + `LOCALE_MISMATCH`（失败不占额度，相当于退还），该状态不可重试（源文件已删），面板直接显示上传入口。GET 接口改为先读草稿再统计额度。
 - 前端：审核区始终有「放弃并重新识别」；草稿无法写入时按钮放在提示框里并突出显示；排队中和上传后未开始（draft）也能放弃；cancelled 状态显示上传入口。
+
+## Free 多语言放开、AI 翻译防退化与前台唤醒（2026-11-14～11-20）
+
+- **Free 开放第 2 种菜单语言与 AI 翻译**：Free `maxMenuLocales` 由 1 放宽到 2（基础语言 + 1 种），并开放每月 `FREE_AI_TRANSLATIONS_PER_MONTH`（10 次）整单 AI 翻译；第 3 种语言才弹 Pro 付费墙。跨语言照片导入时若门店尚有语言名额，自动保留原文作为第二语言译文。
+- **MiMo 翻译防原样回吐**：MiMo 在输入输出同名 `name` 字段且 `vi → en` 时会把越南菜名原样写回。提示词改为显式传入源/目标语言全称、输入字段改名 `sourceName`，并要求本地特色菜名附目标语言释义；若返回字段几乎全部与原文相同，直接判定任务失败、不写草稿、不扣月度额度。
+- **顾客菜单去语言前缀与门店封面图**：产品 app 为 `localePrefix: 'never'`，带 `/zh/m/...` 等前缀的顾客菜单链接在 `middleware.ts` 统一 307 到去前缀路径并保留语言状态；`store_branding` 新增 `cover_image_key`（migration `0017_store_cover.sql`），店主可在设置页上传门店封面图并在顾客菜单页顶展示。
+- **前台轮询防后台节流**：浏览器会将后台标签页的 `setInterval` 节流到分钟级；老板端订单页与顾客订单状态页统一在 `visibilitychange`、`focus`、`pageshow` 时立即补拉，并用请求序号门控避免过期响应把列表闪空；老板端出现新单时触发金色高亮条与提示音。
+
+## Pro 年付、Pro+ 套餐与限时促销体系（2026-11-16）
+
+- **套餐与年付计费**：`PLAN_IDS` 扩展为 `free` / `pro` / `pro_plus`（`hasProEntitlements` 共享 Pro 功能权益，`isProPlusPlan` 区分 Google 地图与社交平台协助运营权益）。Pro 与 Pro+ 均支持月付/年付切换，年付统一按 `ANNUAL_MONTHS_CHARGED = 10` 个月计价用满 12 个月（UI 展示「赠送 2 个月」及约合月价，不展示折数）。
+- **Pro+ 升级与对接表单**：开通后在设置页解锁 `store_social_onboarding` 表单（migration `0018_pro_plus_onboarding.sql`，表未迁移时读接口优雅回落空对象；刚付款 webhook 尚未落库时凭 `stripePlanSubscriptionId` 亦允许提交）。已有 Pro 订阅升级 Pro+ 时调 `updatePlanSubscriptionPrice` 直接切换现有 Subscription Item 的 Price，避免重复创建订阅双扣款；Stripe 侧 Pro+ Product 须同步配置与 Pro 相同的 `tax_code`。
+- **限时促销时间窗**：集中定义于 `packages/shared/src/promos.ts`，统一按 `Asia/Ho_Chi_Minh` 当地日判定是否生效并计算倒计时。圣诞促销：Pro 月付享 30 天试用、年付挂 50% 优惠券（`STRIPE_PROMO_PRO_ANNUAL_COUPON_ID`，两者互斥且优惠券严禁挂月付）；Pro+ 早鸟期使用独立 Promo Price ID（等同 Pro 标价），截止日后新购自动切回正价 Price ID。
+
+## 可选菜品价格与 D1 表重建外键级联踩坑（2026-11-22）
+
+- **菜品不标价（时价 / 询问店员）**：`menu_items.price_amount` 与 `order_items` 行金额允许 `null`，顾客端显示「询问店员」并在购物车/下单提示中区分含未标价菜品的订单；存量 `0` 仍代表真实免费菜品，禁止自动转为 `null`。
+- **D1 表重建迁移踩坑（重要）**：SQLite 修改列 `NOT NULL` 约束必须重建表，但 **Cloudflare D1 强制启用外键且忽略 `PRAGMA foreign_keys = OFF`**，同时 `PRAGMA defer_foreign_keys = ON` **不会禁用 `ON DELETE CASCADE`**——直接 `DROP TABLE menu_items` 会级联清空 `menu_item_translations`、`modifier_groups`、`modifiers` 等所有子表数据！在 D1 重建带级联子表的父表时，必须遵循 migration `0019_optional_item_price.sql` 模式：先将所有依赖子表拷入无外键的 `__bak` 临时表 → 按「孙表 → 子表 → 父表」顺序 DROP → 创建新表结构 → 按「父表 → 子表 → 孙表」顺序恢复数据并删除备份表（由 `packages/db/src/optional-item-price-migration.test.ts` 验证）。
+- **Workers Observability 默认关闭**：三个 Worker（`app` / `website` / `ai`）的 `wrangler.jsonc` 统一设 `observability.enabled = false`，避免日常高频调用产生不必要的日志额度消耗；线上排障时再按需临时开启。
 
 ## Push 链路与终端配对决策（2026-12-26，#35–#40）
 

@@ -3,6 +3,7 @@
 import { toStoreCurrency } from '@taomenu/shared';
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { subscribeForegroundRefresh } from '@/lib/foreground-refresh';
 import { useSyncPoweredByVisibility } from '@/lib/powered-by-visibility';
 import {
   addToCart,
@@ -121,18 +122,12 @@ export function CustomerMenu({ tableToken, initialMenu = null }: CustomerMenuPro
   }, [loadMenu, menuLocale, refreshOrder]);
 
   useEffect(() => {
-    function onVisible() {
-      if (document.visibilityState === 'visible') void loadMenu();
-    }
-    function onPageShow() {
-      void loadMenu();
-    }
-    document.addEventListener('visibilitychange', onVisible);
-    window.addEventListener('pageshow', onPageShow);
-    return () => {
-      document.removeEventListener('visibilitychange', onVisible);
-      window.removeEventListener('pageshow', onPageShow);
-    };
+    return subscribeForegroundRefresh(
+      () => {
+        void loadMenu();
+      },
+      { shouldRefreshOnFocus: false },
+    );
   }, [loadMenu]);
 
   // 订单未结束时前台每 5 秒刷新；切回前台 / pageshow 时立刻再拉一次
@@ -142,24 +137,12 @@ export function CustomerMenu({ tableToken, initialMenu = null }: CustomerMenuPro
       return;
     }
     const token = order.publicToken;
-
-    function refreshIfVisible() {
-      if (document.visibilityState === 'visible') void refreshOrder(token);
-    }
-    function onPageShow() {
-      void refreshOrder(token);
-    }
-
-    const timer = window.setInterval(refreshIfVisible, 5000);
-    document.addEventListener('visibilitychange', refreshIfVisible);
-    window.addEventListener('focus', refreshIfVisible);
-    window.addEventListener('pageshow', onPageShow);
-    return () => {
-      window.clearInterval(timer);
-      document.removeEventListener('visibilitychange', refreshIfVisible);
-      window.removeEventListener('focus', refreshIfVisible);
-      window.removeEventListener('pageshow', onPageShow);
-    };
+    return subscribeForegroundRefresh(
+      () => {
+        void refreshOrder(token);
+      },
+      { intervalMs: 5000 },
+    );
   }, [order?.publicToken, order?.status, refreshOrder]);
 
   const subtotal = useMemo(() => cartSubtotal(cart), [cart]);

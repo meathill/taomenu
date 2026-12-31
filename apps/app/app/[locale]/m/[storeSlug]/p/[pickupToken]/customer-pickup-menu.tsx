@@ -3,6 +3,7 @@
 import { displayPickupPointName, formatCurrency, toStoreCurrency } from '@taomenu/shared';
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { subscribeForegroundRefresh } from '@/lib/foreground-refresh';
 import { useSyncPoweredByVisibility } from '@/lib/powered-by-visibility';
 import {
   addToCart,
@@ -237,35 +238,16 @@ export function CustomerPickupMenu({
           );
         });
     }
-    function refreshIfVisible() {
-      if (document.visibilityState === 'visible') refresh();
-    }
-
-    const timer = window.setInterval(refreshIfVisible, 5000);
-    document.addEventListener('visibilitychange', refreshIfVisible);
-    window.addEventListener('focus', refreshIfVisible);
-    window.addEventListener('pageshow', refresh);
-    return () => {
-      window.clearInterval(timer);
-      document.removeEventListener('visibilitychange', refreshIfVisible);
-      window.removeEventListener('focus', refreshIfVisible);
-      window.removeEventListener('pageshow', refresh);
-    };
+    return subscribeForegroundRefresh(refresh, { intervalMs: 5000 });
   }, [result?.publicToken, result?.status]);
 
   useEffect(() => {
-    function onVisible() {
-      if (document.visibilityState === 'visible') void load();
-    }
-    function onPageShow() {
-      void load();
-    }
-    document.addEventListener('visibilitychange', onVisible);
-    window.addEventListener('pageshow', onPageShow);
-    return () => {
-      document.removeEventListener('visibilitychange', onVisible);
-      window.removeEventListener('pageshow', onPageShow);
-    };
+    return subscribeForegroundRefresh(
+      () => {
+        void load();
+      },
+      { shouldRefreshOnFocus: false },
+    );
   }, [load]);
 
   if (result) {

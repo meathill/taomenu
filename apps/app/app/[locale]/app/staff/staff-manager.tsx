@@ -10,7 +10,6 @@ import {
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 import { AsyncAlertDialog } from '@/components/async-alert-dialog';
-import { formatStaffDate } from './staff-date';
 import { hasAvailableStaffSeat } from './staff-seat';
 import { StaffBillingSection, StaffDeviceListSection, StaffPairingSection } from './staff-sections';
 

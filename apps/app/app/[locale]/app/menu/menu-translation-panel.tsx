@@ -7,6 +7,7 @@ import { Button } from '@/components/button';
 import { usePaywall } from '@/components/paywall/paywall-provider';
 import { ProBadge } from '@/components/paywall/pro-badge';
 import { compactFieldClassName, textareaClassName } from '@/components/ui/field';
+import { subscribeForegroundRefresh } from '@/lib/foreground-refresh';
 
 type TranslationSuggestion = {
   id: string;
@@ -93,10 +94,12 @@ export function MenuTranslationPanel({
   useEffect(() => {
     const status = view?.job.status;
     if (status !== 'queued' && status !== 'processing') return;
-    const timer = window.setInterval(() => {
-      if (document.visibilityState === 'visible') void load();
-    }, 4000);
-    return () => window.clearInterval(timer);
+    return subscribeForegroundRefresh(
+      () => {
+        void load();
+      },
+      { intervalMs: 4000, hasWakeupListeners: false },
+    );
   }, [load, view?.job.status]);
 
   function errorMessage(code?: string | null) {

@@ -31,10 +31,10 @@ pnpm dev:website  # http://localhost:3000
 
 ## 3. 桌码 / 取餐码
 
-- [ ] `/app/tables` 创建「Bàn 1」，屏幕出现 **QR + 链接**（仅创建/换码时显示 token）
+- [ ] `/app/tables` 创建「Bàn 1」，列表直接展示 **QR + 固定链接**（token 明文固定、无轮换，可随时重印）
 - [ ] 分享/复制链接可用
 - [ ] 创建取餐点「Quầy」，同样有 QR（无座店路径）
-- [ ] 「Đổi mã」后旧 token 失效（可选：旧链打开 404）
+- [ ] `/app/tables/print` 可勾选桌码/取餐码并预览 A4 打印模板
 
 ## 4. 顾客堂食
 
@@ -50,8 +50,8 @@ pnpm dev:website  # http://localhost:3000
 
 ## 6. 终端 + Push（关键）
 
-- [ ] 店主在 `/app/staff` 生成一次性配对二维码
-- [ ] Staff 设备扫描二维码，未登录时先完成邮箱 OTP 登录
+- [ ] 店主在 `/app/staff` 生成一次性配对二维码（同时展示 8 位配对码）
+- [ ] Staff 设备扫描二维码，或在主屏幕 PWA 打开 `/terminal/pair` 手动输入 8 位配对码；未登录时先完成邮箱 OTP 登录
 - [ ] 登录后页面显示配对码；与店主页面核对一致，再填写设备名并点击「配对设备」
 - [ ] 配对成功后进入 `/terminal`，刷新页面仍要求 Staff 账号登录并可见新单
 - [ ] Free 默认 1 个 Staff 席位（店主不占 Staff 席位）；第 2 个 Staff 配对应被拒绝

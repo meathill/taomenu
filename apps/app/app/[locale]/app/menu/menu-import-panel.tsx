@@ -1,18 +1,13 @@
 'use client';
 
-import { CameraIcon, FilePdfIcon, SparkleIcon } from '@phosphor-icons/react';
+import { SparkleIcon } from '@phosphor-icons/react';
 import { doLocalesShareLanguage, parseCurrencyInput } from '@taomenu/shared';
 import { useTranslations } from 'next-intl';
-import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Button } from '@/components/button';
-import { HiddenFileInput } from '@/components/hidden-file-input';
+import { type FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { subscribeForegroundRefresh } from '@/lib/foreground-refresh';
 import { planLabelKey } from '@/lib/plan-label';
 import { MenuImportDiscardButton } from './menu-import-discard-button';
-import {
-  getMenuImportFailureKey,
-  getMenuImportUploadErrorKey,
-  isRetryableMenuImportFailure,
-} from './menu-import-failure';
+import { getMenuImportUploadErrorKey } from './menu-import-failure';
 import {
   createReviewDraft,
   getTranslatedFromLocale,
@@ -21,6 +16,12 @@ import {
   type SuggestionGroup,
 } from './menu-import-review';
 import { MenuImportReviewList } from './menu-import-review-list';
+import {
+  MenuImportDraftCard,
+  MenuImportFailedCard,
+  MenuImportProgressCard,
+  MenuImportUploadForm,
+} from './menu-import-status-sections';
 import { useImportLanguageNames } from './use-import-language-names';
 
 export function MenuImportPanel({
@@ -41,7 +42,6 @@ export function MenuImportPanel({
   const [view, setView] = useState<ImportView | null>(null);
   // 额度以服务端为准；加载前不显示，避免先闪出旧的默认值（issue #29）
   const [usage, setUsage] = useState<{ used: number; limit: number } | null>(null);
-  const importInputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -74,10 +74,12 @@ export function MenuImportPanel({
   useEffect(() => {
     const status = view?.menuImport.status;
     if (status !== 'queued' && status !== 'processing') return;
-    const timer = window.setInterval(() => {
-      if (document.visibilityState === 'visible') void load();
-    }, 4000);
-    return () => window.clearInterval(timer);
+    return subscribeForegroundRefresh(
+      () => {
+        void load();
+      },
+      { intervalMs: 4000, hasWakeupListeners: false },
+    );
   }, [load, view?.menuImport.status]);
 
   const suggestionsByCategory = useMemo(() => {
@@ -242,6 +244,7 @@ export function MenuImportPanel({
       onError={setError}
     />
   ) : null;
+
   return (
     <section className="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -259,60 +262,27 @@ export function MenuImportPanel({
       ) : null}
 
       {status === 'queued' || status === 'processing' ? (
-        <div className="mt-4" role="status" aria-live="polite">
-          <div className="flex items-center justify-between text-sm font-semibold text-ink-900">
-            <span>{status === 'queued' ? t('importQueued') : t('importProcessing')}</span>
-            <span>{view?.menuImport.progress}%</span>
-          </div>
-          <div className="mt-2 h-2 overflow-hidden rounded-full bg-white">
-            <div
-              className="h-full rounded-full bg-indigo-600 transition-[width]"
-              style={{ width: `${view?.menuImport.progress ?? 0}%` }}
-            />
-          </div>
-          <p className="mt-2 text-xs text-muted-foreground">{t('importCanLeave')}</p>
-          {status === 'queued' ? discardButton : null}
-        </div>
+        <MenuImportProgressCard
+          status={status}
+          progress={view?.menuImport.progress ?? 0}
+          discardButton={discardButton}
+        />
       ) : null}
 
       {status === 'failed' ? (
-        <div className="mt-4 rounded-xl border border-brand-200 bg-white p-3">
-          <p className="text-sm font-semibold text-brand-600">{t('importFailed')}</p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            {t(getMenuImportFailureKey(view?.menuImport.errorCode ?? null))}
-          </p>
-          {isRetryableMenuImportFailure(view?.menuImport.errorCode ?? null) ? (
-            <Button
-              type="button"
-              variant="default"
-              pending={busyAction === 'retry'}
-              busy={busyAction !== null}
-              onClick={() => void handleRetry()}
-              className="mt-3 bg-indigo-700 hover:bg-indigo-700/90"
-            >
-              {t('importRetry')}
-            </Button>
-          ) : null}
-        </div>
+        <MenuImportFailedCard
+          errorCode={view?.menuImport.errorCode ?? null}
+          busyAction={busyAction}
+          onRetry={() => void handleRetry()}
+        />
       ) : null}
 
       {status === 'draft' ? (
-        <div className="mt-4 rounded-xl border border-indigo-200 bg-white p-3">
-          <p className="text-xs leading-5 text-ink-900">{t('importDraftNotStarted')}</p>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              type="button"
-              variant="default"
-              pending={busyAction === 'retry'}
-              busy={busyAction !== null}
-              onClick={() => void handleRetry()}
-              className="mt-3 bg-indigo-700 hover:bg-indigo-700/90"
-            >
-              {t('importRetry')}
-            </Button>
-            {discardButton}
-          </div>
-        </div>
+        <MenuImportDraftCard
+          busyAction={busyAction}
+          discardButton={discardButton}
+          onRetry={() => void handleRetry()}
+        />
       ) : null}
 
       {status === 'needs_review' ? (
@@ -369,38 +339,13 @@ export function MenuImportPanel({
       ) : null}
 
       {canUpload ? (
-        <form onSubmit={(event) => void handleUpload(event)} className="mt-4 space-y-3">
-          <button
-            type="button"
-            onClick={() => importInputRef.current?.click()}
-            className="flex min-h-24 w-full cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-indigo-300 bg-white px-4 text-center"
-          >
-            <span className="flex items-center gap-2 text-sm font-bold text-indigo-700">
-              <CameraIcon className="size-5" weight="bold" aria-hidden />
-              <FilePdfIcon className="size-5" weight="bold" aria-hidden />
-              {t('importChooseFile')}
-            </span>
-            <span className="mt-1 text-xs text-muted-foreground">
-              {file?.name ?? t('importFileHint')}
-            </span>
-          </button>
-          <HiddenFileInput
-            ref={importInputRef}
-            accept="image/jpeg,image/png,image/webp,application/pdf"
-            onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-          />
-          <Button
-            type="submit"
-            variant="default"
-            size="lg"
-            pending={busyAction === 'upload'}
-            busy={busyAction !== null}
-            disabled={!file || !usage || usage.used >= usage.limit}
-            className="w-full bg-indigo-700 hover:bg-indigo-700/90"
-          >
-            {t('importStart')}
-          </Button>
-        </form>
+        <MenuImportUploadForm
+          file={file}
+          usage={usage}
+          busyAction={busyAction}
+          onFileChange={setFile}
+          onSubmit={(event) => void handleUpload(event)}
+        />
       ) : null}
       {error ? <p className="mt-3 text-sm font-semibold text-brand-600">{error}</p> : null}
     </section>

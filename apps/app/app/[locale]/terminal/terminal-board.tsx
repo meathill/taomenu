@@ -3,6 +3,7 @@
 import { formatCurrency } from '@taomenu/shared';
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { subscribeForegroundRefresh } from '@/lib/foreground-refresh';
 import { playNewOrderSound, unlockNewOrderSound } from './new-order-cue';
 import {
   createLatestGate,
@@ -95,25 +96,14 @@ export function TerminalBoard({ storeId, currency }: TerminalBoardProps) {
     void load();
 
     // 后台标签页的 setInterval 会被节流到分钟级，所以切回前台时立刻再拉一次
-    const timer = window.setInterval(() => {
-      if (document.visibilityState === 'visible') void load();
-    }, POLL_MS);
-
-    function refreshIfVisible() {
-      if (document.visibilityState === 'visible') void load();
-    }
-    function onPageShow() {
-      void load();
-    }
-
-    document.addEventListener('visibilitychange', refreshIfVisible);
-    window.addEventListener('focus', refreshIfVisible);
-    window.addEventListener('pageshow', onPageShow);
+    const unsubscribe = subscribeForegroundRefresh(
+      () => {
+        void load();
+      },
+      { intervalMs: POLL_MS },
+    );
     return () => {
-      window.clearInterval(timer);
-      document.removeEventListener('visibilitychange', refreshIfVisible);
-      window.removeEventListener('focus', refreshIfVisible);
-      window.removeEventListener('pageshow', onPageShow);
+      unsubscribe();
       if (highlightTimer.current) window.clearTimeout(highlightTimer.current);
     };
   }, [load]);

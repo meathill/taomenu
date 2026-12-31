@@ -53,7 +53,14 @@
 | `VAPID_PUBLIC_KEY` | Web Push 公钥（经 API 下发到终端，不是密钥） |
 | `VAPID_SUBJECT` | VAPID contact，如 `mailto:ops@dyqr.me` |
 | `GOOGLE_CLIENT_ID` | Google OAuth 客户端 ID（可公开） |
+| `ADMIN_EMAIL` | `/admin` 统计与诊断后台管理员邮箱（空串＝对所有人返回 404；勿同时配同名 secret） |
 | `STRIPE_PRO_PRICE_ID` | Pro 套餐月付 recurring Price ID（空串＝未开通，升级入口给配置提示） |
+| `STRIPE_PRO_ANNUAL_PRICE_ID` | Pro 套餐年付 recurring Price ID |
+| `STRIPE_PRO_PLUS_PRICE_ID` | Pro+ 套餐月付正价 recurring Price ID |
+| `STRIPE_PRO_PLUS_ANNUAL_PRICE_ID` | Pro+ 套餐年付正价 recurring Price ID |
+| `STRIPE_PRO_PLUS_PROMO_PRICE_ID` | Pro+ 早鸟期月付 recurring Price ID（促销期内优先使用） |
+| `STRIPE_PRO_PLUS_ANNUAL_PROMO_PRICE_ID` | Pro+ 早鸟期年付 recurring Price ID（促销期内优先使用） |
+| `STRIPE_PROMO_PRO_ANNUAL_COUPON_ID` | 圣诞促销 Pro 年付半价 Coupon ID（仅年付生效） |
 | `STRIPE_STAFF_SEAT_PRICE_ID` | 一个额外 Staff 席位的 recurring Price ID |
 | `NEXT_PUBLIC_*` | 同上；生产为 `menu.dyqr.me` / `app.menu.dyqr.me` |
 
@@ -345,14 +352,16 @@ cd apps/website && npx wrangler domains add menu.dyqr.me
 5. `https://menu.dyqr.me` CTA 指向 `https://app.menu.dyqr.me/login`  
 6. Pro 门店上传一张无敏感信息的测试菜单，确认状态经过 queued / processing / needs_review，且应用后仍需单独发布
 
-### Outbox 补扫（可选 Cron）
+### Outbox 补扫与 Worker 日志
+
+`apps/app/wrangler.jsonc` 已通过 `custom-worker.ts` 配置每分钟 Cron Trigger（`triggers.crons = ["* * * * *"]`）自动执行 `processDueOutbox`（含 10 分钟过期保护与失败退避重试）。如需手动或由外部任务触发补扫，可调用：
 
 ```bash
 curl -X POST "$NEXT_PUBLIC_APP_URL/api/internal/process-outbox" \
   -H "Authorization: Bearer $CRON_SECRET"
 ```
 
-可用 Cloudflare Cron Triggers 或外部 cron 调该接口。
+此外，`taomenu-app`、`taomenu-website`、`taomenu-ai` 生产默认均关闭 `observability`（`enabled: false`）以节省日志配额，排查线上问题时再临时打开。
 
 ---
 

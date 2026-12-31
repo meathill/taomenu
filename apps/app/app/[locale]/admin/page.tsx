@@ -1,13 +1,12 @@
 import {
-  type GmvByCurrency,
   getAdminDailySeries,
   getAdminFunnel,
   getAdminOverview,
   getAdminRange,
   resolveAdminRangeDays,
 } from '@taomenu/db';
-import { formatCurrency } from '@taomenu/shared';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { formatAdminRevenue as formatRevenue } from '@/lib/admin-format';
 import { getDb } from '@/lib/db';
 import { RangeTabs } from './_components/range-tabs';
 import { TrendChart } from './_components/trend-chart';
@@ -22,13 +21,6 @@ export async function generateMetadata() {
 type DashboardProps = {
   searchParams: Promise<{ range?: string }>;
 };
-
-function formatRevenue(items: readonly GmvByCurrency[], locale: string): string {
-  if (items.length === 0) {
-    return '—';
-  }
-  return items.map((item) => formatCurrency(item.totalMinor, item.currency, locale)).join(' · ');
-}
 
 function StatCard({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (

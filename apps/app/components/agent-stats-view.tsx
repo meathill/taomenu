@@ -1,6 +1,7 @@
 import type { AgentRevenueKind, AgentStats } from '@taomenu/db';
 import { formatCurrency, hasProEntitlements } from '@taomenu/shared';
 import { AgentStatCards } from '@/components/agent-stat-cards';
+import { ADMIN_TABLE_CELL as CELL, ADMIN_TABLE_NUM_CELL as NUM_CELL } from '@/lib/admin-format';
 
 /**
  * 一个代理商的完整统计视图（服务端组件）：统计卡片 + 归因店铺明细 + 收入流水。
@@ -38,9 +39,6 @@ type AgentStatsViewProps = {
   locale: string;
   labels: AgentStatsLabels;
 };
-
-const CELL = 'px-3 py-3 align-top';
-const NUM_CELL = 'px-3 py-3 align-top text-right tabular-nums';
 
 /** 统计口径本身按 UTC 聚合，展示也统一用 UTC，省掉时区口径的扯皮。 */
 function formatUtc(date: Date): string {

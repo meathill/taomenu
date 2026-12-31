@@ -1,7 +1,11 @@
-import { type AgentRevenueByCurrency, getAdminAgentOverview } from '@taomenu/db';
-import { formatCurrency } from '@taomenu/shared';
+import { getAdminAgentOverview } from '@taomenu/db';
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
+import {
+  ADMIN_TABLE_CELL as CELL,
+  formatAdminRevenue as formatRevenue,
+  ADMIN_TABLE_NUM_CELL as NUM_CELL,
+} from '@/lib/admin-format';
 import { getDb } from '@/lib/db';
 import { AgentCreateForm } from '../agent-create-form';
 import { AgentStatusToggle } from '../agent-status-toggle';
@@ -12,16 +16,6 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
   const t = await getTranslations('admin');
   return { title: t('agents') };
-}
-
-const CELL = 'px-3 py-3 align-top';
-const NUM_CELL = 'px-3 py-3 align-top text-right tabular-nums';
-
-function formatRevenue(items: readonly AgentRevenueByCurrency[], locale: string): string {
-  if (items.length === 0) {
-    return '—';
-  }
-  return items.map((item) => formatCurrency(item.totalMinor, item.currency, locale)).join(' · ');
 }
 
 export default async function AdminAgentsPage() {

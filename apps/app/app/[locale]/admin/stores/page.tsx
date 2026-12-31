@@ -1,6 +1,11 @@
 import { ADMIN_PAGE_SIZE, listAdminStores, resolveAdminPage } from '@taomenu/db';
 import { formatCurrency } from '@taomenu/shared';
 import { getLocale, getTranslations } from 'next-intl/server';
+import {
+  ADMIN_TABLE_CELL as CELL,
+  formatAdminDate as formatDate,
+  ADMIN_TABLE_NUM_CELL as NUM_CELL,
+} from '@/lib/admin-format';
 import { getDb } from '@/lib/db';
 import { Pagination } from '../_components/pagination';
 import { SearchForm } from '../_components/search-form';
@@ -15,13 +20,6 @@ export async function generateMetadata() {
 type StoresPageProps = {
   searchParams: Promise<{ q?: string; page?: string }>;
 };
-
-const CELL = 'px-3 py-3 align-top';
-const NUM_CELL = 'px-3 py-3 align-top text-right tabular-nums';
-
-function formatDate(value: Date, locale: string): string {
-  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(value);
-}
 
 export default async function AdminStoresPage({ searchParams }: StoresPageProps) {
   const params = await searchParams;

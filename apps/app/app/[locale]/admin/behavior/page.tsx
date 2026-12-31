@@ -1,6 +1,7 @@
 import { getAdminBehavior, getAdminRange, resolveAdminRangeDays } from '@taomenu/db';
 import { formatCurrency } from '@taomenu/shared';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { ADMIN_TABLE_CELL as CELL, ADMIN_TABLE_NUM_CELL as NUM_CELL } from '@/lib/admin-format';
 import { getDb } from '@/lib/db';
 import { RangeTabs } from '../_components/range-tabs';
 
@@ -14,9 +15,6 @@ export async function generateMetadata() {
 type BehaviorPageProps = {
   searchParams: Promise<{ range?: string }>;
 };
-
-const CELL = 'px-3 py-3 align-top';
-const NUM_CELL = 'px-3 py-3 align-top text-right tabular-nums';
 
 function fulfillmentLabel(mode: string, labels: { dineIn: string; pickup: string }): string {
   if (mode === 'dine_in') return labels.dineIn;

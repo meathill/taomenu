@@ -51,9 +51,7 @@
       "!**/.wrangler-build",
       "!**/coverage",
       "!**/cloudflare-env.d.ts",
-      "!**/worker-configuration.d.ts",
-      "!**/.open-next",
-      "!**/.wrangler"
+      "!**/worker-configuration.d.ts"
     ]
   },
   "markdown": {
